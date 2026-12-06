@@ -15,17 +15,20 @@ type Msg = {
   photo?: { file_id: string }[]; reply_to_message?: { text?: string };
 };
 type Btn = { text: string; callback_data: string };
-type Out = { text: string; markup?: object; pics?: Item };
+type Out = { text: string; markup?: object; pics?: Item; edit?: boolean }; // edit: replace the tapped message
 
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
 
-// the keyboard under the chat box
+// buttons under the bot's messages; a tap edits the same message (menu → picker → back)
 const B = { week: "📅 פוסטר שבועי", img: "🖼 הוספת תמונה", pics: "📷 תמונות של מקום", places: "📍 מקומות", search: "🔎 חיפוש", add: "➕ הוספה", cats: "📂 קטגוריות", help: "❓ עזרה" };
-const KEYBOARD = { keyboard: [[B.week, B.img], [B.pics, B.places], [B.search, B.add], [B.cats, B.help]].map((r) => r.map((text) => ({ text }))), resize_keyboard: true, is_persistent: true };
+const b = (text: string, callback_data: string): Btn => ({ text, callback_data });
+const MENU = { inline_keyboard: [[b(B.week, "W"), b(B.img, "I")], [b(B.pics, "P"), b(B.places, "c:places")], [b(B.cats, "C"), b(B.search, "S")], [b(B.add, "A"), b(B.help, "H")]] };
+const back = (rows: Btn[][] = [], to = "M") => ({ inline_keyboard: [...rows, [b(to === "M" ? "🏠 לתפריט" : "⬅️ חזרה", to)]] });
+const START = `✅ <b>סיים לטעון. עכשיו תשלח</b>\nבחר מהכפתורים, או כתוב מילה לחיפוש.`;
 // the bot's own questions; a reply to one carries the target id after #
 const ASK = { week: "📅 שלח עכשיו את הפוסטר השבועי של", img: "🖼 שלח עכשיו תמונה חדשה של", search: "🔎 מה לחפש?" };
 const force = (placeholder: string) => ({ force_reply: true, input_field_placeholder: placeholder });
-const rows = (b: Btn[]) => b.reduce<Btn[][]>((a, x, n) => (n % 2 ? a[a.length - 1].push(x) : a.push([x]), a), []);
+const rows = (x: Btn[]) => x.map((y) => [y]);
 
 function line(i: Item) {
   const what = i.keys?.join(" + ") || i.code?.split("\n")[0] || i.url || i.addr || i.body?.split("\n")[0] || "";
@@ -53,13 +56,15 @@ function help(h: Hub) {
     "תמונה + כיתוב <code>מיגדלור</code> · עוד תמונה למקום",
     "<code>פרמטה תמונות</code> · כל התמונות של המקום",
     "",
-    "או פשוט הכפתורים למטה.",
+    "או /start לכפתורים.",
   ].join("\n");
 }
 
 /** places for the pickers: the "places" category if there is one, else anything with an address */
 const places = (h: Hub) => (h.items.some((i) => i.cat === "places") ? h.items.filter((i) => i.cat === "places") : h.items.filter((i) => i.addr));
-const picker = (h: Hub, act: string) => ({ inline_keyboard: rows(places(h).map((i) => ({ text: i.title, callback_data: `${act}:${i.id}` }))) });
+const picker = (h: Hub, act: string) => back(rows(places(h).map((i) => b("📍 " + i.title, `${act}:${i.id}`))));
+const catMenu = (h: Hub) => back(rows(Object.entries(h.cats).map(([k, v]) => b(v, `c:${k}`))));
+const catList = (h: Hub, k: string) => `<b>${esc(h.cats[k])}</b>\n\n` + list(h.items.filter((i) => i.cat === k), "אין עדיין פריטים.");
 
 /** "מיגדלור" finds "המיגדלור": exact name first, then a name that contains it */
 function find(h: Hub, name: string) {
@@ -117,7 +122,7 @@ async function sendPics(chat: number, i: Item) {
   if (bad.length) await tg("sendMessage", { chat_id: chat, text: "לא נטענו:\n" + bad.join("\n"), link_preview_options: { is_disabled: true } });
 }
 
-const addMenu = { inline_keyboard: [[{ text: B.week, callback_data: "W" }, { text: "🖼 תמונה למקום", callback_data: "I" }]] };
+const addMenu = back([[b(B.week, "W"), b("🖼 תמונה למקום", "I")]]);
 const ADD_TEXT = `מה להוסיף?
 • פוסטר שבועי או תמונה למקום: בכפתורים כאן.
 • פריט טקסט: <code>/add קטגוריה כותרת | תוכן | קישור</code>`;
@@ -128,16 +133,6 @@ async function answer(msg: Msg, hub: Loaded): Promise<Out> {
   const asked = msg.reply_to_message?.text || "";
   if (asked.startsWith(ASK.search)) text = "/search " + text;
 
-  switch (text) {
-    case B.week: return { text: "של איזה מקום הפוסטר?", markup: picker(hub, "w") };
-    case B.img: return { text: "לאיזה מקום להוסיף תמונה?", markup: picker(hub, "i") };
-    case B.pics: return { text: "התמונות של איזה מקום?", markup: picker(hub, "p") };
-    case B.places: text = "/places"; break;
-    case B.search: return { text: ASK.search, markup: force("מילה לחיפוש") };
-    case B.add: return { text: ADD_TEXT, markup: addMenu };
-    case B.cats: return { text: "איזו קטגוריה?", markup: { inline_keyboard: rows(Object.entries(hub.cats).map(([k, v]) => ({ text: v, callback_data: `c:${k}` }))) } };
-    case B.help: text = "/help"; break;
-  }
   // "<place> תמונות"
   const pics = text.match(/^(.+?)\s+תמונות$/);
   if (pics && !text.startsWith("/")) { const i = one(hub, pics[1]); if (typeof i !== "string") return { text: "", pics: i }; }
@@ -147,9 +142,9 @@ async function answer(msg: Msg, hub: Loaded): Promise<Out> {
   const cmd = cmd0.replace(/^\//, "").replace(/@.*$/, "").toLowerCase();
   const arg = rest.join(" ").trim();
 
-  if (cmd === "start") return { text: `✅ <b>סיים לטעון. עכשיו תשלח</b>\nפקודה, כפתור למטה, או סתם מילה לחיפוש.\n\n` + help(hub), markup: KEYBOARD };
-  if (cmd === "help") return { text: help(hub), markup: KEYBOARD };
-  if (cmd in hub.cats) return { text: `<b>${esc(hub.cats[cmd])}</b>\n\n` + list(hub.items.filter((i) => i.cat === cmd), "אין עדיין פריטים.") };
+  if (cmd === "start") return { text: START, markup: MENU };
+  if (cmd === "help") return { text: help(hub), markup: back() };
+  if (cmd in hub.cats) return { text: catList(hub, cmd), markup: back() };
   if (cmd === "search") {
     if (!arg) return { text: ASK.search, markup: force("מילה לחיפוש") };
     const q = arg.toLowerCase();
@@ -173,17 +168,26 @@ async function answer(msg: Msg, hub: Loaded): Promise<Out> {
     await save(hub, next, `bot: delete #${id}`, orphaned(hub, next));
     return { text: `נמחק ✓ ${esc(item.title)}` };
   }
-  return { text: "לא מכיר את הפקודה. /help", markup: KEYBOARD };
+  return { text: "לא מכיר את הפקודה.", markup: MENU };
 }
 
-/** a tap on an inline button: "w:45" weekly poster, "i:45" add image, "p:45" send images, "c:slug" list, "W"/"I" pickers */
+/** a tap on a button. Menus: M W I P C S A H. Per item: "w:45" weekly poster, "i:45" add image, "p:45" send images. "c:slug" a category */
 async function tap(data: string, hub: Loaded): Promise<Out> {
-  if (data === "W") return { text: "של איזה מקום הפוסטר?", markup: picker(hub, "w") };
-  if (data === "I") return { text: "לאיזה מקום להוסיף תמונה?", markup: picker(hub, "i") };
+  const menus: Record<string, () => Out> = {
+    M: () => ({ text: START, markup: MENU }),
+    W: () => ({ text: "📅 של איזה מקום הפוסטר?", markup: picker(hub, "w") }),
+    I: () => ({ text: "🖼 לאיזה מקום להוסיף תמונה?", markup: picker(hub, "i") }),
+    P: () => ({ text: "📷 התמונות של איזה מקום?", markup: picker(hub, "p") }),
+    C: () => ({ text: "📂 איזו קטגוריה?", markup: catMenu(hub) }),
+    A: () => ({ text: ADD_TEXT, markup: addMenu }),
+    H: () => ({ text: help(hub), markup: back() }),
+  };
+  if (data in menus) return { ...menus[data](), edit: true };
+  if (data === "S") return { text: ASK.search, markup: force("מילה לחיפוש") };
   const [act, key] = data.split(":");
-  if (act === "c" && key in hub.cats) return { text: `<b>${esc(hub.cats[key])}</b>\n\n` + list(hub.items.filter((i) => i.cat === key), "אין עדיין פריטים.") };
+  if (act === "c") return key in hub.cats ? { text: catList(hub, key), markup: back([], "C"), edit: true } : { text: "אין קטגוריה כזו.", markup: back(), edit: true };
   const i = hub.items.find((x) => x.id === Number(key));
-  if (!i) return { text: "הפריט כבר לא קיים." };
+  if (!i) return { text: "הפריט כבר לא קיים.", markup: back(), edit: true };
   if (act === "w") return { text: `${ASK.week} ${esc(i.title)} #${i.id}`, markup: force("שלח תמונה") };
   if (act === "i") return { text: `${ASK.img} ${esc(i.title)} #${i.id}`, markup: force("שלח תמונה") };
   return { text: "", pics: i };
@@ -193,7 +197,7 @@ export async function POST(req: Request) {
   const secret = env("TELEGRAM_WEBHOOK_SECRET");
   if (!secret || req.headers.get("x-telegram-bot-api-secret-token") !== secret) return new Response("forbidden", { status: 403 });
   const update = await req.json().catch(() => ({}));
-  const cb: { id: string; from: { id: number }; data?: string; message?: { chat: { id: number } } } | undefined = update.callback_query;
+  const cb: { id: string; from: { id: number }; data?: string; message?: { message_id: number; chat: { id: number } } } | undefined = update.callback_query;
   const msg: Msg | undefined = update.message;
   const from = cb?.from || msg?.from;
   const chat = cb?.message?.chat.id || msg?.chat.id;
@@ -212,6 +216,8 @@ export async function POST(req: Request) {
     } catch (e) { out = { text: "שגיאה: " + esc(e instanceof Error ? e.message : String(e)) }; }
   }
   // answer Telegram with 200 even if sending fails, so it does not retry the same update forever
-  if (out.text) await tg("sendMessage", { chat_id: chat, text: out.text, parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: out.markup }).catch(() => {});
+  const body = { chat_id: chat, text: out.text, parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: out.markup };
+  if (out.text && out.edit && cb?.message) await tg("editMessageText", { ...body, message_id: cb.message.message_id }).catch(() => {}); // fails harmlessly if nothing changed
+  else if (out.text) await tg("sendMessage", body).catch(() => {});
   return Response.json({ ok: true });
 }
