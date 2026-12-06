@@ -17,6 +17,7 @@ export type Item = {
   q?: string;
   rank?: number;
   imgs?: string[]; // "media/…webp" = stored in the data repo, "https://…" = an image on the web
+  week?: { img: string; from: string }; // this week's events poster; pinned on top while `from` = weekStart() (lib/week.ts)
 };
 /** slug → display name; key order is the order on the site and in the bot menu */
 export type Cats = Record<string, string>;

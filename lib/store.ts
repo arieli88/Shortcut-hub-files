@@ -37,8 +37,9 @@ export async function save(prev: Loaded, next: Hub, message: string, drop: strin
 
 /** stored images that no item uses any more after this change */
 export function orphaned(prev: Hub, next: Hub) {
-  const used = new Set(next.items.flatMap((i) => i.imgs || []));
-  return [...new Set(prev.items.flatMap((i) => i.imgs || []))].filter((s) => isStored(s) && !used.has(s));
+  const all = (h: Hub) => h.items.flatMap((i) => [...(i.imgs || []), ...(i.week ? [i.week.img] : [])]);
+  const used = new Set(all(next));
+  return [...new Set(all(prev))].filter((s) => isStored(s) && !used.has(s));
 }
 
 export const nextId = (h: Hub) => Math.max(0, ...h.items.map((i) => i.id)) + 1;
@@ -65,6 +66,9 @@ export function clean(i: Partial<Item>, cats: Cats): Item {
   set("maps", web(i.maps));
   set("q", s(i.q));
   set("rank", Number.isInteger(i.rank) && i.rank! >= 1 && i.rank! <= 5 ? i.rank : undefined);
-  set("imgs", arr(i.imgs).filter((u) => web(u) || /^media\/[\w./-]+\.webp$/.test(u)));
+  const img = (u?: string) => web(u) || (typeof u === "string" && /^media\/[\w./-]+\.webp$/.test(u) ? u : undefined);
+  set("imgs", arr(i.imgs).filter((u) => img(u)));
+  const w = i.week;
+  if (w && img(w.img) && /^\d{4}-\d{2}-\d{2}$/.test(String(w.from))) out.week = { img: img(w.img)!, from: w.from };
   return out;
 }

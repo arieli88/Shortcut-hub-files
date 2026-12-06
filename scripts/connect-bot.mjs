@@ -21,7 +21,7 @@ async function main() {
   const tg = async (m, body) => { const j = await (await fetch(`https://api.telegram.org/bot${token}/${m}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json(); if (!j.ok) throw new Error(`${m}: ${j.description}`); return j.result; };
 
   const url = `https://${host}/api/bot`;
-  await tg("setWebhook", { url, secret_token: secret, allowed_updates: ["message"] });
+  await tg("setWebhook", { url, secret_token: secret, allowed_updates: ["message", "callback_query"] });
   log("bot: webhook ->", url);
 
   // menu: fixed commands + categories (from the data branch, else the starting data)

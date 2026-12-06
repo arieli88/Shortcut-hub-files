@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FIXED_CMDS, RESERVED, SLUG_RE, type Cats, type Item } from "@/lib/types";
 import { useHebBar } from "./useHebBar";
 import { CalStrip } from "./CalStrip";
+import { weekStart } from "@/lib/week";
 
 type Data = {
   cats: Cats; items: Item[]; ready: boolean; github: boolean; repo: string; branch: string;
@@ -63,7 +64,7 @@ export function Admin() {
 
   const allImgs = d.items.flatMap((i) => (i.imgs || []).map((s) => ({ i, s })));
   const web = allImgs.filter((x) => !stored(x.s));
-  const usedBy = (p: string) => d.items.filter((i) => i.imgs?.includes(p));
+  const usedBy = (p: string) => d.items.filter((i) => i.imgs?.includes(p) || i.week?.img === p);
   const storedBytes = d.media.reduce((a, m) => a + m.size, 0);
 
   return (
@@ -350,8 +351,8 @@ function DataTab({ d }: { d: Data }) {
 }
 
 /* ---------- editor ---------- */
-const GROUPS: Record<string, string> = { keys: "קיצור מקלדת", code: "קוד", url: "קישור", links: "עוד קישורים", addr: "כתובת", rank: "דירוג", imgs: "תמונות" };
-const DEF: Record<string, string[]> = { shortcuts: ["keys"], scripts: ["code"], tools: ["code", "url"], links: ["url"], movies: ["url", "rank"], places: ["addr", "rank", "imgs"], notes: [] };
+const GROUPS: Record<string, string> = { keys: "קיצור מקלדת", code: "קוד", url: "קישור", links: "עוד קישורים", addr: "כתובת", rank: "דירוג", imgs: "תמונות", week: "פוסטר שבועי" };
+const DEF: Record<string, string[]> = { shortcuts: ["keys"], scripts: ["code"], tools: ["code", "url"], links: ["url"], movies: ["url", "rank"], places: ["addr", "rank", "imgs", "week"], notes: [] };
 
 function Editor({ d, item, src, say, onClose, onSave, onDel }: {
   d: Data; item: Item | null; src: (s: string) => string; say: (t: string) => void; onClose: () => void;
@@ -369,14 +370,14 @@ function Editor({ d, item, src, say, onClose, onSave, onDel }: {
   const set = <K extends keyof Item>(k: K, x: Item[K]) => setV((o) => ({ ...o, [k]: x }));
   const show = (g: string, on: boolean) => setShown((s) => { const n = new Set(s); if (on) n.add(g); else n.delete(g); return n; });
 
-  async function upload(files: FileList | null) {
+  async function upload(files: FileList | null, poster = false) {
     if (!files) return;
     for (const f of [...files].filter((x) => x.type.startsWith("image/"))) {
       setUp((n) => n + 1);
       try {
         const fd = new FormData(); fd.append("file", await shrink(f), f.name); fd.append("cat", v.cat);
         const r = await api<{ path: string; before: number; after: number }>("/api/admin/upload", { method: "POST", body: fd });
-        setV((o) => ({ ...o, imgs: [...(o.imgs || []), r.path] }));
+        setV((o) => (poster ? { ...o, week: { img: r.path, from: weekStart() } } : { ...o, imgs: [...(o.imgs || []), r.path] }));
         say(`נשמר כ-WebP: ${kb(f.size)} ← ${kb(r.after)}`);
       } catch (e) { say((e as Error).message); }
       finally { setUp((n) => n - 1); }
@@ -397,6 +398,7 @@ function Editor({ d, item, src, say, onClose, onSave, onDel }: {
     if (shown.has("addr")) { out.addr = v.addr; out.maps = v.maps; }
     if (shown.has("rank")) out.rank = v.rank;
     if (shown.has("imgs")) out.imgs = v.imgs;
+    if (shown.has("week")) out.week = v.week;
     if (await onSave(out)) ref.current?.close();
   }
 
@@ -464,6 +466,18 @@ function Editor({ d, item, src, say, onClose, onSave, onDel }: {
               <input type="file" accept="image/*" multiple hidden onChange={(e) => { upload(e.target.files); e.target.value = ""; }} />
             </label>
             <p className="note">תמונה שהועלתה ולא נשמרה בפריט מופיעה בלשונית התמונות כ&quot;לא בשימוש&quot;.</p>
+          </>)}
+          {G("week", "פוסטר שבועי", <>
+            {v.week && <div className="imgs"><div className="im">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src(v.week.img)} alt="" referrerPolicy="no-referrer" />
+              <small>{v.week.from === weekStart() ? "📌 נעוץ השבוע" : "שבוע " + v.week.from + " · לא מוצג"}</small>
+              <button type="button" onClick={() => set("week", undefined)} aria-label="הסרה">✕</button>
+            </div></div>}
+            <label className="drop">
+              {up ? "מעלה…" : "פוסטר של אירועי השבוע. נעוץ למעלה מיום ראשון עד מוצאי שבת של השבוע הזה, ואז נעלם."}
+              <input type="file" accept="image/*" hidden onChange={(e) => { upload(e.target.files, true); e.target.value = ""; }} />
+            </label>
           </>)}
           {Object.keys(GROUPS).some((g) => !shown.has(g)) && (
             <div className="add-g">עוד שדות: {Object.keys(GROUPS).filter((g) => !shown.has(g)).map((g) => <button type="button" key={g} className="btn sm" onClick={() => show(g, true)}>+ {GROUPS[g]}</button>)}</div>

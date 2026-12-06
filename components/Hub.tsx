@@ -1,9 +1,11 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+const noSub = () => () => {};
 import type { Cats, Item } from "@/lib/types";
 import { useHebBar } from "./useHebBar";
 import { CalStrip } from "./CalStrip";
 import { Shatter } from "./Shatter";
+import { weekStart } from "@/lib/week";
 
 // stored links are shown only if they are web addresses: a javascript: link would run code on click
 const safe = (u?: string) => (/^https?:\/\//i.test(String(u || "")) ? u! : "#");
@@ -99,12 +101,14 @@ function ShowFrame({ code }: { code: string }) {
   return <iframe ref={ref} sandbox="allow-scripts" title="תצוגה" srcDoc={doc} style={{ height: h }} />;
 }
 
-function Card({ i, n, cats, onShow, media }: { i: Item; n: number; cats: Cats; onShow: (i: Item) => void; media: (s: string) => string }) {
+function Card({ i, n, cats, onShow, media, pin }: { i: Item; n: number; cats: Cats; onShow: (i: Item) => void; media: (s: string) => string; pin: boolean }) {
   const logo = i.logo || (i.url && i.cat === "movies" ? `https://www.google.com/s2/favicons?domain=${host(i.url)}&sz=64` : "");
   const [logoOk, setLogoOk] = useState(true);
+  const imgs = pin ? [i.week!.img, ...(i.imgs || [])] : i.imgs || [];
   return (
-    <article className="card" style={{ animationDelay: `${Math.min(n, 12) * 45}ms` }}>
-      {i.imgs?.length ? <Slides imgs={i.imgs} title={i.title} q={i.q || i.title} media={media} /> : null}
+    <article className={"card" + (pin ? " pinned" : "")} style={{ animationDelay: `${Math.min(n, 12) * 45}ms` }}>
+      {pin && <span className="pin-b">📌 אירועי השבוע</span>}
+      {imgs.length ? <Slides key={imgs[0]} imgs={imgs} title={i.title} q={i.q || i.title} media={media} /> : null}
       <div className="c-top"><span>{cats[i.cat] || ""}</span></div>
       <h3>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -149,6 +153,10 @@ export function Hub({ cats, items, bot, cdn }: { cats: Cats; items: Item[]; bot:
   const ql = q.trim().toLowerCase();
   const list = items.filter((i) => (cat === "all" || i.cat === cat) && onTags.every((t) => i.tags.includes(t)) &&
     (!ql || [i.title, i.body, i.code, i.url, i.addr, i.desc, (i.links || []).join(" "), i.tags.join(" ")].join(" ").toLowerCase().includes(ql)));
+  // set after mount so the server HTML and the first client render agree
+  const week = useSyncExternalStore(noSub, weekStart, () => "");
+  const pinned = (i: Item) => !!week && i.week?.from === week;
+  list.sort((a, b) => Number(pinned(b)) - Number(pinned(a)));
 
   useEffect(() => { if (show) dlg.current?.showModal(); }, [show]);
   useEffect(() => {
@@ -217,7 +225,7 @@ export function Hub({ cats, items, bot, cdn }: { cats: Cats; items: Item[]; bot:
 
         {view === "grid" ? (
           <div className="grid" onPointerMove={spotlight} onPointerOut={unspot}>
-            {list.length ? list.map((i, n) => <Card key={i.id} i={i} n={n} cats={cats} onShow={setShow} media={media} />) : <p style={{ color: "var(--mut)" }}>אין תוצאות</p>}
+            {list.length ? list.map((i, n) => <Card key={i.id} i={i} n={n} cats={cats} onShow={setShow} media={media} pin={pinned(i)} />) : <p style={{ color: "var(--mut)" }}>אין תוצאות</p>}
           </div>
         ) : (
           <table>

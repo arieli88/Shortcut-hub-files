@@ -177,3 +177,8 @@ td code{direction:ltr;display:inline-block;color:var(--acc2);font-size:12px}
 .act.gmaps svg{width:16px;height:16px}
 @media (hover:none){.slides .nav{opacity:.85;width:26px;height:26px;font-size:15px}}
 @media (max-width:640px){.cal{flex-wrap:wrap;row-gap:2px}}
+/* weekly poster: pinned first in the list while its week runs */
+.card.pinned{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.card.pinned .slides{height:340px}
+.card.pinned .slides img{object-fit:contain}
+.pin-b{position:absolute;top:10px;inset-inline-start:10px;z-index:3;background:var(--acc);color:#fff;font:700 12px var(--fb);padding:4px 10px;border-radius:99px}

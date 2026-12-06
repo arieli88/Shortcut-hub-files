@@ -21,6 +21,14 @@ export async function tg<T = unknown>(method: string, body?: object): Promise<T>
   return j.result as T;
 }
 
+/** download a photo the user sent (Telegram keeps it up to 20MB) */
+export async function download(fileId: string) {
+  const f = await tg<{ file_path: string }>("getFile", { file_id: fileId });
+  const r = await fetch(`https://api.telegram.org/file/bot${token()}/${f.file_path}`, { cache: "no-store" });
+  if (!r.ok) throw new Error("לא הצלחתי להוריד את התמונה מטלגרם");
+  return Buffer.from(await r.arrayBuffer());
+}
+
 /** the bot's menu: fixed commands, then one command per category, in the site's order */
 export const syncCommands = (cats: Cats) =>
   tg("setMyCommands", { commands: [...FIXED_CMDS, ...Object.entries(cats)].map(([command, description]) => ({ command, description: description.slice(0, 256) })) });

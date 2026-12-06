@@ -10,7 +10,7 @@ export const POST = admin(async (req: Request) => {
   if (!secret || !/^[A-Za-z0-9_-]{16,256}$/.test(secret)) throw new Error("TELEGRAM_WEBHOOK_SECRET חסר או קצר (16+ תווים: אותיות, ספרות, _ או -)");
   const url = new URL("/api/bot", req.url).toString();
   if (!url.startsWith("https://")) throw new Error("טלגרם צריך כתובת https. מחברים אחרי העלאה ל-Vercel");
-  await tg("setWebhook", { url, secret_token: secret, allowed_updates: ["message"], drop_pending_updates: true });
+  await tg("setWebhook", { url, secret_token: secret, allowed_updates: ["message", "callback_query"], drop_pending_updates: true });
   await syncCommands((await getHub(true)).cats);
   return Response.json({ url });
 });
