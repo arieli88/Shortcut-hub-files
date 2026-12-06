@@ -34,11 +34,17 @@ function help(h: Hub) {
 }
 
 async function answer(text: string, hub: Loaded): Promise<string> {
+  // plain text without / is a search
+  if (!text.trim().startsWith("/")) text = "/search " + text;
   const [cmd0, ...rest] = text.trim().split(/\s+/);
   const cmd = cmd0.replace(/^\//, "").replace(/@.*$/, "").toLowerCase();
   const arg = rest.join(" ").trim();
 
-  if (cmd === "start" || cmd === "help") return help(hub);
+  if (cmd === "start") return `✅ <b>סיים לטעון. עכשיו תשלח</b>
+פקודה מהתפריט, או סתם מילה לחיפוש.
+
+` + help(hub);
+  if (cmd === "help") return help(hub);
   if (cmd in hub.cats) return `<b>${esc(hub.cats[cmd])}</b>\n\n` + list(hub.items.filter((i) => i.cat === cmd), "אין עדיין פריטים.");
   if (cmd === "search") {
     if (!arg) return "מה לחפש? <code>/search wifi</code>";
@@ -77,6 +83,8 @@ export async function POST(req: Request) {
 כדי לקבל גישה, מוסיפים את הקוד הזה ל-TELEGRAM_ALLOWED_IDS ב-Vercel:
 <code>${idCode(msg.from.id)}</code>`;
   else {
+    // show "typing…" at once: the first message after a quiet spell also wakes the function (a second or two)
+    tg("sendChatAction", { chat_id: msg.chat.id, action: "typing" }).catch(() => {});
     try { text = await answer(msg.text, await getHub(true)); }
     catch (e) { text = "שגיאה: " + esc(e instanceof Error ? e.message : String(e)); }
   }
