@@ -287,7 +287,7 @@ function BotTab({ d, act }: { d: Data; act: (fn: () => Promise<unknown>, done: s
         </div>
       </div>
       <div className="box"><h3>מי מורשה</h3>
-        <p>הבוט עונה רק ל-Telegram ID שברשימה. לכל אחד אחר הוא עונה &quot;אין הרשאה&quot; ומראה לו את ה-ID שלו, כדי שיהיה קל להוסיף מכשיר.</p>
+        <p>הבוט עונה רק למי שהקוד שלו ברשימה. הקוד הוא Telegram ID מוצפן (hash), כך שהמספרים לא גלויים. מי שלא ברשימה מקבל מהבוט את הקוד שלו, מוכן להדבקה.</p>
         <div className="env">{d.bot.ids.map((id) => <div key={id}><code>{id}</code></div>)}{!d.bot.ids.length && <p className="note">אין עדיין.</p>}</div>
         <p className="note" style={{ marginTop: 8 }}>הרשימה נשמרת ב-Vercel ולא ב-GitHub הציבורי: Settings ← Environment Variables ← <code dir="ltr">TELEGRAM_ALLOWED_IDS</code>, מספרים מופרדים בפסיק. אחרי שינוי צריך Redeploy.</p>
       </div>

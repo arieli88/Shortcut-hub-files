@@ -1,11 +1,16 @@
 import { env } from "@/lib/env";
 /* Server only. Telegram Bot API calls. */
+import { createHash } from "crypto";
 import { FIXED_CMDS, type Cats } from "./types";
 
 const token = () => env("TELEGRAM_BOT_TOKEN") || "";
 export const botConfigured = () => Boolean(token());
-/** numeric Telegram IDs allowed to use the bot, comma separated in TELEGRAM_ALLOWED_IDS */
-export const allowedIds = () => (env("TELEGRAM_ALLOWED_IDS") || "").split(/[\s,]+/).filter((x) => /^\d{5,15}$/.test(x));
+/** a Telegram ID as kept in TELEGRAM_ALLOWED_IDS: a hash, so the list does not show the numbers.
+    shortcut: unsalted, so someone who sees the list could brute-force 10-digit IDs; the list is private in Vercel anyway */
+export const idCode = (id: number | string) => "u_" + createHash("sha256").update("my-hub-tg:" + id).digest("hex").slice(0, 20);
+/** codes (or plain numeric IDs) allowed to use the bot, comma separated */
+export const allowedIds = () => env("TELEGRAM_ALLOWED_IDS").split(/[\s,]+/).filter((x) => /^(u_[0-9a-f]{20}|\d{5,15})$/.test(x));
+export const isAllowed = (id: number) => allowedIds().some((x) => x === idCode(id) || x === String(id));
 
 export async function tg<T = unknown>(method: string, body?: object): Promise<T> {
   const r = await fetch(`https://api.telegram.org/bot${token()}/${method}`, {

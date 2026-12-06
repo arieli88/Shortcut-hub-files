@@ -2,7 +2,7 @@ import { env } from "@/lib/env";
 /* Telegram webhook. Telegram signs every call with TELEGRAM_WEBHOOK_SECRET in a header;
    anything else is refused. Only IDs in TELEGRAM_ALLOWED_IDS get answers. */
 import { clean, getHub, nextId, orphaned, save, type Loaded } from "@/lib/store";
-import { allowedIds, tg } from "@/lib/telegram";
+import { idCode, isAllowed, tg } from "@/lib/telegram";
 import { FIXED_CMDS, type Hub, type Item } from "@/lib/types";
 
 type Msg = { chat: { id: number }; from?: { id: number }; text?: string };
@@ -73,7 +73,9 @@ export async function POST(req: Request) {
   if (!msg?.text || !msg.from) return Response.json({ ok: true });
 
   let text: string;
-  if (!allowedIds().includes(String(msg.from.id))) text = `אין הרשאה. ה-ID שלך: <code>${msg.from.id}</code>`;
+  if (!isAllowed(msg.from.id)) text = `אין הרשאה.
+כדי לקבל גישה, מוסיפים את הקוד הזה ל-TELEGRAM_ALLOWED_IDS ב-Vercel:
+<code>${idCode(msg.from.id)}</code>`;
   else {
     try { text = await answer(msg.text, await getHub(true)); }
     catch (e) { text = "שגיאה: " + esc(e instanceof Error ? e.message : String(e)); }
