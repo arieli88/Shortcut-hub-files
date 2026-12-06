@@ -15,7 +15,7 @@ type Msg = {
   photo?: { file_id: string }[]; reply_to_message?: { text?: string };
 };
 type Btn = { text: string; callback_data: string };
-type Out = { text: string; markup?: object; pics?: Item; edit?: boolean }; // edit: replace the tapped message
+type Out = { text: string; markup?: object; pics?: { i: Item; n: number; mid?: number }; edit?: boolean; drop?: boolean }; // edit: replace the tapped message, drop: delete it
 
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
 
@@ -104,22 +104,25 @@ async function photo(msg: Msg, hub: Loaded): Promise<string> {
   return weekly ? `📌 הפוסטר של <b>${esc(item.title)}</b> נעוץ באתר עד מוצאי שבת.` : `נוספה תמונה ל<b>${esc(item.title)}</b> ✓ (${(item.imgs?.length || 0) + 1} תמונות)`;
 }
 
-/** every image of an item as albums of up to 10; images that Telegram cannot fetch come back as links */
-async function sendPics(chat: number, i: Item) {
+/** a place's images as one message: next/previous swap the image in place, "to menu" deletes it.
+    `mid` = the gallery message to edit; without it a new one is sent (skipping images Telegram cannot fetch) */
+async function gallery(chat: number, i: Item, n: number, mid?: number) {
   const url = (s: string) => (isStored(s) ? `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${s}` : s);
-  const all = [...(i.week?.from === weekStart() ? [i.week.img] : []), ...(i.imgs || [])].map(url);
-  if (!all.length) return tg("sendMessage", { chat_id: chat, text: `אין תמונות ל${i.title}.` });
-  const bad: string[] = [];
-  for (let n = 0; n < all.length; n += 10) {
-    const part = all.slice(n, n + 10);
-    try {
-      if (part.length === 1) await tg("sendPhoto", { chat_id: chat, photo: part[0], caption: n ? undefined : i.title });
-      else await tg("sendMediaGroup", { chat_id: chat, media: part.map((u, k) => ({ type: "photo", media: u, ...(n + k ? {} : { caption: i.title }) })) });
-    } catch {
-      for (const u of part) await tg("sendPhoto", { chat_id: chat, photo: u }).catch(() => bad.push(u));
-    }
+  const poster = i.week?.from === weekStart();
+  const all = [...(poster ? [i.week!.img] : []), ...(i.imgs || [])].map(url);
+  if (!all.length) return tg("sendMessage", { chat_id: chat, text: `אין תמונות ל${esc(i.title)}.`, parse_mode: "HTML", reply_markup: back() });
+  const at = (k: number) => ((k % all.length) + all.length) % all.length;
+  const view = (k: number) => ({
+    caption: `${i.title} · ${k + 1}/${all.length}${poster && k === 0 ? " · 📌 פוסטר השבוע" : ""}`,
+    reply_markup: { inline_keyboard: [...(all.length > 1 ? [[b("הבאה ⏩", `g:${i.id}:${at(k + 1)}`), b("⏪ הקודמת", `g:${i.id}:${at(k - 1)}`)]] : []), [b("🏠 לתפריט", "X")]] },
+  });
+  n = at(n);
+  if (mid) return tg("editMessageMedia", { chat_id: chat, message_id: mid, media: { type: "photo", media: all[n], caption: view(n).caption }, reply_markup: view(n).reply_markup })
+    .catch(() => tg("editMessageCaption", { chat_id: chat, message_id: mid, ...view(n), caption: view(n).caption + "\nהתמונה לא נטענה: " + all[n] }));
+  for (let k = 0; k < all.length; k++) {
+    try { return await tg("sendPhoto", { chat_id: chat, photo: all[at(n + k)], ...view(at(n + k)) }); } catch { /* try the next image */ }
   }
-  if (bad.length) await tg("sendMessage", { chat_id: chat, text: "לא נטענו:\n" + bad.join("\n"), link_preview_options: { is_disabled: true } });
+  return tg("sendMessage", { chat_id: chat, text: "אף תמונה לא נטענה.", reply_markup: back() });
 }
 
 const addMenu = back([[b(B.week, "W"), b("🖼 תמונה למקום", "I")]]);
@@ -135,7 +138,7 @@ async function answer(msg: Msg, hub: Loaded): Promise<Out> {
 
   // "<place> תמונות"
   const pics = text.match(/^(.+?)\s+תמונות$/);
-  if (pics && !text.startsWith("/")) { const i = one(hub, pics[1]); if (typeof i !== "string") return { text: "", pics: i }; }
+  if (pics && !text.startsWith("/")) { const i = one(hub, pics[1]); if (typeof i !== "string") return { text: "", pics: { i, n: 0 } }; }
   // plain text without / is a search
   if (!text.startsWith("/")) text = "/search " + text;
   const [cmd0, ...rest] = text.split(/\s+/);
@@ -171,8 +174,8 @@ async function answer(msg: Msg, hub: Loaded): Promise<Out> {
   return { text: "לא מכיר את הפקודה.", markup: MENU };
 }
 
-/** a tap on a button. Menus: M W I P C S A H. Per item: "w:45" weekly poster, "i:45" add image, "p:45" send images. "c:slug" a category */
-async function tap(data: string, hub: Loaded): Promise<Out> {
+/** a tap on a button. Menus: M W I P C S A H. Per item: "w:45" weekly poster, "i:45" add image, "p:45" images, "g:45:2" image 3 of the gallery, X close it. "c:slug" a category */
+async function tap(data: string, hub: Loaded, mid?: number): Promise<Out> {
   const menus: Record<string, () => Out> = {
     M: () => ({ text: START, markup: MENU }),
     W: () => ({ text: "📅 של איזה מקום הפוסטר?", markup: picker(hub, "w") }),
@@ -183,14 +186,16 @@ async function tap(data: string, hub: Loaded): Promise<Out> {
     H: () => ({ text: help(hub), markup: back() }),
   };
   if (data in menus) return { ...menus[data](), edit: true };
+  if (data === "X") return { text: START, markup: MENU, drop: true };
   if (data === "S") return { text: ASK.search, markup: force("מילה לחיפוש") };
-  const [act, key] = data.split(":");
+  const [act, key, k] = data.split(":");
   if (act === "c") return key in hub.cats ? { text: catList(hub, key), markup: back([], "C"), edit: true } : { text: "אין קטגוריה כזו.", markup: back(), edit: true };
   const i = hub.items.find((x) => x.id === Number(key));
   if (!i) return { text: "הפריט כבר לא קיים.", markup: back(), edit: true };
   if (act === "w") return { text: `${ASK.week} ${esc(i.title)} #${i.id}`, markup: force("שלח תמונה") };
   if (act === "i") return { text: `${ASK.img} ${esc(i.title)} #${i.id}`, markup: force("שלח תמונה") };
-  return { text: "", pics: i };
+  if (act === "g") return { text: "", pics: { i, n: Number(k) || 0, mid } };
+  return { text: "", pics: { i, n: 0 }, drop: true };
 }
 
 export async function POST(req: Request) {
@@ -211,8 +216,9 @@ export async function POST(req: Request) {
     tg("sendChatAction", { chat_id: chat, action: msg?.photo ? "upload_photo" : "typing" }).catch(() => {});
     try {
       const hub = await getHub(true);
-      out = cb ? await tap(cb.data!, hub) : await answer(msg!, hub);
-      if (out.pics) await sendPics(chat, out.pics);
+      out = cb ? await tap(cb.data!, hub, cb.message?.message_id) : await answer(msg!, hub);
+      if (out.drop && cb?.message) await tg("deleteMessage", { chat_id: chat, message_id: cb.message.message_id }).catch(() => {});
+      if (out.pics) await gallery(chat, out.pics.i, out.pics.n, out.pics.mid);
     } catch (e) { out = { text: "שגיאה: " + esc(e instanceof Error ? e.message : String(e)) }; }
   }
   // answer Telegram with 200 even if sending fails, so it does not retry the same update forever
