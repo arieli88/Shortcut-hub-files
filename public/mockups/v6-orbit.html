@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub v6 — Orbit</title>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Heebo:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0D;--bg2:#16161A;--gold:#C9A96E;--iv:#EDE6DA;--mut:#8d877c}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+body{background:var(--bg);color:var(--iv);font-family:Heebo,sans-serif;font-weight:300;overflow-x:hidden}
+.bf{font-family:Bellefair,serif}.cg{font-family:'Cormorant Garamond',serif}.mono{font-family:'JetBrains Mono',monospace}
+header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:30px;padding:26px 5vw;font-size:13px;letter-spacing:.15em}
+header .logo{font:22px Bellefair;letter-spacing:.3em;color:var(--gold)}
+header .sp{flex:1}
+header input{background:none;border:0;border-bottom:1px solid #c9a96e55;color:var(--iv);font:300 14px Heebo;padding:6px 2px;width:200px;outline:0;letter-spacing:.05em}
+header input:focus{border-color:var(--gold)}
+header button{background:none;border:1px solid #c9a96e66;color:var(--gold);padding:8px 18px;font:400 12px Heebo;letter-spacing:.2em;cursor:pointer}
+/* hero with cursor spotlight */
+.hero{height:100vh;position:relative;display:grid;place-items:center;overflow:hidden;text-align:center}
+.engr{position:absolute;inset:-5%;font:400 30px/1.6 'JetBrains Mono';color:#c9a96e;opacity:.9;word-break:break-all;direction:ltr;
+ -webkit-mask:radial-gradient(260px circle at var(--x,50%) var(--y,50%),#000 0%,#0008 35%,transparent 70%);mask:radial-gradient(260px circle at var(--x,50%) var(--y,50%),#000 0%,#0008 35%,transparent 70%);opacity:.18}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,var(--bg) 80%);pointer-events:none}
+.hin{position:relative;z-index:2}
+.small{font:400 12px Heebo;letter-spacing:.5em;color:var(--gold)}
+h1{font:clamp(70px,13vw,200px)/1 Bellefair;margin:22px 0;position:relative;
+ background:linear-gradient(100deg,var(--iv) 0%,var(--iv) 40%,#fff6dd 48%,var(--gold) 50%,var(--iv) 56%,var(--iv) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hin p{font:italic 400 clamp(20px,2vw,28px) 'Cormorant Garamond';color:var(--mut)}
+.line{width:1px;height:80px;background:linear-gradient(var(--gold),transparent);margin:40px auto 0}
+/* orbit */
+.orbit{height:100vh;position:relative;overflow:hidden;perspective:1400px}
+.orbit::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 60% at 50% 55%,#c9a96e18,transparent 70%)}
+.otitle{position:absolute;top:13vh;right:5vw;z-index:5}
+.otitle h2{font:clamp(40px,5vw,72px)/1 Bellefair}
+.otitle span{font:italic 22px 'Cormorant Garamond';color:var(--gold)}
+.cyl{position:absolute;left:50%;top:55%;width:0;height:0;transform-style:preserve-3d}
+.oc{position:absolute;width:230px;height:300px;margin:-150px -115px;background:linear-gradient(160deg,#1d1c21,#111114);border:1px solid #c9a96e33;padding:22px;backface-visibility:hidden;display:flex;flex-direction:column;transition:border-color .4s,filter .4s,opacity .4s}
+.oc .c{font:11px Heebo;letter-spacing:.3em;color:var(--gold)}
+.oc h3{font:28px/1.1 Bellefair;margin:14px 0 auto}
+.oc .g{font:12px 'JetBrains Mono';color:var(--mut);direction:ltr;text-align:left;word-break:break-all;max-height:70px;overflow:hidden}
+.oc .n{position:absolute;bottom:16px;left:20px;font:italic 40px 'Cormorant Garamond';color:#c9a96e44}
+.oc.front{border-color:var(--gold);box-shadow:0 0 60px #c9a96e22}
+.oc.dim{opacity:.15}
+.detail{position:absolute;left:5vw;bottom:10vh;width:min(380px,40vw);z-index:5;border-top:1px solid var(--gold);padding-top:18px}
+.detail .c{font:11px Heebo;letter-spacing:.3em;color:var(--gold)}
+.detail h3{font:clamp(30px,3vw,46px)/1.05 Bellefair;margin:10px 0}
+.detail p{color:var(--mut);line-height:1.6}
+.detail pre{font:13px 'JetBrains Mono';direction:ltr;text-align:left;color:var(--iv);background:var(--bg2);padding:12px;margin-top:12px;white-space:pre-wrap;word-break:break-all;border-right:2px solid var(--gold)}
+.detail .acts{display:flex;gap:10px;margin-top:14px}
+.detail button{background:var(--gold);color:var(--bg);border:0;padding:9px 18px;font:500 12px Heebo;letter-spacing:.15em;cursor:pointer}
+.detail .k{font:20px 'JetBrains Mono';direction:ltr;text-align:right;letter-spacing:.1em;color:var(--gold)}
+.cats{position:absolute;bottom:4vh;right:5vw;display:flex;gap:22px;z-index:5;font-size:12px;letter-spacing:.2em}
+.cats span{color:var(--mut);transition:color .3s}.cats span.on{color:var(--gold)}
+/* vault */
+.vault{padding:20vh 5vw;display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:center}
+.vault h2{font:clamp(44px,5vw,80px)/1 Bellefair}
+.vault p{color:var(--mut);margin-top:18px;line-height:1.7;max-width:420px}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vc{aspect-ratio:3/4;border:1px solid #c9a96e33;background:var(--bg2);position:relative;overflow:hidden;padding:18px}
+.vc h4{font:22px Bellefair;filter:blur(6px)}
+.vc .lk{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:var(--gold)}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#c9a96e30 50%,transparent 70%);translate:-100% 0;animation:sweep 4s infinite}
+.vc:nth-child(2)::after{animation-delay:.6s}.vc:nth-child(3)::after{animation-delay:1.2s}
+@keyframes sweep{60%,100%{translate:100% 0}}
+footer{border-top:1px solid #c9a96e33;margin:0 5vw;padding:5vh 0;display:flex;justify-content:space-between;color:var(--mut);font-size:12px;letter-spacing:.2em}
+@media (max-width:800px){header input{width:110px}.detail{position:absolute;left:5vw;right:5vw;width:auto;bottom:3vh;background:#0b0b0de6;padding:14px}.cyl{top:44%}.detail pre{max-height:80px;overflow:auto}.oc{width:170px;height:230px;margin:-115px -85px}.vault{grid-template-columns:1fr}.cats{display:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">MY · HUB</div><div class="sp"></div><input id="q" placeholder="חיפוש באוסף" autocomplete="off"><button>כניסה</button></header>
+
+<section class="hero" id="hero">
+  <div class="engr" id="engr"></div>
+  <div class="hin">
+    <div class="small">PERSONAL COLLECTION · MMXXVI</div>
+    <h1 id="h1">האוסף</h1>
+    <p>כל מה ששווה לשמור — נבחר, מתויג, ומחכה לרגע הנכון.</p>
+    <div class="line"></div>
+  </div>
+</section>
+
+<section class="orbit" id="orbit">
+  <div class="otitle"><h2>במסלול</h2><span>${HUB.ITEMS.length} pieces in orbit</span></div>
+  <div class="cyl" id="cyl"></div>
+  <div class="detail" id="detail"></div>
+  <div class="cats" id="cats"></div>
+</section>
+
+<section class="vault">
+  <div><div class="small">THE VAULT</div><h2>מה שפרטי —<br>נשאר פרטי.</h2><p>פריטים שסומנו כפרטיים לא מופיעים לאורחים. רק אחרי כניסה, או מהבוט שמכיר רק אותך.</p></div>
+  <div class="vgrid" id="vgrid"></div>
+</section>
+
+<footer><span>MY · HUB</span><span>NEON · GITHUB · TELEGRAM</span><span>© 2026</span></footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="shared/data.js"></script>
+<script src="shared/common.js"></script>
+<script>
+const {$,$$,esc}=H, lenis=H.smooth();
+const CATS=HUB.CATS,ITEMS=HUB.ITEMS,N=ITEMS.length;
+$('.otitle span').textContent=`${N} pieces in orbit`;
+
+/* hero: engraved glyph field revealed by a spotlight */
+$('#engr').textContent='Ctrl+Shift+T ⌘ Win+R ⌥ curl ⎋ wmic ⇧ =TEXT() ⌫ '.repeat(60);
+$('#hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();gsap.to('#engr',{'--x':e.clientX-r.left+'px','--y':e.clientY-r.top+'px',duration:.6})});
+gsap.fromTo('#h1',{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:3.2,ease:'power2.inOut',repeat:-1,repeatDelay:2.5});
+gsap.from('.hin>*',{opacity:0,y:30,filter:'blur(10px)',stagger:.2,duration:1.8,ease:'power3.out'});
+gsap.to('.hin',{scale:.9,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* flagship: cylinder of every item, rotated by scroll */
+// radius just big enough that neighbouring cards never overlap
+const R=()=>N*(($('.oc')?.offsetWidth)||230)*1.08/(2*Math.PI),step=360/N;
+$('#cyl').innerHTML=ITEMS.map((i,n)=>`<article class="oc" data-n="${n}"><div class="c">${CATS[i.cat].he.toUpperCase()}</div><h3>${esc(i.title)}</h3><div class="g">${esc(H.gist(i))}</div><div class="n">${String(n+1).padStart(2,'0')}</div></article>`).join('');
+const cards=$$('.oc');
+const place=()=>cards.forEach((c,n)=>c.style.transform=`rotateY(${n*step}deg) translateZ(${R()}px)`);place();addEventListener('resize',place);
+const cyl={rot:0};let front=-1;
+const keys=Object.keys(CATS);
+$('#cats').innerHTML=keys.map(k=>`<span data-k="${k}">${CATS[k].he}</span>`).join('');
+function detail(i){$('#detail').innerHTML=`<div class="c">${CATS[i.cat].he} · ${i.pub?'ציבורי':'פרטי'}</div><h3>${esc(i.title)}</h3>${i.body?`<p>${esc(i.body)}</p>`:''}
+ ${i.keys?`<div class="k">${i.keys.join(' + ')}</div>`:''}${i.code?`<pre>${esc(i.code)}</pre>`:''}${i.rank?`<p style="color:var(--gold)">${'✦'.repeat(i.rank)} · ${esc(i.addr)}</p>`:''}
+ <div class="acts">${i.code?`<button data-copy="${esc(i.code)}" data-done="הועתק">העתק</button>`:''}<button style="background:none;border:1px solid var(--gold);color:var(--gold)">${i.tags.map(t=>'#'+esc(t)).join(' ')}</button></div>`;
+ gsap.from('#detail>*',{opacity:0,y:14,stagger:.05,duration:.6,ease:'power3.out'})}
+function spin(){$('#cyl').style.transform=`translateZ(${-R()}px) rotateX(-8deg) rotateY(${-cyl.rot}deg)`;
+ const f=((Math.round(cyl.rot/step)%N)+N)%N;if(f!==front){front=f;cards.forEach((c,n)=>c.classList.toggle('front',n===f));detail(ITEMS[f]);
+  $$('#cats span').forEach(s=>s.classList.toggle('on',s.dataset.k===ITEMS[f].cat))}}
+const st=ScrollTrigger.create({trigger:'#orbit',pin:true,start:'top top',end:'+=320%',snap:{snapTo:1/(N-1),duration:.4,ease:'power2.inOut'},
+ onUpdate:s=>gsap.to(cyl,{rot:s.progress*(360-step),duration:.9,ease:'power3.out',overwrite:true,onUpdate:spin})});
+spin();
+// jump to a category / search hit by scrolling to its angle
+function goTo(n){consty=st.start+(st.end-st.start)*(n/(N-1));lenis?lenis.scrollTo(y,{duration:1.6}):scrollTo(0,y)}
+$('#cats').addEventListener('click',e=>{const k=e.target.dataset.k;if(k)goTo(ITEMS.findIndex(i=>i.cat===k))});
+$('#cats').style.cursor='pointer';
+$('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();const hits=ITEMS.map(i=>H.match(i,q));cards.forEach((c,n)=>c.classList.toggle('dim',!!q&&!hits[n]));
+ const first=hits.indexOf(true);if(q&&first>=0)goTo(first)});
+
+/* vault */
+$('#vgrid').innerHTML=ITEMS.filter(i=>!i.pub).map(i=>`<div class="vc"><div class="small" style="font-size:10px">${CATS[i.cat].he}</div><h4>${esc(i.title)}</h4><div class="lk">🔒</div></div>`).join('');
+gsap.from('.vc',{y:60,opacity:0,stagger:.15,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'.vault',start:'top 70%'}});
+gsap.from('.vault h2',{opacity:0,filter:'blur(12px)',duration:1.6,scrollTrigger:{trigger:'.vault',start:'top 70%'}});
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub v4 — HUB-OS</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;700&family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ph:#FFB000;--bg:#0d0a03;--dim:#ffb00055;--glow:0 0 6px #ffb000aa}
+:root[data-ph=green]{--ph:#5CFF8A;--bg:#03100a;--dim:#5cff8a55;--glow:0 0 6px #5cff8aaa}
+:root[data-ph=ice]{--ph:#BFE6FF;--bg:#05080d;--dim:#bfe6ff55;--glow:0 0 6px #bfe6ffaa}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+body{background:#050505;color:var(--ph);font-family:'JetBrains Mono',monospace;overflow-x:hidden}
+.vt{font-family:VT323,monospace}
+/* ---- intro: monitor in a dark room ---- */
+.room{height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#1a1408 0%,#050505 65%)}
+.monitor{width:min(760px,86vw);aspect-ratio:4/3.3;background:linear-gradient(#d9d2bf,#b7ae96);border-radius:26px 26px 18px 18px;padding:5% 5% 12%;position:relative;box-shadow:0 60px 120px #000,inset 0 -8px 0 #9a917a;will-change:transform}
+.monitor::after{content:"HUB-OS · 1987";position:absolute;bottom:4%;right:7%;font:700 12px 'JetBrains Mono';color:#7a715c;letter-spacing:.2em}
+.monitor .led{position:absolute;bottom:5%;left:8%;width:10px;height:10px;border-radius:50%;background:#3f3;box-shadow:0 0 10px #3f3}
+.glass{width:100%;height:100%;background:var(--bg);border-radius:18px/24px;overflow:hidden;position:relative;box-shadow:inset 0 0 60px #000}
+.boot{padding:5% 6%;font:clamp(14px,1.9vw,20px)/1.35 VT323;white-space:pre-wrap;direction:ltr;text-align:left;text-shadow:var(--glow)}
+.stand{width:30%;height:60px;margin:-2px auto 0;background:linear-gradient(#b7ae96,#8d856f);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.hint{position:absolute;bottom:28px;left:50%;translate:-50% 0;font:13px 'JetBrains Mono';color:#7a715c;letter-spacing:.25em}
+/* CRT layers used both in monitor and desktop */
+.crt::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,#0000 0 2px,#0005 2px 3px);mix-blend-mode:multiply}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:51;background:radial-gradient(ellipse at center,transparent 55%,#000c 100%);animation:flick 4s infinite steps(1)}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.85}48%{opacity:1}}
+/* ---- desktop ---- */
+.desk{height:100vh;position:relative;background:var(--bg);overflow:hidden;text-shadow:var(--glow)}
+.desk .wall{position:absolute;inset:0;background:
+  radial-gradient(circle at 50% 120%,var(--dim),transparent 60%),
+  repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 48px)}
+.logo-big{position:absolute;left:50%;top:44%;translate:-50% -50%;font:clamp(80px,14vw,220px)/1 VT323;opacity:.08;direction:ltr;white-space:nowrap}
+.icons{position:absolute;top:24px;right:24px;display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:18px 26px;z-index:2}
+.ic{width:96px;text-align:center;cursor:pointer;padding:6px;border:1px dashed transparent;background:none;color:var(--ph);font:inherit}
+.ic:hover,.ic:focus{border-color:var(--ph);outline:0}
+.ic .g{font:46px/1 VT323;display:block}
+.ic span{font:14px Heebo;display:block;margin-top:4px}
+.win{position:absolute;min-width:340px;max-width:min(620px,92vw);background:var(--bg);border:2px solid var(--ph);box-shadow:8px 8px 0 var(--dim);z-index:10;display:flex;flex-direction:column;max-height:70vh}
+.win .tb{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--ph);color:var(--bg);font:700 13px 'JetBrains Mono';cursor:grab;user-select:none;text-shadow:none;direction:ltr}
+.win .tb b{flex:1}
+.win .tb button{background:var(--bg);color:var(--ph);border:0;width:22px;height:20px;font:700 12px 'JetBrains Mono';cursor:pointer}
+.win .bd{padding:12px 14px;overflow:auto;font-size:14px;scrollbar-color:var(--ph) transparent}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 8px;border-bottom:1px dashed var(--dim);text-align:right;vertical-align:top}
+th{font-weight:700}
+td code{direction:ltr;display:block;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:12px}
+td .cp{background:none;border:1px solid var(--ph);color:var(--ph);font:11px 'JetBrains Mono';padding:1px 6px;cursor:pointer;margin-top:4px}
+td .cp:hover{background:var(--ph);color:var(--bg)}
+.he{font-family:Heebo}
+.term .bd{direction:ltr;text-align:left;font:17px/1.35 VT323;min-height:260px}
+.term .line{white-space:pre-wrap}
+.term .he{direction:rtl;text-align:right;display:block;font-family:Heebo;font-size:14px}
+.prompt{display:flex;gap:8px}
+.prompt input{flex:1;background:none;border:0;outline:0;color:var(--ph);font:17px VT323;text-shadow:var(--glow);caret-color:var(--ph)}
+.taskbar{position:absolute;inset:auto 0 0;height:40px;border-top:2px solid var(--ph);display:flex;align-items:center;gap:10px;padding:0 10px;z-index:30;background:var(--bg);direction:ltr}
+.taskbar button{background:none;border:1px solid var(--ph);color:var(--ph);font:700 13px 'JetBrains Mono';padding:4px 10px;cursor:pointer}
+.taskbar .tasks{flex:1;display:flex;gap:6px;overflow:hidden}
+.taskbar .tasks button{font-weight:400;max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+@media (max-width:700px){.icons{grid-template-rows:none;grid-template-columns:repeat(4,1fr);inset:16px 8px auto 8px}.ic{width:auto}.ic .g{font-size:34px}.win{left:4vw!important;right:4vw;min-width:0}}
+</style>
+</head>
+<body>
+<section class="room" id="room">
+  <div class="monitor" id="monitor"><div class="glass crt"><div class="boot" id="boot"></div></div><div class="led"></div></div>
+  <div class="hint">SCROLL TO ENTER ↓</div>
+</section>
+
+<section class="desk crt" id="desk">
+  <div class="wall"></div>
+  <div class="logo-big">HUB-OS</div>
+  <div class="icons" id="icons"></div>
+  <div class="taskbar">
+    <button id="startBtn">▣ START</button>
+    <div class="tasks" id="tasks"></div>
+    <button id="phBtn" title="phosphor">◐ PH</button>
+    <span id="clock">00:00</span>
+  </div>
+</section>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="shared/data.js"></script>
+<script src="shared/common.js"></script>
+<script>
+const {$,$$,esc}=H, lenis=H.smooth();
+const CATS=HUB.CATS, keys=Object.keys(CATS);
+
+/* ---- boot text types itself ---- */
+const BOOT=`HUB-OS BIOS v1.0   (c) 2026 arieli88
+CPU: VERCEL EDGE ........ OK
+MEM: 640K NEON POSTGRES . OK
+MOUNT github://Shortcut-hub-files .. OK
+LOADING ${HUB.ITEMS.length} ITEMS IN ${keys.length} DIRECTORIES
+${keys.map(k=>`  /${k.padEnd(10)} ${String(H.count(k)).padStart(2)} files`).join('\n')}
+TELEGRAM WEBHOOK ......... LISTENING
+AUTH: OWNER ONLY ......... LOCKED
+
+READY. SCROLL TO ENTER_`;
+(()=>{const el=$('#boot');let i=0;if(H.reduce){el.textContent=BOOT;return}
+ const step=()=>{i+=3;el.textContent=BOOT.slice(0,i);if(i<BOOT.length)setTimeout(step,12)};setTimeout(step,500)})();
+
+/* ---- flagship: zoom through the CRT glass into the desktop ---- */
+gsap.timeline({scrollTrigger:{trigger:'#room',start:'top top',end:'+=150%',pin:true,scrub:1}})
+ .to('.hint',{opacity:0,duration:.1})
+ .to('#monitor',{scale:()=>Math.max(innerWidth/($('#monitor').offsetWidth*.9),innerHeight/($('#monitor').offsetHeight*.8))*1.25,yPercent:4,ease:'power2.in',duration:1},0)
+ .to('#boot',{opacity:0,duration:.3},.6);
+gsap.from('#desk .icons .ic',{y:20,opacity:0,stagger:.05,scrollTrigger:{trigger:'#desk',start:'top 30%'}});
+
+/* ---- desktop icons ---- */
+const G={shortcuts:'⌘',scripts:'>_',links:'@',places:'¤',notes:'≡',tools:'⚒',misc:'?'};
+$('#icons').innerHTML=keys.map(k=>`<button class="ic" data-open="${k}"><span class="g vt">${G[k]}</span><span>${CATS[k].he}</span></button>`).join('')
+ +`<button class="ic" data-open="term"><span class="g vt">$_</span><span>טרמינל</span></button>`;
+
+/* ---- windows ---- */
+let z=20,n=0;const wins={};
+function win(id,title,html,cls=''){if(wins[id]){front(wins[id]);return wins[id]}
+ const w=document.createElement('div');w.className='win '+cls;w.innerHTML=`<div class="tb"><b>${title}</b><button data-min>_</button><button data-x>×</button></div><div class="bd">${html}</div>`;
+ const d=$('#desk');w.style.left=Math.min(60+n*34,d.clientWidth-380)+'px';w.style.top=(innerWidth<700?200:40)+(n*30)%(d.clientHeight*.3)+'px';n++;d.appendChild(w);wins[id]=w;front(w);
+ gsap.from(w,{scaleY:0,scaleX:.2,duration:.35,ease:'steps(6)',transformOrigin:'50% 0'});
+ w.querySelector('[data-x]').onclick=()=>{gsap.to(w,{scaleY:0,duration:.2,ease:'steps(4)',onComplete:()=>w.remove()});delete wins[id];tasks()};
+ w.querySelector('[data-min]').onclick=()=>{w.style.display='none';tasks()};
+ w.addEventListener('pointerdown',()=>front(w));drag(w,w.querySelector('.tb'));tasks();return w}
+function front(w){w.style.zIndex=++z;w.style.display=''}
+function drag(w,h){h.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON')return;const sx=e.clientX-w.offsetLeft,sy=e.clientY-w.offsetTop;h.setPointerCapture(e.pointerId);
+ const mv=e=>{w.style.left=e.clientX-sx+'px';w.style.top=Math.max(0,e.clientY-sy)+'px'};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',()=>h.removeEventListener('pointermove',mv),{once:true})})}
+function tasks(){$('#tasks').innerHTML=Object.entries(wins).map(([id,w])=>`<button data-task="${id}">${w.querySelector('.tb b').textContent}</button>`).join('')}
+const rows=L=>`<table><tr><th>שם</th><th>תוכן</th><th>תגיות</th></tr>${L.map(i=>`<tr><td class="he">${esc(i.title)}${i.pub?'':' 🔒'}${i.rank?`<br>${'*'.repeat(i.rank)} ${esc(i.addr)}`:''}</td>
+ <td>${i.keys?`<code>${i.keys.join('+')}</code>`:''}${i.code?`<code>${esc(i.code)}</code><button class="cp" data-copy="${esc(i.code)}" data-done="COPIED">COPY</button>`:''}${!i.code&&!i.keys?`<span class="he">${esc(i.body||i.url||'')}</span>`:''}</td>
+ <td>${i.tags.map(t=>'#'+esc(t)).join(' ')}</td></tr>`).join('')}</table>`;
+function openCat(k){win(k,`/${k}  —  ${H.count(k)} files`,rows(H.byCat(k)))}
+
+/* ---- terminal = search + commands ---- */
+function term(){const w=win('term','ariel@hub: ~','<div id="out"></div><div class="prompt"><span>$</span><input id="cmd" autocomplete="off" spellcheck="false"><span class="blink">█</span></div>','term');
+ const out=w.querySelector('#out'),inp=w.querySelector('#cmd'),print=(s,he)=>{out.insertAdjacentHTML('beforeend',`<div class="line ${he?'he':''}">${s}</div>`);w.querySelector('.bd').scrollTop=1e6};
+ if(!out.childNodes.length){print('HUB-OS shell. type <b>help</b>');}
+ inp.focus();
+ inp.onkeydown=e=>{if(e.key!=='Enter')return;const v=inp.value.trim();inp.value='';print('$ '+esc(v));const[c,...a]=v.split(/\s+/),arg=a.join(' ');
+  if(c==='help')print('ls · open &lt;dir&gt; · search &lt;text&gt; · cat &lt;id&gt; · theme · clear');
+  else if(c==='ls')print(keys.map(k=>`/${k.padEnd(10)} ${H.count(k)}`).join('\n'));
+  else if(c==='open'&&CATS[arg])openCat(arg);
+  else if(c==='search'||c==='s'){const L=HUB.ITEMS.filter(i=>H.match(i,arg.toLowerCase()));print(`${L.length} found`);L.forEach(i=>print(`#${i.id} ${esc(i.title)} — ${esc(H.gist(i))}`,true))}
+  else if(c==='cat'){const i=HUB.ITEMS.find(i=>i.id==arg);i?print(`${esc(i.title)}\n${esc(H.gist(i))}\n${i.tags.map(t=>'#'+esc(t)).join(' ')}`,true):print('no such item')}
+  else if(c==='theme')$('#phBtn').click();
+  else if(c==='clear')out.innerHTML='';
+  else if(v)print(`${esc(c)}: command not found`)}}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){o.dataset.open==='term'?term():openCat(o.dataset.open)}
+ const t=e.target.closest('[data-task]');if(t)front(wins[t.dataset.task])});
+$('#startBtn').onclick=term;
+const PH=['amber','green','ice'];let ph=0;$('#phBtn').onclick=()=>{ph=(ph+1)%3;document.documentElement.dataset.ph=PH[ph]};
+setInterval(()=>$('#clock').textContent=new Date().toTimeString().slice(0,5),1000);
+addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input')){e.preventDefault();term()}});
+// open two windows so the desktop feels alive
+ScrollTrigger.create({trigger:'#desk',start:'top 40%',once:true,onEnter:()=>{openCat('scripts');term()}});
+</script>
+</body>
+</html>

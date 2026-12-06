@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark" data-skin="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Personal Hub — mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--r:18px}
+[data-theme=dark]{--bg:#07080c;--bg2:#0d0f16;--fg:#eef0f7;--mut:#8a90a6;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--code:#0a0c12}
+[data-theme=light]{--bg:#f4f2ee;--bg2:#ebe8e1;--fg:#14151a;--mut:#62656f;--line:rgba(0,0,0,.09);--card:rgba(255,255,255,.7);--code:#f8f7f4}
+[data-skin=neon]{--acc:#7c5cff;--acc2:#20e3b2;--disp:'Rubik'}
+[data-skin=paper]{--acc:#ff4d1c;--acc2:#1c1c1c;--disp:'Rubik'}
+[data-skin=paper][data-theme=dark]{--acc2:#f4f2ee}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:'Heebo',sans-serif;transition:background .4s,color .4s}
+code,pre,.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:16px 16px auto;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;
+ background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line)}
+.logo{font-family:var(--disp);font-weight:900;letter-spacing:-.02em;font-size:18px}
+.logo b{color:var(--acc)}
+.bar .sp{flex:1}
+.cal{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);white-space:nowrap;margin-inline-start:8px}
+.cal b{color:var(--fg);font-weight:500}
+.cal i{font-style:normal;opacity:.35}
+.cal .wait{opacity:.4}
+.chip-btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px;font:500 13px 'Heebo';cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.chip-btn:hover{border-color:var(--acc)}
+.chip-btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip-btn svg{width:15px;height:15px;flex:none}
+.bot{background:#229ED9;border-color:#229ED9;color:#fff}
+.bot:hover{border-color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--bg)}
+#shatter{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:absolute;inset:auto 0 12vh;padding:0 6vw;pointer-events:none}
+.kicker{font:600 13px 'JetBrains Mono';color:var(--acc2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+[data-skin=paper] .kicker{color:#fff}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(48px,9vw,140px);line-height:.88;letter-spacing:-.04em;color:#fff;mix-blend-mode:difference}
+[data-skin=paper] h1{mix-blend-mode:normal;color:#fff;text-shadow:0 2px 40px rgba(0,0,0,.4)}
+.hero p{margin-top:18px;max-width:520px;color:rgba(255,255,255,.85);font-size:18px}
+.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:12px 'JetBrains Mono';color:rgba(255,255,255,.6);letter-spacing:.15em}
+
+/* ---------- controls ---------- */
+main{max-width:1280px;margin:0 auto;padding:60px 5vw 120px}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.head h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4vw,54px);letter-spacing:-.03em}
+.search{flex:1;min-width:260px;max-width:520px;position:relative}
+.search input{width:100%;padding:16px 50px 16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:500 16px 'Heebo';outline:none}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 20%,transparent)}
+.search span{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--mut)}
+kbd{font:11px 'JetBrains Mono';border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;background:var(--bg2)}
+.search kbd{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.cats .chip-btn{white-space:nowrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.tag{font:500 12px 'Heebo';padding:4px 10px;border-radius:999px;border:1px dashed var(--line);color:var(--mut);cursor:pointer;background:none}
+.tag.on{border-style:solid;border-color:var(--acc2);color:var(--fg)}
+.views{display:flex;gap:6px}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px;overflow:hidden;min-width:0;
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s;transform-style:preserve-3d;opacity:0;translate:0 30px;animation:in .7s forwards}
+@keyframes in{to{opacity:1;translate:0 0}}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 22%,transparent),transparent 45%)}
+.card:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.card:hover::before{opacity:1}
+[data-skin=paper] .card{border-radius:4px;box-shadow:6px 6px 0 var(--acc2);border:1.5px solid var(--acc2)}
+[data-skin=paper] .card:hover{box-shadow:10px 10px 0 var(--acc)}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:12px;font-size:12px;color:var(--mut)}
+.lock{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.card h3{font:700 19px 'Heebo';margin-bottom:8px;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.card h3 .logo-ic{width:26px;height:26px;border-radius:7px;object-fit:contain;background:#fff;padding:2px;flex:none}
+.card p{color:var(--mut);font-size:14px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.card p a{color:var(--acc2)}
+[data-skin=paper] .card p a{color:var(--acc)}
+.code{position:relative;margin-top:10px;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 12px 12px 44px;direction:ltr;text-align:left;
+ font-size:12.5px;white-space:pre-wrap;word-break:break-all;color:var(--acc2);max-height:170px;overflow:auto}
+[data-skin=paper] .code{color:var(--fg)}
+.copy{position:absolute;left:8px;top:8px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:7px;font-size:11px;padding:3px 6px;cursor:pointer}
+.keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px;direction:ltr;justify-content:flex-end;margin-top:10px}
+.keys kbd{font-size:15px;padding:6px 11px}
+.stars{color:#ffb547;letter-spacing:2px;margin-top:8px}
+.addr{margin-top:6px;font-size:13px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.act{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:999px;padding:6px 12px;font:500 13px 'Heebo';cursor:pointer;text-decoration:none}
+.act:hover{border-color:var(--acc)}
+.act svg{width:15px;height:15px;flex:none}
+.act.waze{background:#33ccff;border-color:#33ccff;color:#0b1d2a}
+.act.gmaps{background:#fff;border-color:#dadce0;color:#1f1f1f}
+.act.go{background:var(--acc);border-color:var(--acc);color:#fff}
+.c-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}
+.c-tags span{font-size:11px;color:var(--mut);background:var(--bg2);border-radius:6px;padding:2px 7px}
+/* places: a slideshow of photos; a photo that fails to load is dropped, then looked up again or hidden */
+.slides{position:relative;height:170px;margin:-18px -18px 14px;background:var(--bg2);overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease,transform 6s linear;transform:scale(1.06)}
+.slides img.on{opacity:1;transform:scale(1)}
+.dots{position:absolute;bottom:8px;left:50%;translate:-50% 0;display:flex;gap:5px;z-index:2}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dots i.on{background:#fff}
+[data-skin=paper] .slides{margin:-18px -18px 14px;border-bottom:1.5px solid var(--acc2)}
+
+/* ---------- popup ---------- */
+dialog{margin:auto;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--fg);padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.dl-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dl-h h4{font:700 17px 'Heebo';flex:1}
+.dl-b{padding:18px;display:grid;gap:12px}
+.dl-b iframe{width:100%;height:280px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.dl-b .note{color:var(--mut);font-size:14px;line-height:1.6}
+.dl-b .out{font:700 26px 'Heebo';padding:14px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.dl-b .out small{display:block;font:500 12px 'Heebo';color:var(--mut);margin-bottom:4px}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:right;font:600 12px 'JetBrains Mono';color:var(--mut);letter-spacing:.08em;padding:12px 10px;border-bottom:1px solid var(--line)}
+td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--card)}
+td code{direction:ltr;display:inline-block;color:var(--acc2);font-size:12px}
+.hidden{display:none!important}
+.legend{margin-top:60px;padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-size:14px;line-height:1.7}
+.toast{position:fixed;bottom:24px;left:50%;translate:-50% 20px;z-index:40;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
+.toast.on{opacity:1;translate:-50% 0}
+
+@media (max-width:900px){.cal .gd{display:none}.cal .gd+i{display:none}}
+@media (max-width:640px){
+ .bar{inset:10px 10px auto;flex-wrap:wrap;gap:8px;padding:8px 10px;border-radius:20px}
+ .bar .lbl{display:none}
+ .chip-btn{padding:6px 10px}
+ .cal{order:9;flex-basis:100%;justify-content:center;margin:0;font-size:11.5px;gap:6px}
+ .cal .gd,.cal .gd+i{display:inline}
+ /* the phone hero only needs room for the words: no empty sky above them */
+ .hero{height:62svh;min-height:430px}
+ .hero-in{bottom:6vh;padding:0 18px}
+ .hero p{font-size:15px;margin-top:12px}
+ .hint{display:none}
+ main{padding:28px 12px 80px}
+ .head{gap:10px;margin-bottom:16px}
+ .search{min-width:100%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:12px;--r:14px}
+ .card h3{font-size:15px;gap:6px}
+ .card h3 .logo-ic{width:20px;height:20px}
+ .card p{font-size:12.5px}
+ .c-top{font-size:10.5px;margin-bottom:8px;flex-wrap:wrap}
+ .lock{font-size:10px;padding:1px 6px}
+ .code{font-size:10.5px;padding:30px 8px 8px;max-height:130px}
+ .copy{left:6px;top:5px;font-size:10px}
+ .keys kbd{font-size:11px;padding:3px 6px}
+ .keys{gap:3px}
+ .slides,[data-skin=paper] .slides{height:110px;margin:-12px -12px 10px}
+ .act{padding:5px 9px;font-size:12px}
+ .act .t{display:none}
+ .c-tags{margin-top:10px}
+ .c-tags span{font-size:10px}
+ .stars{font-size:12px;letter-spacing:1px}
+ [data-skin=paper] .card{box-shadow:4px 4px 0 var(--acc2)}
+}
+@media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;translate:none}.slides img{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="logo">My<b>/</b>Hub</div>
+  <div class="cal" id="cal" aria-live="polite">
+    <b id="cDay"></b><i>|</i><span class="gd" id="cG"></span><i>|</i><span id="cH" class="wait">תאריך עברי…</span><i>|</i><span id="cP" class="wait">פרשה…</span>
+  </div>
+  <div class="sp"></div>
+  <a class="chip-btn bot" id="botBtn" href="#" target="_blank" rel="noopener" title="פתיחת הבוט בטלגרם">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span class="lbl">לבוט</span>
+  </a>
+  <button class="chip-btn" id="skinBtn" title="החלפת סגנון (אוטומטי: B ביום, A בלילה)"><span class="lbl">סגנון: </span><span id="skinName">A · Neon</span></button>
+  <button class="chip-btn" id="themeBtn" aria-label="מצב כהה/בהיר">◐</button>
+  <a class="chip-btn" href="admin.html" title="כניסת מנהל">🔒 <span class="lbl">ניהול</span></a>
+</nav>
+
+<header class="hero">
+  <canvas id="shatter" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="kicker">Personal · Hub · 2026</div>
+    <h1>כל מה<br>שאני צריך.</h1>
+    <p>קיצורים, סקריפטים, קישורים, סרטים ומקומות. במקום אחד, מהאתר או מהטלגרם.</p>
+  </div>
+  <div class="hint">הזז את העכבר ↓ גלול</div>
+</header>
+
+<main>
+  <div class="head">
+    <h2>המאגר</h2>
+    <label class="search"><span>⌕</span><input id="q" placeholder="חיפוש בכל המאגר…" autocomplete="off"><kbd>/</kbd></label>
+    <div class="views">
+      <button class="chip-btn" data-view="grid" aria-pressed="true">▦ כרטיסים</button>
+      <button class="chip-btn" data-view="table" aria-pressed="false">☰ טבלה</button>
+    </div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="tags" id="tags"></div>
+  <div class="grid" id="grid"></div>
+  <div class="hidden" id="tableWrap"><table><thead><tr><th>קטגוריה</th><th>כותרת</th><th>תוכן</th><th>תגיות</th></tr></thead><tbody id="tbody"></tbody></table></div>
+
+  <div class="legend">
+    <b>זה mockup.</b> ביום הסגנון עובר אוטומטית ל-B (בהיר), ובלילה ל-A (ניאון כהה), לפי השקיעה בתל אביב. הנתונים מהאקסל הישן, מסודרים, ועוד פריטים בסגנון דומה.
+    בסקריפטים של JS ונוסחאות אקסל יש כפתור "הצג". במקומות התמונות מתחלפות, ותמונה שבורה מוחלפת או מוסתרת.
+  </div>
+</main>
+
+<dialog id="dlg"><div class="dl-h"><h4 id="dlT"></h4><button class="chip-btn" id="dlX" aria-label="סגירה">✕</button></div><div class="dl-b" id="dlB"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="v1-data.js"></script>
+<script src="v1-bar.js"></script>
+<script>
+const BOT_USERNAME=localStorage.getItem('hub:v1:bot')||''; // set in admin.html; until then the button explains
+const CATS=hubCats(),ITEMS=hubLoad();
+addEventListener('storage',e=>{if(e.key&&e.key.startsWith('hub:'))location.reload()}); // admin saved in another tab
+
+/* ---------------- render ---------------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// stored links are shown only if they are web addresses or images: a javascript: link would run code on click
+const safe=u=>/^(https?:\/\/|data:image\/|img\/)/i.test(String(u||''))?u:'#';
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
+const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${host(u)}</a>`);
+const IC={waze:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c5.3 0 9.5 3.9 9.5 8.8 0 3.1-1.7 5.6-4.4 7.1a2.2 2.2 0 1 1-4.2.9h-2a2.2 2.2 0 1 1-4.3-.6A6.3 6.3 0 0 1 3 15.4c.8-.3 1.3-1 1.3-2.1v-2C4.3 6.4 7.8 2.5 12 2.5zm-2.6 6.3a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm5.2 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-5.8 4c.6 1.4 1.8 2.1 3.2 2.1s2.6-.7 3.2-2.1"/></svg>',
+ maps:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ea4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
+let cat='all',onTags=new Set(),q='';
+const allTags=[...new Set(ITEMS.flatMap(i=>i.tags))];
+$('#cats').innerHTML=`<button class="chip-btn" data-cat="all" aria-pressed="true">הכול</button>`+Object.entries(CATS).map(([k,v])=>`<button class="chip-btn" data-cat="${k}" aria-pressed="false">${v} <small>${ITEMS.filter(i=>i.cat===k).length}</small></button>`).join('');
+$('#tags').innerHTML=allTags.map(t=>`<button class="tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join('');
+
+function list(){return ITEMS.filter(i=>(cat==='all'||i.cat===cat)&&[...onTags].every(t=>i.tags.includes(t))&&
+ (!q||[i.title,i.body,i.code,i.url,i.addr,i.desc,(i.links||[]).join(' '),i.tags.join(' ')].join(' ').toLowerCase().includes(q)))}
+function card(i,n){const id=ITEMS.indexOf(i),logo=i.logo||(i.url&&i.cat==='movies'?`https://www.google.com/s2/favicons?domain=${host(i.url)}&sz=64`:'');
+ return `<article class="card" style="animation-delay:${Math.min(n,12)*45}ms">
+ ${i.imgs?`<div class="slides" data-q="${esc(i.q||i.title)}">${i.imgs.map((s,k)=>`<img src="${esc(safe(s))}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer"${k?'':' class="on"'}>`).join('')}<div class="dots"></div></div>`:''}
+ <div class="c-top"><span>${CATS[i.cat]||''}</span></div>
+ <h3>${logo?`<img class="logo-ic" src="${esc(safe(logo))}" alt="" referrerpolicy="no-referrer">`:''}${esc(i.title)}</h3>
+ ${i.body?`<p>${linkify(i.body)}</p>`:''}
+ ${i.keys?`<div class="keys">${i.keys.map(k=>`<kbd>${k}</kbd>`).join('<span>+</span>')}</div>`:''}
+ ${i.code?`<pre class="code"><button class="copy">העתק</button>${esc(i.code)}</pre>`:''}
+ ${i.rank?`<div class="stars">${'★'.repeat(i.rank)}${'☆'.repeat(5-i.rank)}</div>`:''}
+ ${i.addr?`<div class="addr">📍 ${esc(i.addr)}</div>`:''}
+ ${i.addr||i.url||i.run||i.links?`<div class="acts">
+   ${i.run?`<button class="act" data-show="${id}">${IC.eye}<span class="t">הצג</span></button>`:''}
+   ${i.url?`<a class="act go" href="${esc(safe(i.url))}" target="_blank" rel="noopener">כניסה ↗</a>`:''}
+   ${(i.links||[]).map(u=>`<a class="act" href="${esc(safe(u))}" target="_blank" rel="noopener">${host(u)}</a>`).join('')}
+   ${i.addr?`<a class="act waze" href="https://waze.com/ul?q=${encodeURIComponent(i.addr)}&navigate=yes" target="_blank" rel="noopener">${IC.waze}<span class="t">Waze</span></a>
+   <a class="act gmaps" href="${esc(safe(i.maps||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(i.addr)))}" target="_blank" rel="noopener">${IC.maps}<span class="t">Maps</span></a>`:''}
+ </div>`:''}
+ <div class="c-tags">${i.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div></article>`}
+function render(){const L=list();
+ $('#grid').innerHTML=L.map(card).join('')||'<p style="color:var(--mut)">אין תוצאות</p>';
+ $('#tbody').innerHTML=L.map(i=>`<tr><td>${CATS[i.cat]||''}</td><td><b>${esc(i.title)}</b></td><td>${i.code?`<code>${esc(i.code.split('\n')[0].slice(0,80))}</code>`:i.keys?i.keys.join('+'):i.url?`<a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${host(i.url)}</a>`:esc(i.addr||i.body||'')}</td><td>${i.tags.map(t=>'#'+esc(t)).join(' ')}</td></tr>`).join('');
+ $$('.slides').forEach(dots);
+}
+
+/* ---------------- places: rotating photos, broken ones dropped, re-found on Wikimedia Commons or hidden ---------------- */
+function dots(s){const imgs=[...s.querySelectorAll('img')];s.querySelector('.dots').innerHTML=imgs.length>1?imgs.map(im=>`<i class="${im.classList.contains('on')?'on':''}"></i>`).join(''):''}
+async function refind(s){if(s.dataset.refound){s.remove();return}s.dataset.refound=1;
+ try{const u=`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&gsrsearch=${encodeURIComponent('filetype:bitmap '+s.dataset.q)}&prop=imageinfo&iiprop=url&iiurlwidth=800`;
+  const p=Object.values((await (await fetch(u)).json()).query?.pages||{})[0],src=p?.imageinfo?.[0]?.thumburl;
+  if(!src)return s.remove();
+  s.insertAdjacentHTML('afterbegin',`<img src="${src}" alt="" class="on" referrerpolicy="no-referrer">`);dots(s)}catch{s.remove()}}
+document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG')return;
+ if(im.classList.contains('logo-ic')){im.remove();return}
+ const s=im.closest('.slides');if(!s)return;const was=im.classList.contains('on');im.remove();
+ const left=s.querySelectorAll('img');if(!left.length)return refind(s);if(was)left[0].classList.add('on');dots(s)},true);
+setInterval(()=>{if(document.hidden)return;$$('.slides').forEach(s=>{const imgs=[...s.querySelectorAll('img')].filter(im=>im.complete&&im.naturalWidth);if(imgs.length<2)return;
+ const k=imgs.findIndex(im=>im.classList.contains('on'));s.querySelectorAll('img').forEach(im=>im.classList.remove('on'));imgs[(k+1)%imgs.length].classList.add('on');dots(s)})},3800);
+render();
+
+/* ---------------- "show" popup: JS runs in a sandboxed frame, an Excel formula is explained ---------------- */
+function show(i){$('#dlT').textContent=i.title;const B=$('#dlB');B.innerHTML='';
+ if(i.run==='html'){B.insertAdjacentHTML('beforeend',`<div class="note">${esc(i.desc||'')}</div>`);const f=document.createElement('iframe');f.sandbox='allow-scripts';f.title='תצוגה';
+  f.srcdoc=`<!doctype html><html dir="rtl"><body style="font:18px Heebo,Arial,sans-serif;margin:16px;color:#111">${i.code.replace(/src=(["'])\/\//g,'src=$1https://')}</body></html>`;B.append(f)}
+ else{const out=i.ex==='weekday'?new Intl.DateTimeFormat('he-IL',{weekday:'long'}).format(new Date()):bar.heb;B.innerHTML=`<div class="note">${esc(i.desc||'')}</div>${out?`<div class="out"><small>היום התא יציג בערך:</small>${esc(out)}</div>`:''}<pre class="code"><button class="copy">העתק</button>${esc(i.code)}</pre>`}
+ $('#dlg').showModal()}
+$('#dlX').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cat){cat=b.dataset.cat;$$('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}
+ if(b.dataset.tag){b.classList.toggle('on');onTags.has(b.dataset.tag)?onTags.delete(b.dataset.tag):onTags.add(b.dataset.tag);render()}
+ if(b.dataset.show)show(ITEMS[b.dataset.show]);
+ if(b.dataset.view){$$('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#grid').classList.toggle('hidden',b.dataset.view!=='grid');$('#tableWrap').classList.toggle('hidden',b.dataset.view!=='table')}
+ if(b.classList.contains('copy')){navigator.clipboard?.writeText(b.parentElement.textContent.replace(/^(העתק|✓ הועתק)/,''));b.textContent='✓ הועתק';setTimeout(()=>b.textContent='העתק',1200)}
+});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}});
+$('#botBtn').href=BOT_USERNAME?'https://t.me/'+BOT_USERNAME:'#';
+$('#botBtn').onclick=e=>{if(!BOT_USERNAME){e.preventDefault();toast('הבוט ייבנה בשלב הבא. הכפתור יפתח אותו בטלגרם.')}};
+
+const bar=hubBar(()=>{if(W)paintSrc()});
+
+// card spotlight follows the mouse
+$('#grid').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();
+ c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');
+ c.style.transform=`perspective(800px) rotateX(${(e.clientY-r.top-r.height/2)/-25}deg) rotateY(${(e.clientX-r.left-r.width/2)/25}deg)`});
+$('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+
+/* ---------------- shatter hero ---------------- */
+const cv=$('#shatter'),cx=cv.getContext('2d'),src=document.createElement('canvas'),sx=src.getContext('2d');
+const img=new Image();img.crossOrigin='anonymous';
+img.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=70';
+img.onload=()=>paintSrc();
+let W,Hh,shards=[],mouse={x:-1e4,y:-1e4},moving=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paintSrc(){src.width=W;src.height=Hh;
+ const g=sx.createLinearGradient(0,0,W,Hh);
+ const neon=document.documentElement.dataset.skin==='neon';
+ g.addColorStop(0,neon?'#1b0f4a':'#ff4d1c');g.addColorStop(1,neon?'#04221d':'#1c1c1c');sx.fillStyle=g;sx.fillRect(0,0,W,Hh);
+ if(img.complete&&img.naturalWidth){const s=Math.max(W/img.width,Hh/img.height),w=img.width*s,h=img.height*s;
+  sx.globalAlpha=1;sx.drawImage(img,(W-w)/2,(Hh-h)/2,w,h);
+  sx.fillStyle=neon?'rgba(40,10,120,.35)':'rgba(255,77,28,.18)';sx.fillRect(0,0,W,Hh)}
+ sx.fillStyle='rgba(0,0,0,.25)';sx.fillRect(0,0,W,Hh);moving=60}
+function build(){const d=Math.min(devicePixelRatio,2);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);
+ const S=W<700?60:80,cols=Math.ceil(W/S)+1,rows=Math.ceil(Hh/S)+1,P=[];
+ for(let r=0;r<=rows;r++){P[r]=[];for(let c=0;c<=cols;c++){const edge=r===0||c===0||r===rows||c===cols;
+  P[r][c]=[c*S+(edge?0:(Math.random()-.5)*S*.8),r*S+(edge?0:(Math.random()-.5)*S*.8)]}}
+ shards=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=P[r][c],b=P[r][c+1],e=P[r+1][c+1],f=P[r+1][c];
+  for(const t of Math.random()<.5?[[a,b,e],[a,e,f]]:[[a,b,f],[b,e,f]])
+   shards.push({t,cx:(t[0][0]+t[1][0]+t[2][0])/3,cy:(t[0][1]+t[1][1]+t[2][1])/3,ox:0,oy:0,r:0,k:.6+Math.random()*.8,s:Math.random()<.5?-1:1})}
+ paintSrc()}
+function draw(){requestAnimationFrame(draw);
+ if(!W||!Hh){if(cv.clientWidth)build();return}
+ if(moving>0){moving--;cx.fillStyle=getComputedStyle(document.body).backgroundColor;cx.fillRect(0,0,W,Hh);
+  const R=Math.min(W,Hh)*.32;
+  for(const s of shards){const dx=s.cx-mouse.x,dy=s.cy-mouse.y,d=Math.hypot(dx,dy)||1,f=reduce?0:Math.max(0,1-d/R)**2;
+   const tx=dx/d*f*90*s.k,ty=dy/d*f*90*s.k,tr=f*.5*s.s*s.k;
+   s.ox+=(tx-s.ox)*.14;s.oy+=(ty-s.oy)*.14;s.r+=(tr-s.r)*.14;
+   if(Math.abs(s.ox-tx)>.1||Math.abs(s.r-tr)>.002)moving=Math.max(moving,2);
+   cx.save();cx.translate(s.cx+s.ox,s.cy+s.oy);cx.rotate(s.r);cx.translate(-s.cx,-s.cy);
+   cx.beginPath();cx.moveTo(...s.t[0]);cx.lineTo(...s.t[1]);cx.lineTo(...s.t[2]);cx.closePath();
+   cx.save();cx.clip();cx.drawImage(src,0,0,W,Hh);cx.restore();
+   const m=Math.min(1,Math.hypot(s.ox,s.oy)/20);if(m>.02){cx.strokeStyle=`rgba(255,255,255,${.5*m})`;cx.lineWidth=1;cx.stroke()}
+   cx.restore()}}}
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top};moving=90});
+cv.parentElement.addEventListener('pointerleave',()=>{mouse={x:-1e4,y:-1e4};moving=90});
+addEventListener('resize',()=>{build()});
+build();bar.auto();draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub v3 — Editorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Assistant:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2EFE9;--ink:#111;--mut:#6d6a63;--acc:#E4572E;--rule:#1112}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+body{background:var(--paper);color:var(--ink);font-family:Assistant,sans-serif;overflow-x:hidden}
+.serif{font-family:'Frank Ruhl Libre',serif}.lat{font-family:'Instrument Serif',serif;font-style:italic}.mono{font-family:'JetBrains Mono',monospace}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* masthead */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 4vw;border-bottom:1px solid var(--ink);font-size:13px;position:relative;z-index:5;background:var(--paper)}
+.mast .c{font-weight:700;letter-spacing:.3em}
+.mast .l{display:flex;gap:18px}
+.mast .r{display:flex;justify-content:flex-end;gap:16px;align-items:center}
+.mast input{border:0;border-bottom:1px solid var(--ink);background:none;font:600 14px Assistant;padding:4px 2px;width:180px;outline:0}
+.mast button{background:none;border:1px solid var(--ink);padding:5px 12px;border-radius:999px;font:600 13px Assistant;cursor:pointer}
+/* hero: zoom-through the headline */
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 4vh}
+.dateline{display:flex;justify-content:space-between;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;font-size:13px;margin-bottom:2vh}
+h1{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:31vw;line-height:.78;letter-spacing:-.04em;text-align:center;white-space:nowrap;transform-origin:47% 55%;will-change:transform}
+h1 span{display:inline-block}
+.deck{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3vw;margin-top:3vh;font-size:15px;line-height:1.55;border-top:1px solid var(--ink);padding-top:14px}
+.deck p:first-child{font-family:'Frank Ruhl Libre',serif;font-size:22px;line-height:1.3}
+.deck p:first-child::first-letter{font-size:3.2em;float:right;line-height:.8;margin-left:8px;color:var(--acc);font-weight:900}
+.cover{position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;z-index:3}
+/* index (dark) */
+.index{background:var(--ink);color:var(--paper);padding:12vh 4vw 14vh;position:relative}
+.ihead{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #fff3;padding-bottom:20px;margin-bottom:10px}
+.ihead h2{font-family:'Frank Ruhl Libre',serif;font-size:clamp(44px,7vw,110px);font-weight:400;line-height:.9}
+.ihead .lat{font-size:clamp(22px,2.6vw,40px);color:var(--acc)}
+.irow{position:relative;display:grid;grid-template-columns:70px 1fr auto 40px;align-items:baseline;gap:20px;padding:26px 0;border-bottom:1px solid #fff2;cursor:pointer;overflow:hidden}
+.irow::before{content:"";position:absolute;inset:0;background:var(--acc);clip-path:inset(0 0 0 100%);transition:clip-path .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.irow:hover::before,.irow.open::before{clip-path:inset(0 0 0 0)}
+.irow>*{position:relative;z-index:1}
+.irow .n{font:13px 'JetBrains Mono';opacity:.6}
+.irow h3{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(34px,5.4vw,86px);line-height:1;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.irow:hover h3{transform:translateX(-24px)}
+.irow .en{font-size:clamp(20px,2.4vw,36px);opacity:.6}
+.irow .cnt{font:14px 'JetBrains Mono'}
+.idrop{display:none;grid-column:1/-1;columns:2 340px;column-gap:4vw;padding:24px 0 8px;column-rule:1px solid #fff3}
+.irow.open .idrop{display:block}
+.it{break-inside:avoid;margin-bottom:26px}
+.it h4{font-family:'Frank Ruhl Libre',serif;font-size:24px;margin-bottom:6px}
+.it p{font-size:15px;opacity:.85;line-height:1.5}
+.it pre{direction:ltr;text-align:left;font:13px 'JetBrains Mono';background:#0006;padding:10px 12px;margin-top:8px;white-space:pre-wrap;word-break:break-all;position:relative}
+.it pre button{position:absolute;right:6px;top:6px;background:var(--paper);color:var(--ink);border:0;font:11px 'JetBrains Mono';padding:2px 7px;cursor:pointer}
+.it .k{direction:ltr;text-align:right;font:600 18px 'JetBrains Mono';margin-top:6px}
+.it .t{font:12px 'JetBrains Mono';opacity:.6;margin-top:6px}
+.irow.dim{opacity:.18}
+.peek{position:fixed;top:0;left:0;width:300px;pointer-events:none;z-index:60;background:var(--paper);color:var(--ink);padding:16px 18px;box-shadow:12px 12px 0 var(--acc);opacity:0;scale:.6;font-size:14px}
+.peek b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:20px;margin-bottom:8px}
+.peek li{list-style:none;border-top:1px solid var(--rule);padding:5px 0}
+/* quote band */
+.quote{padding:18vh 8vw;text-align:center}
+.quote p{font-family:'Frank Ruhl Libre',serif;font-size:clamp(30px,4.4vw,68px);line-height:1.15;max-width:1100px;margin:auto}
+.quote .w{display:inline-block}
+.quote small{display:block;margin-top:24px;font-size:14px;letter-spacing:.3em}
+/* features (places as spreads) */
+.feat{padding:0 4vw 14vh}
+.ftitle{display:flex;align-items:baseline;gap:20px;border-top:3px double var(--ink);padding-top:12px;margin-bottom:6vh}
+.ftitle h2{font-family:'Frank Ruhl Libre',serif;font-size:clamp(36px,5vw,72px)}
+.spread{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:center;margin-bottom:14vh}
+.spread:nth-child(even){direction:ltr}.spread:nth-child(even)>*{direction:rtl}
+.plate{aspect-ratio:4/5;position:relative;overflow:hidden;clip-path:inset(100% 0 0 0)}
+.plate .art{position:absolute;inset:-10%}
+.plate figcaption{position:absolute;bottom:12px;right:14px;color:#fff;font:12px 'JetBrains Mono';mix-blend-mode:difference}
+.stext .num{font-family:'Instrument Serif',serif;font-size:clamp(90px,13vw,200px);line-height:.8;color:var(--acc)}
+.stext h3{font-family:'Frank Ruhl Libre',serif;font-size:clamp(34px,4vw,60px);line-height:1;margin:10px 0 14px}
+.stext p{font-size:18px;line-height:1.6;max-width:440px}
+.stext .meta{margin-top:18px;font:13px 'JetBrains Mono';display:flex;gap:16px}
+.stext .meta span:first-child{color:var(--acc)}
+/* side progress */
+.side{position:fixed;left:18px;top:50%;translate:0 -50%;z-index:40;display:flex;flex-direction:column;gap:10px;font:11px 'JetBrains Mono';writing-mode:vertical-rl;mix-blend-mode:difference;color:#fff}
+.side span{opacity:.35;transition:opacity .3s}.side span.on{opacity:1}
+footer{border-top:1px solid var(--ink);padding:5vh 4vw;display:flex;justify-content:space-between;font-size:13px}
+@media (max-width:800px){.mast{grid-template-columns:1fr auto}.mast .l{display:none}.deck{grid-template-columns:1fr}.deck p+p{display:none}.spread{grid-template-columns:1fr}.irow{grid-template-columns:40px 1fr auto}.irow .en{display:none}.side{display:none}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="l"><span>מדור</span><span>ארכיון</span><span>תגיות</span></div>
+  <div class="c">MY · HUB</div>
+  <div class="r"><input id="q" placeholder="חיפוש בגיליון…" autocomplete="off"><button>כניסה</button></div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="dateline"><span>גיליון 19</span><span class="lat">The Personal Index</span><span>יום ראשון, 6 בדצמבר 2026</span></div>
+  <h1 id="h1"><span>המרכז</span></h1>
+  <div class="deck">
+    <p>כל מה ששווה לזכור — קיצור, פקודה, מקום ששווה לחזור אליו — נאסף כאן, מסודר כמו כתב עת אישי.</p>
+    <p>הפריטים מגיעים מהטלגרם ונכנסים למדור הנכון עם תגיות. חלקם ציבוריים, חלקם רק בשבילי.</p>
+    <p class="mono" style="font-size:12px">↓ גלול כדי להיכנס פנימה</p>
+  </div>
+  <div class="cover"></div>
+</section>
+
+<section class="index" id="index">
+  <div class="ihead"><h2>תוכן העניינים</h2><span class="lat">Contents</span></div>
+  <div id="rows"></div>
+</section>
+
+<section class="quote" id="quote">
+  <p id="qtext">הדברים הקטנים שחוסכים לך דקה ביום הם בדיוק אלה ששוכחים. אז רושמים אותם פעם אחת, במקום אחד.</p>
+  <small class="mono">— העורך</small>
+</section>
+
+<section class="feat" id="feat">
+  <div class="ftitle"><h2>מקומות</h2><span class="lat" style="font-size:28px;color:var(--acc)">Places worth returning to</span></div>
+  <div id="spreads"></div>
+</section>
+
+<footer><span>MY · HUB — כתב עת אישי</span><span class="mono">Neon · GitHub · Telegram</span></footer>
+
+<nav class="side" id="side"><span data-s="hero">שער</span><span data-s="index">תוכן</span><span data-s="quote">מאמר</span><span data-s="feat">מקומות</span></nav>
+<div class="peek" id="peek"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="shared/data.js"></script>
+<script src="shared/common.js"></script>
+<script>
+const {$,$$,esc}=H, lenis=H.smooth();
+
+/* index rows */
+const cats=Object.entries(HUB.CATS);
+const item=i=>`<div class="it" data-id="${i.id}"><h4>${esc(i.title)}${i.pub?'':' 🔒'}</h4>${i.body?`<p>${esc(i.body)}</p>`:''}
+ ${i.keys?`<div class="k">${i.keys.join(' + ')}</div>`:''}${i.code?`<pre><button data-copy="${esc(i.code)}">העתק</button>${esc(i.code)}</pre>`:''}
+ ${i.rank?`<p>${'★'.repeat(i.rank)} · ${esc(i.addr)}</p>`:''}<div class="t">${i.tags.map(t=>'#'+esc(t)).join(' ')}</div></div>`;
+$('#rows').innerHTML=cats.map(([k,c],n)=>`<div class="irow" data-cat="${k}"><span class="n">${String(n+1).padStart(2,'0')}</span><h3>${c.he}</h3><span class="en lat">${c.en}</span><span class="cnt">${H.count(k)}</span>
+ <div class="idrop">${H.byCat(k).map(item).join('')}</div></div>`).join('');
+$$('.irow').forEach(r=>r.addEventListener('click',e=>{if(e.target.closest('.idrop'))return;r.classList.toggle('open');ScrollTrigger.refresh()}));
+
+/* hover peek follows cursor */
+const peek=$('#peek'),px=gsap.quickTo(peek,'x',{duration:.45,ease:'power3'}),py=gsap.quickTo(peek,'y',{duration:.45,ease:'power3'});
+$('#rows').addEventListener('pointermove',e=>{px(e.clientX+24);py(e.clientY+24)});
+$$('.irow').forEach(r=>{r.addEventListener('pointerenter',()=>{if(r.classList.contains('open'))return;const L=H.byCat(r.dataset.cat).slice(0,4);
+  peek.innerHTML=`<b>${HUB.CATS[r.dataset.cat].he}</b><ul>${L.map(i=>`<li>${esc(i.title)}</li>`).join('')}</ul>`;gsap.to(peek,{opacity:1,scale:1,duration:.35})});
+ r.addEventListener('pointerleave',()=>gsap.to(peek,{opacity:0,scale:.6,duration:.25}))});
+
+/* search dims non-matching categories and opens matches */
+$('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
+ $$('.irow').forEach(r=>{const hits=H.byCat(r.dataset.cat).filter(i=>H.match(i,q));r.classList.toggle('dim',!!q&&!hits.length);r.classList.toggle('open',!!q&&hits.length>0);
+  $$('.it',r).forEach(el=>el.style.display=!q||hits.some(i=>i.id==el.dataset.id)?'':'none')});
+ if(q&&lenis)lenis.scrollTo('#index',{offset:-20});ScrollTrigger.refresh()});
+
+/* spreads */
+$('#spreads').innerHTML=H.byCat('places').map((i,n)=>`<article class="spread">
+ <figure class="plate"><div class="art" style="background:
+   radial-gradient(circle at 30% 30%,hsl(${i.hue} 70% 60%),transparent 55%),
+   radial-gradient(circle at 70% 80%,hsl(${(i.hue+40)%360} 60% 35%),transparent 60%),
+   repeating-linear-gradient(${n*35}deg,hsl(${i.hue} 30% 20%) 0 2px,hsl(${i.hue} 35% 26%) 2px 12px)"></div>
+   <figcaption>${esc(i.addr)} · PL.${n+1}</figcaption></figure>
+ <div class="stext"><div class="num">${i.rank}/5</div><h3>${esc(i.title)}</h3><p>${esc(i.body)}</p><div class="meta"><span>📍 ${esc(i.addr)}</span><span>${i.tags.map(t=>'#'+esc(t)).join(' ')}</span></div></div></article>`).join('');
+
+/* ---- motion ---- */
+gsap.from('#h1 span',{yPercent:100,duration:1.4,ease:'expo.out'});
+gsap.from('.dateline,.deck',{opacity:0,y:20,duration:1,delay:.4,stagger:.15});
+// flagship: zoom through the headline, then ink covers into the dark index
+gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=160%',pin:true,scrub:1}})
+ .to('.deck,.dateline',{opacity:0,duration:.15})
+ .to('#h1',{scale:28,ease:'power2.in',duration:1},0)
+ .to('.cover',{scaleY:1,duration:.25,ease:'none'},.8);
+// index rows enter with a hairline draw
+gsap.from('.irow',{clipPath:'inset(0 0 100% 0)',y:40,stagger:.08,ease:'expo.out',duration:1.2,scrollTrigger:{trigger:'#index',start:'top 70%'}});
+// quote: words light up as you read
+const qw=H.splitWords($('#qtext'));
+gsap.fromTo(qw,{opacity:.12},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#quote',start:'top 70%',end:'bottom 60%',scrub:true}});
+// plates wipe open, art drifts
+$$('.spread').forEach(s=>{gsap.to(s.querySelector('.plate'),{clipPath:'inset(0% 0 0 0)',ease:'expo.inOut',duration:1.4,scrollTrigger:{trigger:s,start:'top 75%'}});
+ gsap.to(s.querySelector('.art'),{yPercent:12,ease:'none',scrollTrigger:{trigger:s,scrub:true}});
+ gsap.from(s.querySelectorAll('.stext>*'),{y:50,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 65%'}})});
+// side progress
+$$('.side span').forEach(sp=>ScrollTrigger.create({trigger:'#'+sp.dataset.s,start:'top 50%',end:'bottom 50%',onToggle:s=>sp.classList.toggle('on',s.isActive)}));
+</script>
+</body>
+</html>

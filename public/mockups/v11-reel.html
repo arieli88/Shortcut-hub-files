@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub v11 — Reel (Remotion)</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060A;--panel:#0c0e14;--line:#1b1f2a;--fg:#E9ECF5;--mut:#7D8599;--acc:#3DFFB2;
+ --c-shortcuts:#4D7CFF;--c-scripts:#3DFFB2;--c-links:#B98CFF;--c-places:#FF8A4C;--c-notes:#FF5C7A;--c-tools:#FFD24C;--c-misc:#8A93A8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+body{color:var(--fg);font-family:Heebo,sans-serif;overflow-x:hidden}
+::selection{background:var(--acc);color:#04120c}
+.mono{font-family:'JetBrains Mono',monospace}
+/* film */
+.film{height:100vh;position:relative;overflow:hidden;background:#000}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.hud{position:absolute;top:22px;inset-inline:28px;display:flex;justify-content:space-between;align-items:center;font:12px 'JetBrains Mono';color:#fffa;z-index:2;direction:ltr}
+.hud .rec{display:flex;gap:8px;align-items:center}.hud .rec i{width:8px;height:8px;border-radius:50%;background:#ff4d4d;animation:bl 1.2s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tl{position:absolute;bottom:0;inset-inline:0;z-index:2;padding:14px 28px 18px;background:linear-gradient(0deg,#05060Aee,#05060A00);direction:ltr}
+.tl .ruler{display:flex;justify-content:space-between;font:10px 'JetBrains Mono';color:var(--mut);margin-bottom:6px}
+.tl .clips{position:relative;height:30px;display:flex;gap:2px}
+.tl .clip{height:100%;border-radius:5px;background:#1b2030;border:1px solid #2a3142;font:11px Heebo;color:#cfd5e3;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.tl .clip.on{background:#3dffb21f;border-color:var(--acc);color:#fff}
+.tl .head{position:absolute;top:-8px;bottom:-4px;width:2px;background:var(--acc);box-shadow:0 0 12px var(--acc);left:0;pointer-events:none}
+.tl .head::before{content:"";position:absolute;top:-2px;left:-5px;border:6px solid transparent;border-top-color:var(--acc)}
+.scrub{position:absolute;bottom:70px;right:28px;z-index:2;font:12px 'JetBrains Mono';color:var(--mut)}
+/* editor */
+.editor{padding:16vh 4vw 12vh}
+.ehead{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.ehead h2{font-size:clamp(40px,5.5vw,84px);font-weight:900;letter-spacing:-.03em;line-height:.95}
+.ehead h2 span{color:var(--acc)}
+.ehead p{color:var(--mut);max-width:46ch;line-height:1.6;margin-top:12px}
+.find{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 14px;min-width:300px}
+.find input{flex:1;background:none;border:0;outline:0;color:var(--fg);font:500 16px Heebo;padding:13px 0}
+.find input::placeholder{color:#5b6377}
+.find kbd{font:11px 'JetBrains Mono';color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.board{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);font:12px 'JetBrains Mono';color:var(--mut);direction:ltr}
+.bar .sp{flex:1}
+.bar button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:4px 10px;font:12px 'JetBrains Mono';cursor:pointer;transition:border-color .15s,transform .16s cubic-bezier(.23,1,.32,1)}
+.bar button:hover{border-color:var(--acc)}.bar button:active{transform:scale(.97)}
+.track{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid var(--line);min-height:76px}
+.track:last-child{border-bottom:0}
+.tname{display:flex;align-items:center;gap:10px;padding:0 16px;border-left:1px solid var(--line);font-weight:700;font-size:15px;background:#0a0c11}
+.tname i{width:10px;height:10px;border-radius:3px;flex:none}
+.tname small{margin-inline-start:auto;font:11px 'JetBrains Mono';color:var(--mut)}
+.lane{display:flex;gap:6px;padding:10px;align-items:stretch;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#2a3142 transparent}
+.it{flex:none;min-width:190px;max-width:320px;border-radius:8px;padding:8px 12px;text-align:right;background:color-mix(in srgb,var(--c) 16%,#0c0e14);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--fg);cursor:pointer;position:relative;overflow:hidden;
+ transition:transform .2s cubic-bezier(.23,1,.32,1),border-color .2s,opacity .25s}
+.it:hover{transform:translateY(-2px);border-color:var(--c)}
+.it:active{transform:scale(.98)}
+.it b{display:block;font-size:14px;font-weight:700;margin-bottom:3px}
+.it span{display:block;font:12px 'JetBrains Mono';color:color-mix(in srgb,var(--c) 70%,#fff);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it.wide{min-width:300px;display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;padding:6px}
+.it.wide img{width:92px;height:62px;object-fit:cover;border-radius:5px}
+.it.wide span{direction:rtl;text-align:right;font-family:Heebo}
+.it .wave{position:absolute;inset:auto 0 0;height:14px;opacity:.35;background:repeating-linear-gradient(90deg,var(--c) 0 2px,transparent 2px 5px);-webkit-mask:linear-gradient(0deg,#000,transparent)}
+.it.off{opacity:.12}
+.lock{font-size:11px;color:var(--mut)}
+/* inspector */
+.insp{position:fixed;bottom:22px;left:22px;width:min(380px,calc(100vw - 44px));background:#0e1118f2;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:16px;z-index:20;
+ transform:translateY(calc(100% + 30px));transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.insp.on{transform:none}
+.insp img{width:100%;height:150px;object-fit:cover;border-radius:9px;margin-bottom:10px}
+.insp .k{font:12px 'JetBrains Mono';color:var(--mut);margin-bottom:4px}
+.insp h3{font-size:20px;font-weight:900;margin-bottom:6px}
+.insp pre{direction:ltr;text-align:left;font:13px 'JetBrains Mono';background:#05060a;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--acc);white-space:pre-wrap;word-break:break-all;margin:8px 0}
+.insp .row{display:flex;gap:8px;margin-top:10px}
+.insp button{flex:1;border:1px solid var(--line);background:none;color:var(--fg);border-radius:8px;padding:8px;font:600 13px Heebo;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.insp button:active{transform:scale(.97)}
+.insp button.p{background:var(--acc);color:#04120c;border-color:var(--acc)}
+.x{position:absolute;top:10px;left:10px;flex:none!important;width:28px;padding:0!important}
+footer{padding:8vh 4vw;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;color:var(--mut);font-size:12px}
+footer video{width:280px;border-radius:10px;border:1px solid var(--line)}
+@media (max-width:760px){.track{grid-template-columns:1fr}.tname{border:0;padding:10px 14px}.find{min-width:0;width:100%}.tl .clip{font-size:9px}}
+</style>
+</head>
+<body>
+<section class="film" id="film">
+  <canvas id="cv" aria-label="סרטון פתיחה: קיצורים, סקריפטים, מקומות"></canvas>
+  <video id="vid" src="media/hub-intro.mp4" muted loop playsinline poster="media/intro/element-138.jpeg"></video>
+  <div class="hud"><span class="rec"><i></i>HUB_INTRO.mp4 · 1280×720 · 30fps</span><span id="tc">00:00:00</span></div>
+  <div class="scrub mono">גלול כדי לנגן ↓</div>
+  <div class="tl"><div class="ruler"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span><span>9.3s</span></div><div class="clips" id="clips"><div class="head" id="head"></div></div></div>
+</section>
+
+<section class="editor">
+  <div class="ehead">
+    <div><h2>המאגר, <span>כמו טיימליין.</span></h2><p>כל קטגוריה היא ערוץ, כל פריט הוא קליפ. לוחצים על קליפ כדי לראות אותו, להעתיק או לערוך. הבוט בטלגרם מוסיף קליפים לערוץ הנכון.</p></div>
+    <label class="find"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="חיפוש בכל הערוצים" autocomplete="off"><kbd>/</kbd></label>
+  </div>
+  <div class="board">
+    <div class="bar"><span>SEQUENCE · MY_HUB</span><span id="cnt"></span><span class="sp"></span><button id="lockBtn">● public only</button><button>+ clip</button></div>
+    <div id="tracks"></div>
+  </div>
+</section>
+
+<aside class="insp" id="insp" aria-live="polite"></aside>
+
+<footer><div>הסרטון נבנה ב-Remotion מתמונות Wikimedia Commons ומוצג כאן כרצף פריימים שנשלט בגלילה.<br><span id="credits"></span></div><video src="media/hub-intro.mp4" muted loop autoplay playsinline></video></footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="shared/data.js"></script>
+<script src="shared/common.js"></script>
+<script>
+const {$,$$,esc}=H, lenis=H.smooth(), C=HUB.CATS;
+/* ---- scroll-scrubbed film: 140 frames rendered by Remotion (every 2nd of 280 @30fps) ---- */
+const N=140, cv=$('#cv'), cx=cv.getContext('2d'), frames=[];
+const CH=[['Ctrl+Shift+T',0,80],['קיצורים',70,94],['סקריפטים',94,118],['מקומות',118,142],['יפו',142,166],['הלילה',166,190],['MY/HUB',190,280]];
+$('#clips').insertAdjacentHTML('beforeend',CH.map(([n,a,b],i)=>`<div class="clip" data-i="${i}" style="flex:${b-a}">${n}</div>`).join(''));
+function fit(){const d=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;draw(cur)}
+let cur=0;
+function draw(i){const im=frames[i];if(!im||!im.complete||!im.naturalWidth)return;const W=cv.width,Hh=cv.height,s=Math.max(W/im.naturalWidth,Hh/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(Hh-h)/2,w,h)}
+// frames 0..S0 (keys drop, headline lands) play once on load; scroll scrubs the rest
+const S0=30;
+for(let i=0;i<N;i++){const im=new Image();im.src=`media/intro/element-${String(i).padStart(3,'0')}.jpeg`;if(i===0)im.onload=()=>draw(0);if(i===S0)im.onload=intro;frames.push(im)}
+function intro(){if(H.reduce||scrollY>10){cur=S0;draw(S0);return}const t0=performance.now();(function tick(t){const f=Math.min(S0,Math.floor((t-t0)/1000*15));if(cur<=S0&&scrollY<=10){cur=f;draw(f)}if(f<S0)requestAnimationFrame(tick)})(t0)}
+addEventListener('resize',fit);fit();
+const film={f:0};
+const st=ScrollTrigger.create({trigger:'#film',pin:true,start:'top top',end:'+=260%',scrub:true,onUpdate:s=>{
+ const f=S0+Math.round(s.progress*(N-1-S0));if(f!==cur){cur=f;draw(f)}
+ const t=f*2/30;$('#tc').textContent=`00:0${Math.floor(t)}:${String(Math.round((t%1)*30)).padStart(2,'0')}`;
+ $('#head').style.left=(s.progress*100)+'%';const fr=f*2;$$('#clips .clip').forEach((c,i)=>c.classList.toggle('on',fr>=CH[i][1]&&fr<CH[i][2]));
+ gsap.to('.scrub',{opacity:s.progress>.02?0:1,duration:.3,overwrite:true})}});
+$('#clips').addEventListener('click',e=>{const c=e.target.closest('.clip');if(!c)return;const p=(CH[c.dataset.i][1]+4)/280,y=st.start+(st.end-st.start)*p;lenis?lenis.scrollTo(y,{duration:1.2}):scrollTo(0,y)});
+// reduced motion: the rendered MP4 plays instead of scrubbing
+if(H.reduce){$('#cv').style.display='none';$('#vid').style.display='block'}
+
+/* ---- tracks ---- */
+const PHOTO={11:'wolfson',12:'observatory',13:'boardgame',14:'jaffa2'};
+let pubOnly=false;
+function render(){const q=$('#q').value.trim().toLowerCase();let n=0;
+ $('#tracks').innerHTML=Object.entries(C).map(([k,c])=>`<div class="track" style="--c:var(--c-${k})"><div class="tname"><i style="background:var(--c-${k})"></i>${c.he}<small>${H.count(k)}</small></div>
+  <div class="lane">${H.byCat(k).map(i=>{const hit=H.match(i,q)&&(!pubOnly||i.pub);n+=hit;const p=PHOTO[i.id];
+   return `<button class="it ${p?'wide':''} ${hit?'':'off'}" data-id="${i.id}">${p?`<img src="img/${p}.jpg" alt="" loading="lazy">`:''}<div><b>${esc(i.title)} ${i.pub?'':'<span class="lock">🔒</span>'}</b><span>${esc(H.gist(i))}</span></div>${i.code?'<i class="wave"></i>':''}</button>`}).join('')}</div></div>`).join('');
+ $('#cnt').textContent=`${n}/${HUB.ITEMS.length} clips`}
+render();
+$('#q').addEventListener('input',render);
+$('#lockBtn').onclick=e=>{pubOnly=!pubOnly;e.target.textContent=pubOnly?'● public only':'○ all clips';render()};
+addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input')){e.preventDefault();$('#q').focus()}if(e.key==='Escape')$('#insp').classList.remove('on')});
+// tracks build in like clips dropped on a timeline: one entrance per lane
+gsap.from('.track',{opacity:0,x:-40,stagger:.07,duration:.7,ease:'expo.out',scrollTrigger:{trigger:'.board',start:'top 75%'}});
+
+/* ---- inspector ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const i=HUB.ITEMS.find(x=>x.id==b.dataset.id),p=PHOTO[i.id];
+ $('#insp').innerHTML=`<button class="x" onclick="this.parentElement.classList.remove('on')" aria-label="סגור">✕</button>${p?`<img src="img/${p}.jpg" alt="${esc(i.title)}">`:''}
+  <div class="k">${C[i.cat].he} · ${i.pub?'ציבורי':'פרטי'} · #${i.id}</div><h3>${esc(i.title)}</h3>${i.body?`<p style="color:var(--mut)">${esc(i.body)}</p>`:''}
+  ${i.keys?`<pre>${i.keys.join(' + ')}</pre>`:''}${i.code?`<pre>${esc(i.code)}</pre>`:''}${i.rank?`<p>${'★'.repeat(i.rank)} · ${esc(i.addr)}</p>`:''}
+  <div class="row">${i.code?`<button class="p" data-copy="${esc(i.code)}" data-done="✓ הועתק">העתק</button>`:''}<button>עריכה</button><button>שלח לטלגרם</button></div>`;
+ $('#insp').classList.add('on')});
+fetch('img/credits.json').then(r=>r.json()).then(c=>$('#credits').textContent='צילומים: '+Object.values(c).map(x=>`${x.author||'—'} (${x.licence})`).join(' · ')).catch(()=>{});
+</script>
+</body>
+</html>

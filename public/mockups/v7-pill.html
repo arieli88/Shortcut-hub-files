@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub v7 — Pill (MotionSites)</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;650;800;900&display=swap" rel="stylesheet">
+<style>
+html,body{background:#fff}
+:root{--paper:#f2f2f1;--ink:#1d1d1d;--ink2:#3a3a3a;--rule:#a9a9a6;--btn:#1b1b1b;--fs:min(19.6vh,13.2vw);--e1:cubic-bezier(.5,0,.3,1);--eo:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+body{color:var(--ink);font-family:Heebo,sans-serif;overflow-x:hidden}
+::selection{background:var(--ink);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+/* ---------- hero (one screen) ---------- */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;font-size:var(--fs)}
+.paper{position:absolute;inset:0;background:var(--paper);opacity:0}
+.paper svg{position:absolute;inset:0;width:100%;height:100%}
+.row{font-size:1em;position:absolute;inset-inline:0;top:43%;translate:0 -50%;display:flex;justify-content:center;align-items:center;gap:.026em;font-weight:800;letter-spacing:-.045em;line-height:.8}
+.half{display:block}
+.pill{position:relative;height:1.81em;width:.012em;border-radius:999px;overflow:hidden;background:#d8d3cf;clip-path:inset(50% 0);flex:none}
+.pill video,.pill img{position:absolute;top:0;left:50%;translate:-50% 0;height:100%;min-width:4.2em;width:100%;object-fit:cover;object-position:center top}
+.pill .hair{position:absolute;inset:0;background:#b9b9b9}
+.pill .ic{position:absolute;top:50%;translate:0 -50%;width:.13em;height:.13em;color:#fff;opacity:0;cursor:pointer;background:none;border:0}
+.pill .ic.l{left:.16em}.pill .ic.r{right:.16em}
+nav{position:absolute;top:0;inset-inline:0;display:flex;justify-content:space-between;padding:.14em .27em;font-size:max(12px,.072em);font-weight:450;translate:0 -140%;z-index:3}
+nav div{display:flex;gap:1.6em}
+nav a{text-decoration:none;background:linear-gradient(currentColor 0 0) no-repeat 100% 100%/0 1px;transition:background-size .3s var(--eo)}
+nav a:hover{background-size:100% 1px;background-position:0 100%}
+.foot{position:absolute;bottom:0;inset-inline:0;display:flex;align-items:flex-end;gap:.2em;padding:0 .27em .2em;translate:0 160%;z-index:3}
+.foot p{width:1.42em;font-size:.066em;line-height:1.45;color:var(--ink2);flex:none;width:21.5em}
+.foot p::first-letter{float:right;font-size:2.35em;font-weight:650;line-height:.9;margin-left:.08em;color:var(--ink)}
+.foot .rule{flex:1;height:1px;background:var(--rule);transform:scaleX(0);margin-bottom:.12em}
+.btn{background:var(--btn);color:#fff;border:0;border-radius:999px;padding:.9em 1.5em;font:500 max(13px,.07em) Heebo;cursor:pointer;white-space:nowrap;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+/* ---------- the hub below ---------- */
+.below{background:var(--paper)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 5vw}
+.intro{padding:18vh 0 10vh;display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:end}
+.intro h2{font-size:clamp(44px,6.2vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.9}
+.intro h2 .pw{display:inline-block;vertical-align:middle;height:.72em;width:1.6em;border-radius:999px;overflow:hidden;margin:0 .08em;translate:0 -.04em}
+.intro h2 .pw img{width:100%;height:100%;object-fit:cover}
+.intro p{color:var(--ink2);font-size:18px;line-height:1.6;max-width:44ch}
+.search{margin-top:24px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ink);padding:10px 0}
+.search input{flex:1;border:0;background:none;font:500 20px Heebo;color:var(--ink);outline:0}
+.search input::placeholder{color:#8b8b88}
+/* category pills: each opens a window like the hero */
+.cats{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:8vh}
+.cat{display:flex;align-items:center;gap:0;height:64px;border-radius:999px;border:1px solid var(--ink);background:none;font:700 22px Heebo;color:var(--ink);padding:0 26px;cursor:pointer;letter-spacing:-.02em;transition:background-color .25s,color .25s}
+.cat .win{width:0;height:40px;border-radius:999px;overflow:hidden;transition:width .5s var(--e1),margin .5s var(--e1)}
+.cat .win img{width:120px;height:100%;object-fit:cover}
+.cat:hover .win,.cat[aria-pressed=true] .win{width:72px;margin-inline-start:12px}
+.cat[aria-pressed=true]{background:var(--ink);color:#fff}
+.cat small{font:500 13px Heebo;margin-inline-start:10px;opacity:.6}
+/* list */
+.list{border-top:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid #c9c9c6;position:relative}
+.item h3{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.item .sub{font-size:13px;color:#6b6b68;margin-top:3px}
+.item .val{font:15px/1.5 ui-monospace,Consolas,monospace;direction:ltr;text-align:left;color:var(--ink2);word-break:break-all}
+.item .val.he{direction:rtl;text-align:right;font-family:Heebo}
+.item .act{display:flex;gap:8px}
+.chip{border:1px solid var(--ink);background:none;border-radius:999px;padding:7px 14px;font:600 13px Heebo;cursor:pointer;color:var(--ink);transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s,color .2s}
+.chip:hover{background:var(--ink);color:#fff}.chip:active{transform:scale(.97)}
+.item .ph{position:absolute;left:-10px;top:50%;width:180px;height:110px;border-radius:999px;overflow:hidden;translate:0 -50%;pointer-events:none;clip-path:inset(50% 0 round 999px);transition:clip-path .45s var(--e1);z-index:2}
+.item:hover .ph{clip-path:inset(0 0 round 999px)}
+.item .ph img{width:100%;height:100%;object-fit:cover}
+.item.off{display:none}
+.keys{display:flex;gap:6px;direction:ltr;justify-content:flex-end}
+.keys kbd{border:1px solid var(--ink);border-radius:8px;padding:4px 10px;font:600 14px ui-monospace,Consolas,monospace;background:#fff}
+/* places band */
+.band{padding:16vh 0}
+.band h2{font-size:clamp(40px,5vw,80px);font-weight:800;letter-spacing:-.045em;margin-bottom:40px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.place{border-radius:999px 999px 24px 24px;overflow:hidden;position:relative;aspect-ratio:3/4.4;background:#d8d3cf}
+.place img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--eo)}
+.place:hover img{transform:scale(1.03)}
+.place div{position:absolute;inset:auto 0 0;padding:18px;color:#fff;background:linear-gradient(0deg,#000a,#0000)}
+.place b{display:block;font-size:20px}
+.place span{font-size:13px;opacity:.85}
+footer{padding:6vh 5vw;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#6b6b68;border-top:1px solid #c9c9c6}
+@media (max-width:720px){
+ :root{--fs:min(34vw,16.5vh)}
+ .row{flex-direction:column;top:47%;gap:.03em}
+ .pill{width:calc(100vw - 40px)!important;height:1.5px;clip-path:inset(0 50%)}
+ .pill video{width:100%;min-width:0}
+ nav div:last-child{display:none}nav{font-size:12.5px;padding:14px 20px}
+ .foot{flex-wrap:wrap;padding:0 20px 20px}.foot p{width:100%;font-size:13px}
+ .intro{grid-template-columns:1fr}.item{grid-template-columns:1fr}.item .ph{display:none}.strip{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.pill{clip-path:none;width:3.62em}.paper{opacity:1}nav,.foot{translate:0 0}.foot .rule{transform:none}.pill .hair{display:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="paper" id="paper"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" id="lines"></svg></div>
+  <nav id="nav"><div><a href="#list">המאגר</a><a href="#places">מקומות</a><a href="#">תגיות</a><a href="#">כניסה</a></div><div><a href="#">טלגרם</a><a href="#">GitHub</a></div></nav>
+  <h1 class="row" id="row" aria-label="מרכז">
+    <span class="half" aria-hidden="true">מר</span>
+    <span class="pill" id="pill"><video id="vid" src="media/summer-cloud.mp4" muted loop playsinline autoplay preload="auto"></video><span class="hair" id="hair"></span>
+      <button class="ic r" id="snd" aria-label="צליל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+      <button class="ic l" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></svg></button>
+    </span>
+    <span class="half" aria-hidden="true">כז</span>
+  </h1>
+  <div class="foot" id="foot">
+    <p>כל מה שאני שומר ביום־יום: קיצורי מקלדת, פקודות, קישורים ומקומות ששווה לחזור אליהם. נכנס מהטלגרם בהודעה אחת, ומופיע כאן מסודר.</p>
+    <span class="rule" id="rule"></span>
+    <button class="btn" id="replay">לפתוח שוב</button>
+  </div>
+</header>
+
+<main class="below">
+  <section class="wrap intro">
+    <h2>19 דברים<br>ששווה <span class="pw"><img src="img/sea.jpg" alt=""></span> לזכור.</h2>
+    <div><p>כל פריט מתויג וממוין לקטגוריה. חיפוש אחד מוצא קיצור, פקודה או כתובת. פריטים פרטיים מוצגים רק אחרי כניסה.</p>
+      <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="חיפוש: qr, יפו, Win+Shift" autocomplete="off"></label></div>
+  </section>
+  <section class="wrap"><div class="cats" id="cats"></div><div class="list" id="list"></div></section>
+  <section class="wrap band" id="places"><h2>מקומות שחוזרים אליהם</h2><div class="strip" id="strip"></div></section>
+  <footer><span>My Hub · Neon · GitHub · Telegram</span><span id="credits"></span></footer>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="shared/data.js"></script>
+<script src="shared/common.js"></script>
+<script>
+const {$,$$,esc}=H, lenis=H.smooth(), C=HUB.CATS;
+/* paper lines: soft S-curves sweeping up and to the right */
+$('#lines').innerHTML=Array.from({length:15},(_,i)=>{const y=180+i*52,c1=y-160-i*6,c2=y+90;return `<path d="M-40 ${y+260} C 360 ${c2}, 620 ${c1+300}, 900 ${c1+60} S 1300 ${y-260}, 1500 ${y-330}" fill="none" stroke="#fff" stroke-width="${(1.2+((i*7)%10)/3.7).toFixed(1)}" opacity="${(.55+((i*3)%10)/33).toFixed(2)}"/>`}).join('');
+
+/* the reveal: hairline → slit → circle → wide pill (Web Animations, 2.1s) */
+const mobile=()=>matchMedia('(max-width:720px)').matches;
+let anims=[];
+function reveal(dir=1){anims.forEach(a=>a.cancel());const fs=parseFloat(getComputedStyle($('#hero')).fontSize),D=2100,o={duration:D,fill:'both',direction:dir>0?'normal':'reverse'};
+ const pill=$('#pill'),half=$$('.half');
+ if(mobile()){const W=innerWidth-40,Hf=W/1.85;anims=[
+   pill.animate([{height:'1.5px',clipPath:'inset(0 50%)',offset:0},{height:'1.5px',clipPath:'inset(0 0%)',offset:.14},{height:Hf*.1+'px',offset:.3,easing:'cubic-bezier(.45,0,.3,1)'},{height:Hf*.55+'px',offset:.58,easing:'cubic-bezier(.4,0,.2,1)'},{height:Hf+'px',clipPath:'inset(0 0%)',offset:1}],o)]}
+ else anims=[
+  pill.animate([{width:.012*fs+'px',clipPath:'inset(50% 0)',offset:0,easing:'cubic-bezier(.5,0,.3,1)'},{width:.012*fs+'px',clipPath:'inset(0% 0)',offset:.14,easing:'cubic-bezier(.5,0,.3,1)'},{width:.16*fs+'px',offset:.3,easing:'cubic-bezier(.45,0,.3,1)'},{width:1.81*fs+'px',offset:.58,easing:'cubic-bezier(.4,0,.2,1)'},{width:3.62*fs+'px',clipPath:'inset(0% 0)',offset:1}],o)];
+ anims.push(
+  $('#row').animate([{gap:'.026em',offset:0},{gap:'.026em',offset:.14},{gap:'.05em',offset:.58},{gap:'.085em',offset:1}],{...o,easing:'cubic-bezier(.4,0,.2,1)'}),
+  $('#hair').animate([{opacity:1,offset:0},{opacity:1,offset:.14},{opacity:0,offset:.3},{opacity:0}],o),
+  $('#paper').animate([{opacity:0,offset:0},{opacity:0,offset:.45},{opacity:1,offset:.78},{opacity:1}],o),
+  $('#nav').animate([{translate:'0 -140%',offset:0},{translate:'0 -140%',offset:.5,easing:'cubic-bezier(.2,.8,.2,1)'},{translate:'0 0',offset:.86},{translate:'0 0'}],o),
+  $('#foot').animate([{translate:'0 160%',offset:0},{translate:'0 160%',offset:.52,easing:'cubic-bezier(.2,.8,.2,1)'},{translate:'0 0',offset:.9},{translate:'0 0'}],o),
+  $('#rule').animate([{transform:'scaleX(0)',offset:0},{transform:'scaleX(0)',offset:.4},{transform:'scaleX(1)',offset:.95},{transform:'scaleX(1)'}],o),
+  ...$$('.pill .ic').map(ic=>ic.animate([{opacity:0,offset:0},{opacity:0,offset:.8},{opacity:.85}],o)));
+ return anims[0].finished}
+if(!H.reduce)document.fonts.ready.then(()=>reveal(1));else $('#vid').pause();
+$('#replay').onclick=async()=>{await reveal(-1);reveal(1)};
+addEventListener('resize',()=>{anims.forEach(a=>a.finish())});
+$('#snd').onclick=()=>{const w=$('#waves');w.style.opacity=w.style.opacity==='0'?'1':'0'};
+// the hero recedes as the page scrolls: the pill keeps playing behind a slow scale
+gsap.to('#row',{scale:.86,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* the hub */
+const PHOTO={11:'wolfson',12:'observatory',13:'boardgame',14:'jaffa2',1:'keyboard',5:'code',6:'code',7:'workshop',18:'desk',16:'telegram',15:'telegram'};
+const CATIMG={shortcuts:'keyboard',scripts:'code',links:'desk',places:'jaffa',notes:'telegram',tools:'workshop',misc:'ramatgan'};
+let cat='all';
+$('#cats').innerHTML=`<button class="cat" data-c="all" aria-pressed="true">הכול<small>${HUB.ITEMS.length}</small></button>`+Object.entries(C).map(([k,c])=>`<button class="cat" data-c="${k}" aria-pressed="false">${c.he}<span class="win"><img src="img/${CATIMG[k]}.jpg" alt=""></span><small>${H.count(k)}</small></button>`).join('');
+$('#list').innerHTML=HUB.ITEMS.map(i=>`<div class="item" data-id="${i.id}" data-cat="${i.cat}">
+ <div><h3>${esc(i.title)}</h3><div class="sub">${C[i.cat].he}${i.pub?'':' · פרטי'} · ${i.tags.map(t=>'#'+esc(t)).join(' ')}</div></div>
+ ${i.keys?`<div class="keys">${i.keys.map(k=>`<kbd>${k}</kbd>`).join('')}</div>`:`<div class="val ${i.code?'':'he'}">${esc(i.code||((i.body||'')+(i.addr?' · '+i.addr:'')+(i.url?' · '+i.url:'')))}</div>`}
+ <div class="act">${i.code?`<button class="chip" data-copy="${esc(i.code)}" data-done="הועתק">העתקה</button>`:''}${i.rank?`<span>${'★'.repeat(i.rank)}</span>`:''}</div>
+ ${PHOTO[i.id]?`<div class="ph"><img src="img/${PHOTO[i.id]}.jpg" alt=""></div>`:''}</div>`).join('');
+function filter(){const q=$('#q').value.trim().toLowerCase();$$('.item').forEach(el=>{const i=HUB.ITEMS.find(x=>x.id==el.dataset.id);el.classList.toggle('off',!((cat==='all'||i.cat===cat)&&H.match(i,q)))});ScrollTrigger.refresh()}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;$$('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));filter()});
+$('#q').addEventListener('input',filter);
+$('#strip').innerHTML=H.byCat('places').map(i=>`<a class="place" href="#"><img src="img/${PHOTO[i.id]}.jpg" alt="${esc(i.title)}" loading="lazy"><div><b>${esc(i.title)}</b><span>${'★'.repeat(i.rank)} · ${esc(i.addr)}</span></div></a>`).join('');
+// one authored moment below the fold: the places open from a hairline, like the hero
+gsap.from('.place',{clipPath:'inset(50% 50% 50% 50% round 999px)',duration:1.3,ease:'expo.inOut',stagger:.1,scrollTrigger:{trigger:'#strip',start:'top 75%'}});
+fetch('img/credits.json').then(r=>r.json()).then(c=>$('#credits').textContent='צילומים: Wikimedia Commons ('+[...new Set(Object.values(c).map(x=>x.licence))].join(', ')+') · וידאו: motionsites.ai').catch(()=>{});
+</script>
+</body>
+</html>

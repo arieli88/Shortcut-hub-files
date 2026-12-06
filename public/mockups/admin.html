@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark" data-skin="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My/Hub · ניהול</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800;900&family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* color-scheme makes native controls (select lists, scrollbars) follow the theme */
+[data-theme=dark]{color-scheme:dark;--bg:#07080c;--bg2:#0d0f16;--bg3:#151827;--fg:#eef0f7;--mut:#8a90a6;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.035)}
+[data-theme=light]{color-scheme:light;--bg:#f4f2ee;--bg2:#ebe8e1;--bg3:#e0dcd2;--fg:#14151a;--mut:#62656f;--line:rgba(0,0,0,.1);--card:rgba(255,255,255,.75)}
+[data-skin=neon]{--acc:#7c5cff;--acc2:#20e3b2;--r:14px}
+[data-skin=paper]{--acc:#ff4d1c;--acc2:#1c1c1c;--r:4px}
+[data-skin=paper][data-theme=dark]{--acc2:#f4f2ee}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 'Heebo',sans-serif;transition:background .4s,color .4s}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+option{background:var(--bg2);color:var(--fg)}
+code,.mono{font-family:'JetBrains Mono',monospace}
+.hidden{display:none!important}
+
+/* top bar: same strip as the site */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 4vw;border-bottom:1px solid var(--line);
+ background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}
+.logo{font:900 18px 'Rubik';letter-spacing:-.02em;text-decoration:none}
+.logo b{color:var(--acc)}
+.badge{font:600 11px 'JetBrains Mono';letter-spacing:.12em;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+[data-skin=paper] .badge{color:var(--acc)}
+.cal{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);white-space:nowrap;margin-inline-start:6px}
+.cal b{color:var(--fg);font-weight:500}.cal i{font-style:normal;opacity:.35}.cal .wait{opacity:.4}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:500;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.danger{color:#ff5d5d;border-color:color-mix(in srgb,#ff5d5d 40%,transparent)}
+.btn.danger:hover{background:#ff5d5d;color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* layout */
+.wrap{max-width:1240px;margin:0 auto;padding:28px 4vw 90px}
+.top{display:flex;flex-wrap:wrap;align-items:end;gap:16px;justify-content:space-between;margin-bottom:22px}
+h1{font:800 clamp(30px,4vw,46px)/1 'Rubik';letter-spacing:-.03em}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:10px 16px;min-width:110px}
+.stat b{display:block;font:800 24px 'Rubik'}
+.stat span{font-size:12px;color:var(--mut)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+.tab{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--mut);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--fg);border-bottom-color:var(--acc)}
+
+/* items */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.field{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;outline:none;min-width:0}
+.field:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.tools .field.q{flex:1;min-width:220px}
+select.field{background-color:var(--bg2)}
+.list{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:44px minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.6fr) 150px;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.head{font:600 11px 'JetBrains Mono';letter-spacing:.08em;color:var(--mut);background:var(--bg2);padding:9px 14px}
+.row:not(.head):hover{background:var(--card)}
+.th{width:44px;height:44px;border-radius:10px;background:var(--bg3);display:grid;place-items:center;overflow:hidden;font-size:18px}
+.th img{width:100%;height:100%;object-fit:cover}
+.ti b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ti span{display:block;font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}
+.tg{display:flex;flex-wrap:wrap;gap:4px}
+.tg span{font-size:11px;color:var(--mut);background:var(--bg2);border-radius:6px;padding:1px 6px}
+.act{display:flex;gap:6px;justify-content:flex-end}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+
+/* boxes */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
+.box{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px}
+[data-skin=paper] .box,[data-skin=paper] .list{border:1.5px solid var(--acc2);box-shadow:5px 5px 0 var(--acc2)}
+.box h3{font:700 17px 'Heebo';margin-bottom:6px}
+.box p,.note{color:var(--mut);font-size:14px}
+.box + .box{margin-top:14px}
+.inline{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.inline .field{flex:1;min-width:140px}
+
+/* categories and bot commands */
+.cat-row{display:grid;grid-template-columns:auto minmax(0,1fr) 120px 70px auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cat-row:last-child{border:0}
+.cat-row .cmd{font:500 13px 'JetBrains Mono';color:#2aabee;direction:ltr;text-align:right}
+.mv{display:grid;gap:2px}.mv button{border:1px solid var(--line);background:var(--bg2);border-radius:6px;width:24px;height:18px;font-size:10px;line-height:1;cursor:pointer;color:var(--mut)}
+.mv button:disabled{opacity:.3;cursor:default}
+.tgmenu{border-radius:16px;background:#17212b;color:#f5f5f5;overflow:hidden;max-width:380px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);font-family:system-ui,'Heebo',sans-serif}
+.tgmenu .h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232e3c}
+.tgmenu .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#20e3b2);display:grid;place-items:center;font:900 13px 'Rubik';color:#fff}
+.tgmenu .h b{display:block;font-size:14px}.tgmenu .h span{font-size:12px;color:#7d8b99}
+.tgmenu ul{list-style:none;padding:6px 0;margin:0;max-height:330px;overflow:auto}
+.tgmenu li{display:flex;align-items:center;gap:12px;padding:7px 14px;direction:ltr}
+.tgmenu li code{color:#6ab3f3;font:500 14px system-ui;min-width:92px}
+.tgmenu li span{color:#c9d1d9;font-size:13px;direction:rtl;flex:1;text-align:right}
+.tgmenu li.fixed code{color:#9aa7b4}
+.tgmenu .in{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #0e1621;color:#7d8b99;font-size:14px}
+.tgmenu .in i{font-style:normal;color:#6ab3f3;font-weight:700}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-top:10px}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fd47a}
+
+/* media */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.meter{height:10px;border-radius:999px;background:var(--bg3);overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.mf{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);font-size:12px}
+.mf img{display:block;width:100%;height:100px;object-fit:cover;background:var(--bg3)}
+.mf div{padding:8px 10px;display:grid;gap:2px}
+.mf b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf .where{color:var(--mut)}
+.mf .where.mine{color:#2fd47a}
+.mf .btn{margin-top:6px;justify-self:start}
+
+/* data tab */
+.flow{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;align-items:center;gap:10px;margin:16px 0 4px}
+.node{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg2);text-align:center}
+.node b{display:block;font-weight:700}
+.node span{font-size:12px;color:var(--mut)}
+.node.db{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 15%,transparent)}
+.arrow{color:var(--mut);font-size:20px;text-align:center}
+.tree{direction:ltr;text-align:left;font:13px/1.7 'JetBrains Mono';background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre;overflow:auto;margin-top:10px}
+.tree em{font-style:normal;color:var(--mut)}
+.tree b{color:var(--acc2);font-weight:600}
+[data-skin=paper] .tree b{color:var(--acc)}
+.steps{display:grid;gap:8px;margin-top:10px;counter-reset:s;padding:0;list-style:none}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 12px 'Heebo'}
+.lim{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:10px}
+.lim div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2)}
+.lim b{display:block;font:800 18px 'Rubik'}.lim span{font-size:12px;color:var(--mut)}
+
+/* editor */
+dialog{margin:auto;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--fg);padding:0;width:min(720px,calc(100vw - 20px));max-height:calc(100vh - 30px)}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.dh h2{font:800 20px 'Rubik';flex:1}
+.df{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:var(--bg)}
+.db{padding:18px;display:grid;gap:14px}
+label.l,.l{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+label.l .field{color:var(--fg);font-size:15px}
+textarea.field{resize:vertical;min-height:70px}
+.code-in{direction:ltr;text-align:left;font:13px/1.5 'JetBrains Mono';min-height:90px}
+.catpick{display:flex;flex-wrap:wrap;gap:6px}
+.catpick button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px;color:var(--fg)}
+.catpick button:hover{border-color:var(--acc)}
+.catpick button[aria-checked=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+fieldset{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px;position:relative}
+fieldset legend{font-size:13px;font-weight:600;padding:0 6px}
+fieldset .x{position:absolute;top:-12px;left:10px;border:1px solid var(--line);background:var(--bg);border-radius:999px;width:24px;height:24px;cursor:pointer;color:var(--mut);font-size:12px}
+.add-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 8px}
+.chips span{display:inline-flex;align-items:center;gap:4px;background:var(--bg3);border-radius:999px;padding:3px 6px 3px 10px;font-size:13px;color:var(--fg)}
+.chips span button{border:0;background:none;cursor:pointer;color:var(--mut);padding:0 2px}
+.chips input{border:0;background:none;outline:none;flex:1;min-width:120px;padding:4px;color:var(--fg)}
+.stars-in{display:flex;gap:2px;direction:ltr;justify-content:flex-end}
+.stars-in button{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--line)}
+.stars-in button.on{color:#ffb547}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.im{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg3);aspect-ratio:4/3}
+.im img{width:100%;height:100%;object-fit:cover}
+.im small{position:absolute;bottom:0;inset-inline:0;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:2px 6px}
+.im button{position:absolute;top:4px;left:4px;border:0;border-radius:50%;width:22px;height:22px;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);font-size:13px;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--acc);color:var(--fg)}
+.toast{position:fixed;bottom:24px;left:50%;translate:-50% 20px;z-index:60;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
+.toast.on{opacity:1;translate:-50% 0}
+
+/* login gate (design only: the real check runs on the server) */
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:var(--bg)}
+.gate .card{width:min(400px,100%);text-align:center;display:grid;gap:14px;justify-items:center;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:34px 26px}
+.gate h2{font:800 26px 'Rubik'}
+.gate .tglogin{display:inline-flex;align-items:center;gap:10px;background:#2aabee;color:#fff;border:0;border-radius:999px;padding:12px 22px;font:600 16px 'Heebo';cursor:pointer}
+.gate .tglogin svg{width:20px;height:20px}
+.gate small{color:var(--mut);font-size:12px;line-height:1.6}
+
+@media (max-width:980px){.cal .gd,.cal .gd+i{display:none}}
+@media (max-width:760px){
+ .bar{padding:8px 10px;gap:8px;flex-wrap:wrap}.bar .lbl{display:none}
+ .cal{order:9;flex-basis:100%;justify-content:center;margin:0;font-size:11.5px;gap:6px}.cal .gd,.cal .gd+i{display:inline}
+ .wrap{padding:18px 12px 80px}
+ .row.head{display:none}
+ .row{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"th ti act" "th tg tg";gap:6px 10px}
+ .row .th{grid-area:th}.row .ti{grid-area:ti}.row .ct{display:none}.row .tg{grid-area:tg}.row .act{grid-area:act}
+ .flow{grid-template-columns:1fr}.arrow{transform:rotate(-90deg)}
+ .cat-row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"mv nm del" "mv cmd n"}
+ .cat-row .mv{grid-area:mv}.cat-row .field{grid-area:nm}.cat-row .cmd{grid-area:cmd;text-align:right}.cat-row .n{grid-area:n}.cat-row .btn{grid-area:del}
+ .stat{min-width:0;flex:1;padding:8px 10px}.stat b{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="card">
+    <div class="logo" style="font-size:26px">My<b>/</b>Hub</div>
+    <h2>כניסה לניהול</h2>
+    <p class="note">רק מכשיר שה-Telegram ID שלו ברשימה המורשית נכנס. אין סיסמה לזכור.</p>
+    <button class="tglogin" id="login"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>התחברות עם Telegram</button>
+    <small>בדף הזה (mockup) הכפתור רק מדגים. באתר האמיתי טלגרם חותם על הכניסה, והשרת ב-Vercel בודק את החתימה ואת ה-ID לפני שמשהו נפתח.</small>
+  </div>
+</div>
+
+<header class="bar">
+  <a class="logo" href="design-v1.html">My<b>/</b>Hub</a>
+  <span class="badge">ADMIN</span>
+  <div class="cal" aria-live="polite"><b id="cDay"></b><i>|</i><span class="gd" id="cG"></span><i>|</i><span id="cH" class="wait">תאריך עברי…</span><i>|</i><span id="cP" class="wait">פרשה…</span></div>
+  <div class="sp"></div>
+  <button class="btn sm" id="skinBtn" title="אוטומטי: B ביום, A בלילה"><span id="skinName">A · Neon</span></button>
+  <button class="btn sm" id="themeBtn" aria-label="מצב כהה/בהיר">◐</button>
+  <a class="btn sm" href="design-v1.html">← <span class="lbl">לאתר</span></a>
+  <button class="btn sm" id="logout" title="יציאה">⏻ <span class="lbl">יציאה</span></button>
+</header>
+
+<div class="wrap">
+  <div class="top">
+    <h1>ניהול המאגר</h1>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="items" aria-selected="true">פריטים</button>
+    <button class="tab" role="tab" data-tab="cats" aria-selected="false">קטגוריות ופקודות בוט</button>
+    <button class="tab" role="tab" data-tab="media" aria-selected="false">תמונות וקבצים</button>
+    <button class="tab" role="tab" data-tab="bot" aria-selected="false">בוט</button>
+    <button class="tab" role="tab" data-tab="data" aria-selected="false">איפה הנתונים</button>
+  </div>
+
+  <!-- items -->
+  <section id="tab-items">
+    <div class="tools">
+      <input class="field q" id="q" placeholder="חיפוש לפי כותרת, קוד, תגית…" autocomplete="off">
+      <select class="field" id="catF"></select>
+      <button class="btn pri" id="newBtn">+ פריט חדש</button>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- categories = the bot's slash commands -->
+  <section id="tab-cats" class="hidden">
+    <div class="grid2">
+      <div>
+        <div class="box"><h3>קטגוריות</h3>
+          <p>כל קטגוריה היא גם פקודה בבוט. שינוי שם, סדר או קטגוריה חדשה מעדכנים את תפריט ה-/ בטלגרם מיד.</p>
+          <div id="catList" style="margin-top:10px"></div></div>
+        <div class="box"><h3>קטגוריה חדשה</h3><p>המזהה הוא גם שם הפקודה: אותיות באנגלית קטנות, ספרות וקו תחתון, עד 32 תווים.</p>
+          <div class="inline"><input class="field" id="cSlug" placeholder="games" dir="ltr" maxlength="32"><input class="field" id="cName" placeholder="🎲 משחקים"><button class="btn pri" id="cAdd">הוספה</button></div></div>
+      </div>
+      <div class="box"><h3>כך זה נראה בטלגרם</h3><p>מה שרואים כשמקלידים / בצ׳אט עם הבוט.</p>
+        <div class="tgmenu" style="margin-top:12px"><div class="h"><div class="av">M/H</div><div><b id="tgName">My/Hub</b><span>בוט</span></div></div><ul id="tgCmds"></ul><div class="in"><i>/</i>הודעה</div></div>
+        <div class="sync" id="syncTxt">מסונכרן</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- media -->
+  <section id="tab-media" class="hidden">
+    <div class="box"><h3>אחסון ב-GitHub</h3>
+      <p>תמונה שמעלים מהאתר או מהבוט מכווצת ל-WebP ונשמרת ב-<a href="https://github.com/arieli88/Shortcut-hub-files" target="_blank" rel="noopener">Shortcut-hub-files</a>. קישור לתמונה מהאינטרנט לא נשמר אצלך בכלל, רק הכתובת שלה.</p>
+      <div class="meter"><i id="meter" style="width:0"></i></div><p class="note" id="meterTxt"></p>
+    </div>
+    <div class="filters" id="mFilter"></div>
+    <div class="media" id="media"></div>
+  </section>
+
+  <!-- bot -->
+  <section id="tab-bot" class="hidden">
+    <div class="grid2">
+      <div class="box"><h3>הבוט בטלגרם</h3><p>הבוט הוא כתובת webhook בתוך האתר ב-Vercel, בלי שרת נפרד. הוא קורא וכותב לאותם קבצים ב-GitHub.</p>
+        <label class="l" style="margin-top:12px">שם המשתמש של הבוט<input class="field" id="botUser" placeholder="MyHubBot" dir="ltr"></label>
+        <p class="note" style="margin-top:8px">מצב: <b id="botState">עוד לא נוצר</b>. כשיש שם, כפתור הטלגרם באתר פותח את הבוט.</p></div>
+      <div class="box"><h3>מכשירים מורשים</h3><p>הבוט עונה, וגם דף הניהול נפתח, רק ל-Telegram ID שברשימה. כל השאר לא מקבלים כלום.</p>
+        <div class="ids" id="ids" style="display:grid;gap:8px;margin:12px 0"></div>
+        <div class="inline"><input class="field" id="idIn" placeholder="Telegram ID, למשל 123456789" inputmode="numeric" dir="ltr"><input class="field" id="idName" placeholder="שם המכשיר"><button class="btn pri" id="idAdd">הוספה</button></div>
+        <p class="note" style="margin-top:8px">את ה-ID מקבלים מהבוט <b dir="ltr">@userinfobot</b> בטלגרם. באתר האמיתי הרשימה נשמרת בהגדרות של Vercel, לא ב-GitHub הציבורי.</p></div>
+    </div>
+  </section>
+
+  <!-- data -->
+  <section id="tab-data" class="hidden">
+    <div class="box"><h3>איפה הנתונים יושבים</h3>
+      <p>הכול ב-repo אחד ב-GitHub: הטקסט בקבצי JSON, קובץ לכל קטגוריה, והתמונות לידם. האתר והבוט רצים ב-Vercel וכותבים לאותו מקום. אין מסד נתונים ואין שרת נוסף, והכול בחינם.</p>
+      <div class="flow">
+        <div class="node"><b>האתר + דף הניהול</b><span>Next.js ב-Vercel</span></div><div class="arrow">↔</div>
+        <div class="node db"><b>GitHub</b><span>Shortcut-hub-files</span></div><div class="arrow">↔</div>
+        <div class="node"><b>הבוט</b><span>webhook באותו אתר</span></div>
+      </div>
+      <div class="flow" style="grid-template-columns:1fr auto 1fr;max-width:66%;margin-inline:auto 0">
+        <div class="node"><b>התמונות</b><span>מ-GitHub</span></div><div class="arrow">←</div>
+        <div class="node"><b>jsDelivr</b><span>מגיש אותן מהר למבקרים</span></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="box"><h3>מבנה הקבצים</h3>
+        <div class="tree" id="tree"></div>
+        <p class="note" style="margin-top:8px">דף של קטגוריה קורא רק את הקובץ שלה. החיפוש בדף הבית מחבר את כולם בשרת, והדפדפן מקבל דף מוכן.</p></div>
+      <div class="box"><h3>פריט אחד בקובץ</h3><div class="tree" id="sample"></div></div>
+    </div>
+    <div class="box"><h3>מה קורה כששומרים</h3>
+      <ol class="steps">
+        <li>שומרים כאן, או שולחים הודעה לבוט.</li>
+        <li>השרת ב-Vercel בודק שזה אתה (Telegram ID מהרשימה).</li>
+        <li>הוא כותב commit לקובץ של הקטגוריה בלבד. תמונה חדשה נשמרת כ-WebP ב-<code dir="ltr">media/</code>.</li>
+        <li>הדף של הקטגוריה מתרענן, והשינוי באתר תוך כמה שניות.</li>
+        <li>מחיקה מלאה: השרת מחליף את כל ההיסטוריה ב-commit אחד נקי ומנקה את המטמון של jsDelivr, כך שלא נשאר עותק.</li>
+      </ol></div>
+    <div class="box"><h3>מגבלות (הכול חינם)</h3>
+      <div class="lim">
+        <div><b>1GB</b><span>גודל מומלץ ל-repo</span></div>
+        <div><b>20MB</b><span>קובץ אחד (טלגרם ו-jsDelivr)</span></div>
+        <div><b>5,000</b><span>פעולות GitHub בשעה</span></div>
+        <div><b>~100KB</b><span>תמונה אחרי כיווץ ל-WebP</span></div>
+      </div></div>
+    <div class="box"><h3>ב-mockup הזה</h3>
+      <p>עדיין אין חיבור ל-GitHub. הפריטים מגיעים מהקובץ <code>v1-data.js</code>, ועריכות נשמרות בדפדפן (localStorage). לכן האתר מתעדכן מיד, אבל רק במחשב הזה.</p>
+      <div class="inline"><button class="btn" id="exp">ייצוא JSON</button><label class="btn">ייבוא JSON<input type="file" accept="application/json" id="imp" hidden></label><button class="btn danger" id="reset">איפוס לנתוני הדוגמה</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- editor -->
+<dialog id="ed">
+  <form method="dialog" id="form">
+    <div class="dh"><h2 id="edT">פריט חדש</h2><button type="button" class="btn sm" data-close aria-label="סגירה">✕</button></div>
+    <div class="db">
+      <div class="l">קטגוריה<div class="catpick" id="fCat" role="radiogroup" aria-label="קטגוריה"></div></div>
+      <label class="l">כותרת<input class="field" id="fTitle" required placeholder="למשל: צילום מסך חלקי"></label>
+      <label class="l">תיאור<textarea class="field" id="fBody" placeholder="מה זה, מתי משתמשים, הערות. קישורים הופכים ללחיצים."></textarea></label>
+      <label class="l">תגיות<div class="chips" id="fTags"><input id="tagIn" list="tagList" placeholder="מקלידים ו-Enter"></div><datalist id="tagList"></datalist></label>
+
+      <fieldset data-g="keys"><legend>קיצור מקלדת</legend><button type="button" class="x" data-rm="keys" title="הסרת השדה">✕</button>
+        <input class="field" id="fKeys" dir="ltr" placeholder="Win + Shift + S"></fieldset>
+      <fieldset data-g="code"><legend>קוד / פקודה</legend><button type="button" class="x" data-rm="code">✕</button>
+        <textarea class="field code-in" id="fCode" spellcheck="false" placeholder="winget upgrade --all"></textarea>
+        <label class="l">כפתור "הצג" באתר<select class="field" id="fRun"><option value="">בלי</option><option value="html">JS / CDN: מריץ בחלון</option><option value="xl">נוסחת אקסל: מסביר מה מוצג</option></select></label>
+        <label class="l" id="fDescL">מה הוא אמור להציג<textarea class="field" id="fDesc"></textarea></label></fieldset>
+      <fieldset data-g="url"><legend>קישור</legend><button type="button" class="x" data-rm="url">✕</button>
+        <input class="field" id="fUrl" dir="ltr" placeholder="https://"><label class="l">לוגו (לא חובה)<input class="field" id="fLogo" dir="ltr" placeholder="https://…/logo.png"></label></fieldset>
+      <fieldset data-g="links"><legend>עוד קישורים</legend><button type="button" class="x" data-rm="links">✕</button>
+        <textarea class="field code-in" id="fLinks" placeholder="קישור בכל שורה" style="min-height:70px"></textarea></fieldset>
+      <fieldset data-g="addr"><legend>כתובת</legend><button type="button" class="x" data-rm="addr">✕</button>
+        <input class="field" id="fAddr" placeholder="רחוב ומספר, עיר"><input class="field" id="fMaps" dir="ltr" placeholder="קישור Google Maps (לא חובה)">
+        <p class="note">באתר יופיעו כפתורי Waze ו-Maps לפי הכתובת.</p></fieldset>
+      <fieldset data-g="rank"><legend>דירוג</legend><button type="button" class="x" data-rm="rank">✕</button>
+        <div class="stars-in" id="fRank"></div></fieldset>
+      <fieldset data-g="imgs"><legend>תמונות</legend><button type="button" class="x" data-rm="imgs">✕</button>
+        <div class="imgs" id="fImgs"></div>
+        <div class="inline" style="margin:0"><input class="field" id="imgUrl" dir="ltr" placeholder="קישור לתמונה מהאינטרנט"><button type="button" class="btn" id="imgAdd">הוספה</button></div>
+        <label class="drop" id="drop">גוררים לכאן תמונה או לוחצים להעלאה. היא תכווץ ל-WebP ברוחב 1280px לכל היותר.<input type="file" id="imgFile" accept="image/*" multiple hidden></label></fieldset>
+      <div class="add-g" id="addG"></div>
+    </div>
+    <div class="df"><button class="btn pri" id="saveBtn" value="save">שמירה</button><button type="button" class="btn" data-close>ביטול</button><div class="sp"></div><button type="button" class="btn danger hidden" id="delBtn">מחיקה</button></div>
+  </form>
+</dialog>
+
+<dialog id="cf" style="width:min(420px,calc(100vw - 20px))"><div class="db"><h3 id="cfT" style="font:700 18px 'Heebo'"></h3><p class="note" id="cfP"></p>
+  <div class="inline"><button class="btn danger" id="cfYes">מחיקה</button><button class="btn" id="cfNo">ביטול</button></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="v1-data.js"></script>
+<script src="v1-bar.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
+const isWeb=u=>/^https?:\/\//i.test(u||'');
+const mine=src=>src.startsWith('data:image/'); // in the mockup an upload is a data: URL; on the real site it is a media/… file
+const kbOf=src=>Math.round(src.length*.75/1024);
+let items=hubLoad(),cats=hubCats();
+function save(msg){try{hubSave(items,cats)}catch{return toast('הדפדפן מלא: יותר מדי תמונות שהועלו ל-mockup')}renderAll();if(msg)toast(msg)}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)}
+function ask(title,text,yes,label='מחיקה'){$('#cfT').textContent=title;$('#cfP').textContent=text;$('#cfYes').textContent=label;$('#cfYes').onclick=()=>{$('#cf').close();yes()};$('#cf').showModal()}
+$('#cfNo').onclick=()=>$('#cf').close();
+
+/* login gate: design only, the real one is a Telegram login checked on the server */
+const gate=on=>{$('#gate').classList.toggle('hidden',!on);on?sessionStorage.removeItem('hub:admin'):sessionStorage.setItem('hub:admin','1')};
+gate(!sessionStorage.getItem('hub:admin'));
+$('#login').onclick=()=>gate(false);
+$('#logout').onclick=()=>gate(true);
+
+const bar=hubBar();bar.auto();
+
+/* tabs */
+$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$$('section[id^=tab-]').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+t.dataset.tab))});
+
+/* ---------- items ---------- */
+const icon=c=>(cats[c]||'📁').split(' ')[0];
+const thumb=i=>i.imgs?.[0]?`<img src="${esc(i.imgs[0])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:i.logo?`<img src="${esc(i.logo)}" alt="" style="object-fit:contain;background:#fff;padding:5px" referrerpolicy="no-referrer" onerror="this.remove()">`:esc(icon(i.cat));
+const sub=i=>i.keys?i.keys.join(' + '):i.code?i.code.split('\n')[0]:i.url?host(i.url):i.addr||i.body?.split('\n')[0]||'';
+function renderItems(){const q=$('#q').value.trim().toLowerCase(),c=$('#catF').value;
+ const L=items.filter(i=>(!c||i.cat===c)&&(!q||[i.title,i.body,i.code,i.url,i.addr,(i.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+ $('#list').innerHTML=`<div class="row head"><span></span><span>פריט</span><span class="ct">קטגוריה</span><span>תגיות</span><span></span></div>`+
+  (L.map(i=>`<div class="row"><div class="th">${thumb(i)}</div>
+   <div class="ti"><b>${esc(i.title)}</b><span>${esc(sub(i))}</span></div>
+   <div class="ct note">${esc(cats[i.cat]||i.cat)}</div>
+   <div class="tg">${(i.tags||[]).map(t=>`<span>#${esc(t)}</span>`).join('')}</div>
+   <div class="act"><button class="btn sm" data-edit="${i.id}">עריכה</button><button class="btn sm danger" data-del="${i.id}" aria-label="מחיקה">🗑</button></div></div>`).join('')||'<div class="empty">אין פריטים שמתאימים לחיפוש</div>')}
+function renderStats(){const all=items.flatMap(i=>i.imgs||[]),m=all.filter(mine).length;
+ $('#stats').innerHTML=[[items.length,'פריטים'],[Object.keys(cats).length,'קטגוריות'],[m,'תמונות אצלך'],[all.length-m,'תמונות ברשת']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}
+$('#q').oninput=renderItems;$('#catF').onchange=renderItems;
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.edit)openEd(items.find(x=>x.id==b.dataset.edit));
+ if(b.dataset.del){const i=items.find(x=>x.id==b.dataset.del);ask(`למחוק את "${i.title}"?`,'הפריט יימחק לגמרי מהאתר, מהבוט ומההיסטוריה ב-GitHub, יחד עם התמונות שהועלו אליו.',()=>{items=items.filter(x=>x!==i);save('הפריט נמחק')})}});
+$('#newBtn').onclick=()=>openEd(null);
+
+/* ---------- editor ---------- */
+const GROUPS={keys:'קיצור מקלדת',code:'קוד',url:'קישור',links:'עוד קישורים',addr:'כתובת',rank:'דירוג',imgs:'תמונות'};
+const DEF={shortcuts:['keys'],scripts:['code'],tools:['code','url'],links:['url'],movies:['url','rank'],places:['addr','rank','imgs'],notes:[]};
+let cur=null,ecat='',tags=[],rank=0,imgs=[],shown=new Set();
+function showG(){$$('fieldset[data-g]').forEach(f=>f.classList.toggle('hidden',!shown.has(f.dataset.g)));
+ const rest=Object.keys(GROUPS).filter(g=>!shown.has(g));
+ $('#addG').innerHTML=rest.length?'עוד שדות: '+rest.map(g=>`<button type="button" class="btn sm" data-addg="${g}">+ ${GROUPS[g]}</button>`).join(''):'';
+ $('#fDescL').classList.toggle('hidden',!$('#fRun').value)}
+function drawCats(){$('#fCat').innerHTML=Object.entries(cats).map(([k,v])=>`<button type="button" role="radio" data-ecat="${k}" aria-checked="${k===ecat}">${esc(v)}</button>`).join('')}
+function drawTags(){$('#fTags').querySelectorAll('span').forEach(s=>s.remove());$('#tagIn').insertAdjacentHTML('beforebegin',tags.map((t,k)=>`<span>#${esc(t)}<button type="button" data-tagx="${k}" aria-label="הסרה">✕</button></span>`).join(''))}
+function drawRank(){$('#fRank').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-r="${n}" class="${n<=rank?'on':''}" aria-label="${n} כוכבים">★</button>`).join('')}
+function drawImgs(){$('#fImgs').innerHTML=imgs.map((s,k)=>`<div class="im"><img src="${esc(s)}" alt="" referrerpolicy="no-referrer"><small>${mine(s)?`אצלך · WebP · ${kbOf(s)}KB`:'ברשת · '+esc(host(s))}</small><button type="button" data-imgx="${k}" aria-label="הסרה">✕</button></div>`).join('')}
+function openEd(i){cur=i;const v=i||{cat:$('#catF').value||Object.keys(cats)[0]};ecat=v.cat;
+ $('#edT').textContent=i?'עריכת פריט':'פריט חדש';$('#delBtn').classList.toggle('hidden',!i);
+ $('#fTitle').value=v.title||'';$('#fBody').value=v.body||'';
+ $('#fKeys').value=(v.keys||[]).join(' + ');$('#fCode').value=v.code||'';$('#fRun').value=v.run||'';$('#fDesc').value=v.desc||'';
+ $('#fUrl').value=v.url||'';$('#fLogo').value=v.logo||'';$('#fLinks').value=(v.links||[]).join('\n');$('#fAddr').value=v.addr||'';$('#fMaps').value=v.maps||'';
+ tags=[...(v.tags||[])];rank=v.rank||0;imgs=[...(v.imgs||[])];
+ shown=new Set([...(DEF[v.cat]||[]),...Object.keys(GROUPS).filter(g=>g==='imgs'?imgs.length:g==='rank'?rank:v[g])]);
+ $('#tagList').innerHTML=[...new Set(items.flatMap(x=>x.tags||[]))].map(t=>`<option value="${esc(t)}">`).join('');
+ drawCats();drawTags();drawRank();drawImgs();showG();$('#ed').showModal();$('#fTitle').focus()}
+$('#fRun').onchange=showG;
+$('#ed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.close!==undefined)$('#ed').close();
+ if(b.dataset.ecat){ecat=b.dataset.ecat;(DEF[ecat]||[]).forEach(g=>shown.add(g));drawCats();showG()}
+ if(b.dataset.addg){shown.add(b.dataset.addg);showG()}
+ if(b.dataset.rm){shown.delete(b.dataset.rm);showG()}
+ if(b.dataset.tagx){tags.splice(+b.dataset.tagx,1);drawTags()}
+ if(b.dataset.r){rank=+b.dataset.r===rank?0:+b.dataset.r;drawRank()}
+ if(b.dataset.imgx){imgs.splice(+b.dataset.imgx,1);drawImgs()}});
+$('#tagIn').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==',')return;e.preventDefault();const t=e.target.value.trim().replace(/^#/,'');if(t&&!tags.includes(t))tags.push(t);e.target.value='';drawTags()});
+$('#imgAdd').onclick=()=>{const u=$('#imgUrl').value.trim();if(!isWeb(u))return toast('צריך קישור שמתחיל ב-https://');imgs.push(u);$('#imgUrl').value='';drawImgs()};
+// uploads become WebP, at most 1280px; the real site does the same on the server (sharp) before the commit
+function addFiles(files){[...files].filter(f=>f.type.startsWith('image/')).forEach(f=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{
+ const s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const src=c.toDataURL('image/webp',.72);URL.revokeObjectURL(u);
+ if(!src.startsWith('data:image/webp'))return toast('הדפדפן הזה לא יודע לייצר WebP. באתר האמיתי הכיווץ קורה בשרת.');
+ imgs.push(src);drawImgs();toast(`כווץ ל-WebP: ${Math.round(f.size/1024)}KB ← ${kbOf(src)}KB`)};im.src=u})}
+$('#imgFile').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+['dragover','dragleave','drop'].forEach(t=>$('#drop').addEventListener(t,e=>{e.preventDefault();$('#drop').classList.toggle('over',t==='dragover');if(t==='drop')addFiles(e.dataTransfer.files)}));
+$('#form').addEventListener('submit',e=>{const t=$('#fTitle').value.trim();if(!t){e.preventDefault();$('#fTitle').focus();return}
+ const bad=[['url',$('#fUrl').value],['url',$('#fLogo').value],['addr',$('#fMaps').value],...$('#fLinks').value.split('\n').map(x=>['links',x])].find(([g,u])=>shown.has(g)&&u.trim()&&!isWeb(u.trim()));
+ if(bad){e.preventDefault();return toast('כל קישור צריך להתחיל ב-https://')}
+ const pending=$('#tagIn').value.trim().replace(/^#/,'');if(pending&&!tags.includes(pending))tags.push(pending);
+ const n={id:cur?.id??Math.max(0,...items.map(x=>x.id))+1,cat:ecat,title:t,tags};
+ const set=(k,v)=>{if(v&&(!Array.isArray(v)||v.length))n[k]=v};
+ set('body',$('#fBody').value.trim());
+ if(shown.has('keys'))set('keys',$('#fKeys').value.split('+').map(s=>s.trim()).filter(Boolean));
+ if(shown.has('code')){set('code',$('#fCode').value);set('run',$('#fRun').value);if($('#fRun').value)set('desc',$('#fDesc').value.trim())}
+ if(shown.has('url')){set('url',$('#fUrl').value.trim());set('logo',$('#fLogo').value.trim())}
+ if(shown.has('links'))set('links',$('#fLinks').value.split('\n').map(s=>s.trim()).filter(Boolean));
+ if(shown.has('addr')){set('addr',$('#fAddr').value.trim());set('maps',$('#fMaps').value.trim())}
+ if(shown.has('rank'))set('rank',rank);
+ if(shown.has('imgs'))set('imgs',imgs);
+ if(cur?.ex)n.ex=cur.ex;if(cur?.q)n.q=cur.q;
+ if(cur)items[items.indexOf(cur)]=n;else items.unshift(n);
+ save(cur?'נשמר. האתר כבר מעודכן':'נוסף פריט חדש')});
+$('#delBtn').onclick=()=>{const i=cur;ask(`למחוק את "${i.title}"?`,'הפריט יימחק לגמרי, כולל מההיסטוריה ב-GitHub.',()=>{$('#ed').close();items=items.filter(x=>x!==i);save('הפריט נמחק')})};
+
+/* ---------- categories = bot commands ---------- */
+const FIXED=[['start','פתיחה ועזרה'],['add','הוספת פריט חדש'],['search','חיפוש בכל המאגר'],['edit','עריכת פריט לפי מספר'],['delete','מחיקת פריט לפי מספר']];
+const RESERVED=new Set(FIXED.map(x=>x[0]).concat('help','settings'));
+const cmdText=v=>v.replace(/^\S+\s/,''); // the bot's description drops the leading icon
+function renderCats(){const E=Object.entries(cats);
+ $('#catList').innerHTML=E.map(([k,v],n)=>{const c=items.filter(i=>i.cat===k).length;
+  return `<div class="cat-row"><div class="mv"><button data-up="${k}" ${n?'':'disabled'} aria-label="למעלה">▲</button><button data-down="${k}" ${n<E.length-1?'':'disabled'} aria-label="למטה">▼</button></div>
+  <input class="field" value="${esc(v)}" data-cname="${k}" aria-label="שם הקטגוריה"><span class="cmd">/${k}</span><span class="note n">${c} פריטים</span>
+  <button class="btn sm danger" data-cdel="${k}" ${c?'disabled title="יש בה פריטים"':''}>מחיקה</button></div>`}).join('');
+ $('#tgCmds').innerHTML=FIXED.map(([k,d])=>`<li class="fixed"><code>/${k}</code><span>${d}</span></li>`).join('')+E.map(([k,v])=>`<li><code>/${k}</code><span>${esc(v)}</span></li>`).join('');
+ $('#tgName').textContent=localStorage.getItem('hub:v1:bot')?'@'+localStorage.getItem('hub:v1:bot'):'My/Hub';
+ $('#syncTxt').textContent=`מסונכרן: ${FIXED.length+E.length} פקודות בתפריט הבוט`}
+function reorder(k,d){const E=Object.entries(cats),n=E.findIndex(x=>x[0]===k);[E[n],E[n+d]]=[E[n+d],E[n]];cats=Object.fromEntries(E);save('הסדר עודכן גם בבוט')}
+$('#catList').addEventListener('change',e=>{const k=e.target.dataset.cname;if(k&&e.target.value.trim()){cats[k]=e.target.value.trim();save('השם עודכן גם בבוט')}});
+$('#catList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.up)reorder(b.dataset.up,-1);if(b.dataset.down)reorder(b.dataset.down,1);
+ if(b.dataset.cdel){const k=b.dataset.cdel;ask(`למחוק את "${cats[k]}"?`,`גם הפקודה /${k} תוסר מהבוט. הקטגוריה ריקה, אז שום פריט לא נמחק.`,()=>{delete cats[k];save('נמחקה, גם מהבוט')})}});
+$('#cAdd').onclick=()=>{const s=$('#cSlug').value.trim().toLowerCase(),n=$('#cName').value.trim();
+ if(!/^[a-z][a-z0-9_]{0,31}$/.test(s))return toast('באנגלית קטנה, ספרות או _ בלבד, עד 32 תווים');
+ if(RESERVED.has(s))return toast(`/${s} כבר פקודה קבועה של הבוט`);if(cats[s])return toast('המזהה כבר קיים');if(!n)return toast('חסר שם');
+ cats[s]=n;$('#cSlug').value=$('#cName').value='';save(`נוספה, והבוט קיבל את /${s}`)};
+
+/* ---------- media: mine (GitHub, WebP) vs on the web ---------- */
+let mf='all';
+function renderMedia(){const all=items.flatMap(i=>(i.imgs||[]).map(src=>({i,src,m:mine(src)}))),M=all.filter(x=>x.m);
+ const kb=M.reduce((s,x)=>s+kbOf(x.src),0);
+ $('#meter').style.width=Math.max(M.length?1:0,Math.min(100,kb/1024/1024*100))+'%';
+ $('#meterTxt').textContent=`${M.length} תמונות אצלך, ${kb>1024?(kb/1024).toFixed(1)+'MB':kb+'KB'} מתוך 1GB מומלץ · ${all.length-M.length} תמונות הן קישורים ברשת.`;
+ $('#mFilter').innerHTML=[['all','הכול',all.length],['mine','אצלי (GitHub)',M.length],['web','ברשת',all.length-M.length]].map(([k,l,n])=>`<button class="btn sm" data-mf="${k}" aria-pressed="${mf===k}">${l} · ${n}</button>`).join('');
+ const L=(mf==='mine'?M:mf==='web'?all.filter(x=>!x.m):[...M,...all.filter(x=>!x.m)]);
+ $('#media').innerHTML=L.map(({i,src,m})=>`<div class="mf"><img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=.15">
+  <div><b>${esc(i.title)}</b><span class="where${m?' mine':''}">${m?`📦 אצלך · WebP · ${kbOf(src)}KB`:'🔗 '+esc(host(src))}</span>
+  <button class="btn sm danger" data-mdel="${all.indexOf(all.find(x=>x.src===src&&x.i===i))}">${m?'מחיקה מלאה':'הסרת הקישור'}</button></div></div>`).join('')
+  ||`<p class="empty">${mf==='mine'?'עוד אין תמונות אצלך. מה שתעלה בעריכת פריט יישמר כאן כ-WebP.':'אין תמונות'}</p>`;
+ $('#media').onclick=e=>{const k=e.target.dataset.mdel;if(k===undefined)return;const {i,src,m}=all[k];
+  ask(m?'מחיקה מלאה של התמונה?':'להסיר את הקישור?',m?'הקובץ יימחק מ-GitHub כולל ההיסטוריה, וגם מהמטמון של jsDelivr. אי אפשר לשחזר.':'רק הקישור יוסר מהפריט. התמונה עצמה לא שלך.',
+   ()=>{i.imgs=i.imgs.filter(s=>s!==src);if(!i.imgs.length)delete i.imgs;save(m?'נמחקה לגמרי':'הקישור הוסר')},m?'מחיקה מלאה':'הסרה')}}
+$('#mFilter').onclick=e=>{const k=e.target.closest('[data-mf]')?.dataset.mf;if(k){mf=k;renderMedia()}};
+
+/* ---------- bot ---------- */
+const BOT_KEY='hub:v1:bot',IDS_KEY='hub:v1:tgids';
+let ids=JSON.parse(localStorage.getItem(IDS_KEY)||'[]');
+$('#botUser').value=localStorage.getItem(BOT_KEY)||'';
+function renderBot(){const u=$('#botUser').value.trim();$('#botState').textContent=u?'@'+u+' · webhook עוד לא מחובר':'עוד לא נוצר';
+ $('#ids').innerHTML=ids.map((x,k)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)"><code dir="ltr" style="flex:1">${esc(x.id)}</code><span>${esc(x.name)}</span><button class="btn sm danger" data-idx="${k}">הסרה</button></div>`).join('')||'<p class="note">עוד לא נוספו מכשירים.</p>'}
+$('#botUser').onchange=e=>{const u=e.target.value.trim().replace(/^@/,'');e.target.value=u;u?localStorage.setItem(BOT_KEY,u):localStorage.removeItem(BOT_KEY);renderBot();renderCats();toast('נשמר')};
+$('#idAdd').onclick=()=>{const id=$('#idIn').value.trim();if(!/^\d{5,15}$/.test(id))return toast('Telegram ID הוא מספר בלבד');if(ids.some(x=>x.id===id))return toast('כבר ברשימה');
+ ids.push({id,name:$('#idName').value.trim()||'מכשיר'});localStorage.setItem(IDS_KEY,JSON.stringify(ids));$('#idIn').value=$('#idName').value='';renderBot();toast('המכשיר נוסף')};
+$('#ids').onclick=e=>{const k=e.target.dataset.idx;if(k===undefined)return;ids.splice(+k,1);localStorage.setItem(IDS_KEY,JSON.stringify(ids));renderBot()};
+
+/* ---------- data ---------- */
+function renderData(){const E=Object.keys(cats);
+ $('#tree').innerHTML=`<b>Shortcut-hub-files/</b>
+├─ data/
+│  ├─ categories.json   <em>← הסדר והשמות, גם לבוט</em>
+${E.map((k,n)=>`│  ${n<E.length-1?'├':'└'}─ ${k}.json`.padEnd(26)+`<em>${items.filter(i=>i.cat===k).length} פריטים</em>`).join('\n')}
+└─ media/
+   └─ places/
+      └─ 2026-12-06-wolfson-a1b2.webp`;
+ const s=items.find(i=>i.cat==='places')||items[0];$('#sample').textContent=s?JSON.stringify(s,(k,v)=>typeof v==='string'&&v.length>60?v.slice(0,57)+'…':v,2):''}
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({cats,items},null,1)],{type:'application/json'}));a.download='myhub-export.json';a.click();URL.revokeObjectURL(a.href)};
+$('#imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.items)||typeof j.cats!=='object')throw 0;items=j.items;cats=j.cats;save('יובא')}catch{toast('קובץ לא תקין')}e.target.value=''};
+$('#reset').onclick=()=>ask('לאפס לנתוני הדוגמה?','כל העריכות שנעשו בדפדפן הזה יימחקו.',()=>{hubReset();items=hubLoad();cats=hubCats();renderAll();toast('אופס')},'איפוס');
+
+function renderAll(){const c=$('#catF').value;$('#catF').innerHTML=`<option value="">כל הקטגוריות</option>`+Object.entries(cats).map(([k,v])=>`<option value="${k}"${k===c?' selected':''}>${esc(v)}</option>`).join('');
+ renderStats();renderItems();renderCats();renderMedia();renderBot();renderData()}
+addEventListener('storage',e=>{if(e.key?.startsWith('hub:')){items=hubLoad();cats=hubCats();renderAll()}});
+renderAll();
+</script>
+</body>
+</html>

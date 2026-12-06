@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub v5 — Brutal</title>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Space+Grotesk:wght@500;700&family=Heebo:wght@500;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFE600;--r:#FF3D00;--b:#0047FF;--bg:#fff;--ink:#111;--bd:3px solid var(--ink)}
+:root[data-theme=dark]{--bg:#111;--ink:#f5f5f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+body{background:var(--bg);color:var(--ink);font-family:Heebo,sans-serif;overflow-x:hidden;transition:background .3s}
+.d{font-family:'Secular One',sans-serif}.g{font-family:'Space Grotesk',sans-serif}.mono{font-family:'JetBrains Mono',monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+/* top */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:stretch;border-bottom:var(--bd);background:var(--bg)}
+.top>*{padding:14px 20px;border-left:var(--bd);display:flex;align-items:center}
+.top .logo{font:28px 'Secular One';background:var(--y);color:#111}
+.top .s{flex:1;padding:0}
+.top input{width:100%;height:100%;border:0;background:none;padding:0 20px;font:800 20px Heebo;color:var(--ink);outline:0}
+.top input::placeholder{color:#888}
+.top button{background:none;border:0;font:800 16px Heebo}
+.top button:hover{background:var(--r);color:#fff}
+.top .last{border-left:0}
+/* hero */
+.hero{min-height:calc(100vh - 62px);position:relative;overflow:hidden;padding:5vh 4vw 0;border-bottom:var(--bd);user-select:none}
+.hero .note{display:flex;justify-content:space-between;font:500 14px 'JetBrains Mono';margin-bottom:3vh}
+.stage{position:relative;height:62vh;min-height:380px}
+.blk{position:absolute;left:0;top:0;font:clamp(56px,10vw,170px)/1 'Secular One';padding:.06em .22em .12em;border:var(--bd);border-width:4px;cursor:grab;touch-action:none;will-change:transform;white-space:nowrap;box-shadow:8px 8px 0 var(--ink);color:#111}
+.blk:active{cursor:grabbing}
+.cta{position:absolute;bottom:22px;left:4vw;display:flex;gap:10px;z-index:5}
+.btn{border:var(--bd);background:var(--bg);padding:12px 20px;font:800 16px Heebo;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.y{background:var(--y);color:#111}.btn.r{background:var(--r);color:#fff}.btn.b{background:var(--b);color:#fff}
+.boom{position:absolute;top:18%;left:8%;font:800 18px Heebo;background:var(--ink);color:var(--bg);padding:6px 12px;rotate:-6deg;z-index:4}
+/* marquee */
+.mq{background:var(--y);color:#111;border-bottom:var(--bd);overflow:hidden;white-space:nowrap;rotate:-2deg;margin:30px -20px;border-top:var(--bd)}
+.mq.r{background:var(--r);color:#fff;rotate:2deg;margin-top:-20px}
+.mq div{display:inline-block;font:clamp(26px,4vw,54px)/1.4 'Secular One';padding:0 10px}
+/* posters (pinned slam) */
+.posters{height:100vh;position:relative;overflow:hidden;border-block:var(--bd)}
+.posters h2{position:absolute;top:4vh;right:4vw;font:clamp(40px,6vw,90px)/1 'Secular One';z-index:20}
+.poster{position:absolute;inset:16vh 12vw 8vh;border:var(--bd);border-width:5px;box-shadow:14px 14px 0 var(--ink);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;color:#111}
+.poster .big{font:clamp(70px,13vw,220px)/.85 'Secular One';padding:4vw;display:flex;flex-direction:column;justify-content:space-between}
+.poster .big small{font:700 clamp(18px,2vw,28px) 'Space Grotesk'}
+.poster ul{list-style:none;border-right:5px solid #111;background:#fff;padding:3vw;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.poster li{font:800 clamp(16px,1.6vw,22px) Heebo;border-bottom:2px dashed #111;padding-bottom:8px}
+.poster li span{display:block;font:500 13px 'JetBrains Mono';direction:ltr;text-align:left;color:#555;margin-top:2px;word-break:break-all}
+/* stickers */
+.wall{padding:10vh 4vw}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;align-items:center}
+.bar h2{font:clamp(40px,6vw,90px)/1 'Secular One';margin-left:auto}
+.chip{border:var(--bd);background:var(--bg);padding:8px 14px;font:800 15px Heebo;box-shadow:3px 3px 0 var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+.st{border:var(--bd);padding:18px;box-shadow:7px 7px 0 var(--ink);position:relative;color:#111;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.st:hover{transform:rotate(0deg) scale(1.04)!important;z-index:3}
+.st .cat{position:absolute;top:-14px;left:14px;background:var(--ink);color:var(--bg);font:800 12px Heebo;padding:3px 10px}
+.st h3{font:900 22px/1.15 Heebo;margin:6px 0 8px}
+.st p{font-weight:500;font-size:15px}
+.st pre{background:#111;color:var(--y);font:13px 'JetBrains Mono';padding:10px;margin-top:10px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all}
+.st .k{display:flex;gap:6px;direction:ltr;justify-content:flex-end;margin-top:8px}
+.st .k b{border:2px solid #111;background:#fff;padding:5px 9px;font:500 15px 'JetBrains Mono';box-shadow:2px 3px 0 #111}
+.st .tg{margin-top:12px;font:500 12px 'JetBrains Mono'}
+.st .cp{position:absolute;bottom:-14px;right:14px;border:var(--bd);border-color:#111;background:#fff;font:800 13px Heebo;padding:3px 10px;color:#111}
+.st .stamp{position:absolute;top:10px;left:10px;border:2px solid var(--r);color:var(--r);font:800 12px Heebo;padding:2px 6px;rotate:12deg}
+.c-shortcuts{background:var(--y)}.c-scripts{background:#fff}.c-links{background:#7ab8ff}.c-places{background:#ff9d7a}.c-notes{background:#d6ff6b}.c-tools{background:#e5d4ff}.c-misc{background:#fff}
+table{width:100%;border-collapse:collapse;border:var(--bd)}
+td,th{border:2px solid var(--ink);padding:10px;text-align:right;font-weight:700}
+th{background:var(--ink);color:var(--bg);font:800 14px Heebo}
+tr:nth-child(odd) td{background:color-mix(in srgb,var(--y) 25%,var(--bg))}
+td code{direction:ltr;display:inline-block;font:13px 'JetBrains Mono'}
+.hidden{display:none!important}
+footer{border-top:var(--bd);display:grid;grid-template-columns:repeat(3,1fr)}
+footer div{padding:30px 20px;font:clamp(30px,5vw,70px) 'Secular One';border-left:var(--bd)}
+footer div:nth-child(1){background:var(--y);color:#111}footer div:nth-child(2){background:var(--r);color:#fff}footer div:nth-child(3){background:var(--b);color:#fff;border:0}
+@media (max-width:760px){.top .hide{display:none}.poster{grid-template-columns:1fr;inset:14vh 5vw 6vh}.poster ul{border-right:0;border-top:5px solid #111}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">HUB!</div>
+  <div class="s"><input id="q" placeholder="מה מחפשים? ↵" autocomplete="off"></div>
+  <button class="hide" id="themeBtn">◐ לילה</button>
+  <button class="last">🔒 ניהול</button>
+</header>
+
+<section class="hero">
+  <div class="note"><span>MY PERSONAL HUB — EST. 2026</span><span>19 פריטים / 7 קטגוריות / 0 שטויות</span></div>
+  <div class="stage" id="stage"></div>
+  <div class="boom" id="boom">← תלחץ על המילים. תגרור אותן.</div>
+  <div class="cta"><button class="btn y" id="drop">💥 לשבור הכול</button><button class="btn" id="fix">🧲 לסדר מחדש</button></div>
+</section>
+
+<div class="mq"><div id="mq1"></div></div>
+<div class="mq r"><div id="mq2"></div></div>
+
+<section class="posters" id="posters"><h2>המדורים</h2></section>
+
+<section class="wall">
+  <div class="bar" id="bar"><h2>הקיר</h2></div>
+  <div class="grid" id="grid"></div>
+  <div class="hidden" id="tbl"></div>
+</section>
+
+<footer><div>לשמור.</div><div>לחפש.</div><div>להעתיק.</div></footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="shared/data.js"></script>
+<script src="shared/common.js"></script>
+<script>
+const {$,$$,esc}=H, lenis=H.smooth();
+const CATS=HUB.CATS, keys=Object.keys(CATS), COL=['var(--y)','var(--r)','var(--b)','#fff','#d6ff6b','#ff9d7a'];
+
+/* ---- flagship: words are physical blocks; click/drag to break them ---- */
+const WORDS=['כל','מה','שאני','צריך.','במקום','אחד.'];
+const stage=$('#stage');
+stage.innerHTML=WORDS.map((w,i)=>`<div class="blk" style="background:${COL[i%COL.length]};color:${i%3===1||i%3===2?'#fff':'#111'}">${w}</div>`).join('');
+const B=$$('.blk',stage).map(el=>({el,x:0,y:0,vx:0,vy:0,a:0,va:0,hx:0,hy:0,free:false,drag:false}));
+function layout(){const W=stage.clientWidth;let x=W,y=0,lineH=0;
+ B.forEach(b=>{const w=b.el.offsetWidth,h=b.el.offsetHeight;if(x-w<0){x=W;y+=lineH+14;lineH=0}b.hx=x-w;b.hy=y;x-=w+14;lineH=Math.max(lineH,h)});
+ B.forEach(b=>{if(!b.free){b.x=b.hx;b.y=b.hy}})}
+let phys=false;
+function breakAll(fromX,fromY){phys=true;B.forEach(b=>{b.free=true;const cx=b.x+b.el.offsetWidth/2,cy=b.y+b.el.offsetHeight/2,dx=cx-(fromX??cx),dy=cy-(fromY??cy-1),d=Math.hypot(dx,dy)||1;
+ b.vx=(dx/d)*14+(Math.random()-.5)*10;b.vy=-12-Math.random()*10;b.va=(Math.random()-.5)*14});$('#boom').style.display='none'}
+function fixAll(){phys=false;B.forEach(b=>{b.free=false;gsap.to(b,{x:b.hx,y:b.hy,a:0,duration:1.1,ease:'elastic.out(1,.5)'})})}
+gsap.ticker.add(()=>{const W=stage.clientWidth,Hh=stage.clientHeight,k=Math.min(3,gsap.ticker.deltaRatio(60));
+ B.forEach(b=>{if(phys&&b.free&&!b.drag){b.vy+=.9*k;b.x+=b.vx*k;b.y+=b.vy*k;b.a+=b.va*k;b.vx*=.995;
+  const w=b.el.offsetWidth,h=b.el.offsetHeight;
+  if(b.y+h>Hh){b.y=Hh-h;b.vy*=-.45;b.vx*=.8;b.va*=.6}if(b.y<-40){b.y=-40;b.vy*=-.5}if(b.x<0){b.x=0;b.vx*=-.6}if(b.x+w>W){b.x=W-w;b.vx*=-.6}}
+  b.el.style.transform=`translate(${b.x}px,${b.y}px) rotate(${b.a}deg)`})});
+B.forEach(b=>{let ox,oy,lx,ly;b.el.addEventListener('pointerdown',e=>{b.el.setPointerCapture(e.pointerId);if(!phys){breakAll(e.offsetX+b.x,e.offsetY+b.y)}
+  b.drag=true;gsap.killTweensOf(b);ox=e.clientX-b.x;oy=e.clientY-b.y;lx=e.clientX;ly=e.clientY});
+ b.el.addEventListener('pointermove',e=>{if(!b.drag)return;b.x=e.clientX-ox;b.y=e.clientY-oy;b.vx=e.clientX-lx;b.vy=e.clientY-ly;lx=e.clientX;ly=e.clientY});
+ b.el.addEventListener('pointerup',()=>{b.drag=false;b.free=true;b.va=b.vx*.5})});
+$('#drop').onclick=()=>breakAll(stage.clientWidth/2,stage.clientHeight);$('#fix').onclick=fixAll;
+addEventListener('resize',layout);document.fonts.ready.then(layout);layout();
+gsap.from(B.map(b=>b.el),{scale:0,rotate:()=>gsap.utils.random(-30,30),stagger:.08,duration:.8,ease:'back.out(2.5)'});
+
+/* ---- marquees ---- */
+const words=keys.map(k=>CATS[k].he);
+$('#mq1').textContent=(words.join(' ✦ ')+' ✦ ').repeat(4);$('#mq2').textContent=('COPY ✦ PASTE ✦ SAVE ✦ SEARCH ✦ ').repeat(6);
+gsap.to('#mq1',{xPercent:25,ease:'none',scrollTrigger:{scrub:.5}});gsap.to('#mq2',{xPercent:-25,ease:'none',scrollTrigger:{scrub:.5}});
+
+/* ---- posters slam in, one per category ---- */
+const PC=['#FFE600','#FF3D00','#0047FF','#d6ff6b','#ff9d7a','#e5d4ff','#fff'];
+$('#posters').insertAdjacentHTML('beforeend',keys.map((k,i)=>`<div class="poster" style="background:${PC[i]};color:${i===1||i===2?'#fff':'#111'};z-index:${i+1}">
+ <div class="big">${CATS[k].he}<small>${String(H.count(k)).padStart(2,'0')} פריטים · ${CATS[k].en}</small></div>
+ <ul>${H.byCat(k).map(i=>`<li>${esc(i.title)}<span>${esc(H.gist(i))}</span></li>`).join('')}</ul></div>`).join(''));
+const P=$$('.poster');
+const ptl=gsap.timeline({scrollTrigger:{trigger:'#posters',pin:true,start:'top top',end:()=>'+='+P.length*innerHeight*.6,scrub:.6}});
+P.forEach((p,i)=>{if(i===0)return;const fromRight=i%2;ptl.fromTo(p,{xPercent:fromRight?130:-130,rotate:fromRight?18:-18},{xPercent:0,rotate:gsap.utils.random(-4,4),ease:'back.out(1.4)',duration:1})
+ .to(P[i-1],{scale:.94,filter:'brightness(.85)',duration:.3},'<.6')});
+
+/* ---- sticker wall ---- */
+let cat='all',view='grid';
+$('#bar').insertAdjacentHTML('beforeend',`<button class="chip on" data-c="all">הכול</button>`+keys.map(k=>`<button class="chip" data-c="${k}">${CATS[k].he}</button>`).join('')
+ +`<button class="chip" data-v>▦/☰</button>`);
+function render(){const q=$('#q').value.trim().toLowerCase(),L=HUB.ITEMS.filter(i=>(cat==='all'||i.cat===cat)&&H.match(i,q));
+ $('#grid').innerHTML=L.map(i=>`<article class="st c-${i.cat}" style="transform:rotate(${((i.id*37)%9-4)*.8}deg)"><span class="cat">${CATS[i.cat].he}</span>
+  ${i.pub?'':'<span class="stamp">פרטי</span>'}<h3>${esc(i.title)}</h3>${i.body?`<p>${esc(i.body)}</p>`:''}
+  ${i.keys?`<div class="k">${i.keys.map(k=>`<b>${k}</b>`).join('')}</div>`:''}${i.code?`<pre>${esc(i.code)}</pre><button class="cp" data-copy="${esc(i.code)}" data-done="✓ יש!">העתק</button>`:''}
+  ${i.rank?`<p style="margin-top:8px">${'★'.repeat(i.rank)} · 📍${esc(i.addr)}</p>`:''}<div class="tg">${i.tags.map(t=>'#'+esc(t)).join(' ')}</div></article>`).join('')||'<p class="d" style="font-size:40px">כלום. נסה משהו אחר 🙃</p>';
+ $('#tbl').innerHTML=`<table><tr><th>מה</th><th>קטגוריה</th><th>תוכן</th><th>תגיות</th></tr>${L.map(i=>`<tr><td>${esc(i.title)}</td><td>${CATS[i.cat].he}</td><td><code>${esc(H.gist(i))}</code></td><td>${i.tags.map(t=>'#'+esc(t)).join(' ')}</td></tr>`).join('')}</table>`;
+ gsap.from('#grid .st',{y:-120,opacity:0,rotate:()=>gsap.utils.random(-25,25),stagger:.04,duration:.7,ease:'bounce.out',clearProps:'opacity'})}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ if('v' in b.dataset){view=view==='grid'?'tbl':'grid';$('#grid').classList.toggle('hidden',view!=='grid');$('#tbl').classList.toggle('hidden',view==='grid');return}
+ cat=b.dataset.c;$$('.chip[data-c]').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#q').addEventListener('input',()=>{render();lenis?.scrollTo('.wall',{offset:-70})});
+ScrollTrigger.create({trigger:'.wall',start:'top 75%',once:true,onEnter:render});
+$('#themeBtn').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'':'dark'};
+</script>
+</body>
+</html>

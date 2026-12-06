@@ -1,0 +1,33 @@
+// Sample data for all mockups (cleaned from the user's sheet). Real site reads from Neon.
+window.HUB = {
+  CATS: {
+    shortcuts: { he: 'קיצורי מקלדת', en: 'Shortcuts', icon: '⌨' },
+    scripts:   { he: 'סקריפטים',    en: 'Scripts',   icon: '>_' },
+    links:     { he: 'קישורים',      en: 'Links',     icon: '↗' },
+    places:    { he: 'מקומות בילוי', en: 'Places',    icon: '◉' },
+    notes:     { he: 'פתקים',        en: 'Notes',     icon: '✎' },
+    tools:     { he: 'כלים',         en: 'Tools',     icon: '⚙' },
+    misc:      { he: 'שונות',        en: 'Misc',      icon: '◇' },
+  },
+  ITEMS: [
+    { id: 1,  cat: 'shortcuts', title: 'צילום מסך חלקי', keys: ['Win', 'Shift', 'S'], tags: ['Windows'], pub: true },
+    { id: 2,  cat: 'shortcuts', title: 'מידע על המחשב', keys: ['Win', 'R'], body: 'ואז msinfo32', tags: ['Windows'], pub: true },
+    { id: 3,  cat: 'shortcuts', title: 'פתיחת טאב שנסגר', keys: ['Ctrl', 'Shift', 'T'], tags: ['Chrome'], pub: true },
+    { id: 4,  cat: 'shortcuts', title: 'שולחן עבודה וירטואלי חדש', keys: ['Win', 'Ctrl', 'D'], tags: ['Windows'], pub: true },
+    { id: 5,  cat: 'scripts', title: 'יצירת QR-code ב-CMD', code: 'curl qrenco.de/TEXT', tags: ['CMD', 'QR'], pub: true },
+    { id: 6,  cat: 'scripts', title: 'מחיקת כל node_modules', code: 'for /d /r . %d in (node_modules) do @if exist "%d" rd /s/q "%d"', tags: ['CMD', 'ניקוי'], pub: true },
+    { id: 7,  cat: 'scripts', title: 'Serial number של המחשב', code: 'wmic bios get serialnumber', tags: ['CMD', 'Windows'], pub: true },
+    { id: 8,  cat: 'scripts', title: 'תאריך עברי באקסל', code: '=TEXT(A1,"[$-he-IL,8]dd mmmm yyyy")', tags: ['אקסל', 'תאריך עברי'], pub: true },
+    { id: 9,  cat: 'links', title: 'תאריך עברי ביומן גוגל', body: 'פיד iCal של hebcal', url: 'hebcal.com', tags: ['תאריך עברי', 'גוגל'], pub: true },
+    { id: 10, cat: 'links', title: 'Squoosh — דחיסת תמונות', body: 'WebP/AVIF בדפדפן', url: 'squoosh.app', tags: ['תמונות'], pub: true },
+    { id: 11, cat: 'places', title: 'פארק אדית וולפסון', body: 'כיכר לבנה של דני קרוון, תצפית על העיר.', rank: 5, addr: 'תל אביב', tags: ['טבע', 'חינם'], pub: true, hue: 150 },
+    { id: 12, cat: 'places', title: 'מצפה הכוכבים בגבעתיים', body: 'פארק המכתש. תצפיות בערבים.', rank: 4, addr: 'גבעתיים', tags: ['ערב', 'משפחה'], pub: true, hue: 240 },
+    { id: 13, cat: 'places', title: 'רוקט שופ', body: 'ערב משחקים כל יום שני מ-20:00.', rank: 4, addr: 'רמת גן', tags: ['ערב'], pub: false, hue: 20 },
+    { id: 14, cat: 'places', title: 'יפו העתיקה', body: 'פארק קדומים, סמטאות ושקיעה.', rank: 5, addr: 'יפו', tags: ['שקיעה', 'חינם'], pub: true, hue: 35 },
+    { id: 15, cat: 'notes', title: 'חסימת פרסומות ב-Xiaomi', body: 'Settings → Private DNS → hostname:', code: 'dns.adguard.com', tags: ['אנדרואיד'], pub: false },
+    { id: 16, cat: 'notes', title: 'בדיקת רשת סלולרית', body: 'בחייגן:', code: '*#*#4636#*#*', tags: ['אנדרואיד'], pub: true },
+    { id: 17, cat: 'tools', title: 'Build Python ל-EXE', code: 'pyinstaller --onefile --windowed --icon=icon.ico app.py', tags: ['Python'], pub: true },
+    { id: 18, cat: 'tools', title: 'PowerToys', body: 'FancyZones, Color Picker, Run.', url: 'github.com/microsoft/PowerToys', tags: ['Windows'], pub: true },
+    { id: 19, cat: 'misc', title: 'הגדרות אינטרנט', code: 'inetcpl.cpl', tags: ['Windows'], pub: true },
+  ],
+};
