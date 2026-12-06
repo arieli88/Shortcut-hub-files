@@ -1,11 +1,12 @@
+import { env } from "@/lib/env";
 /* Server only (uses GITHUB_TOKEN). The data repo (public): data/*.json for text, media/ for images.
    Writes go through the Git Data API so one save = one commit, and a full delete can
    replace the whole history with a single clean commit. */
 const API = "https://api.github.com";
-export const REPO = process.env.GITHUB_REPO || "arieli88/Shortcut-hub-files";
+export const REPO = env("GITHUB_REPO") || "arieli88/Shortcut-hub-files";
 // data lives on its own branch: the site code is on main, and Vercel builds only main (vercel.json)
-export const BRANCH = process.env.GITHUB_BRANCH || "data";
-export const configured = () => Boolean(process.env.GITHUB_TOKEN);
+export const BRANCH = env("GITHUB_BRANCH") || "data";
+export const configured = () => Boolean(env("GITHUB_TOKEN"));
 
 /** public URL of a stored file: jsDelivr for visitors */
 export const cdnUrl = (path: string) => `https://cdn.jsdelivr.net/gh/${REPO}@${BRANCH}/${path}`;
@@ -14,7 +15,7 @@ async function gh(path: string, init: RequestInit & { next?: { tags?: string[]; 
   const r = await fetch(API + path, {
     ...init,
     headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${env("GITHUB_TOKEN")}`,
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       ...(init.headers || {}),

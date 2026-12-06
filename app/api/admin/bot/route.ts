@@ -1,3 +1,4 @@
+import { env } from "@/lib/env";
 import { admin } from "@/lib/session";
 import { getHub } from "@/lib/store";
 import { botConfigured, syncCommands, tg } from "@/lib/telegram";
@@ -5,7 +6,7 @@ import { botConfigured, syncCommands, tg } from "@/lib/telegram";
 /** connect the bot: point Telegram at /api/bot (with the secret) and send the command menu */
 export const POST = admin(async (req: Request) => {
   if (!botConfigured()) throw new Error("TELEGRAM_BOT_TOKEN לא הוגדר ב-Vercel");
-  const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  const secret = env("TELEGRAM_WEBHOOK_SECRET");
   if (!secret || !/^[A-Za-z0-9_-]{16,256}$/.test(secret)) throw new Error("TELEGRAM_WEBHOOK_SECRET חסר או קצר (16+ תווים: אותיות, ספרות, _ או -)");
   const url = new URL("/api/bot", req.url).toString();
   if (!url.startsWith("https://")) throw new Error("טלגרם צריך כתובת https. מחברים אחרי העלאה ל-Vercel");

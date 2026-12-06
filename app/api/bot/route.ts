@@ -1,3 +1,4 @@
+import { env } from "@/lib/env";
 /* Telegram webhook. Telegram signs every call with TELEGRAM_WEBHOOK_SECRET in a header;
    anything else is refused. Only IDs in TELEGRAM_ALLOWED_IDS get answers. */
 import { clean, getHub, nextId, orphaned, save, type Loaded } from "@/lib/store";
@@ -65,7 +66,7 @@ async function answer(text: string, hub: Loaded): Promise<string> {
 }
 
 export async function POST(req: Request) {
-  const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  const secret = env("TELEGRAM_WEBHOOK_SECRET");
   if (!secret || req.headers.get("x-telegram-bot-api-secret-token") !== secret) return new Response("forbidden", { status: 403 });
   const update = await req.json().catch(() => ({}));
   const msg: Msg | undefined = update.message;

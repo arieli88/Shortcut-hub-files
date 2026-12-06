@@ -1,10 +1,11 @@
+import { env } from "@/lib/env";
 /* Server only. Telegram Bot API calls. */
 import { FIXED_CMDS, type Cats } from "./types";
 
-const token = () => process.env.TELEGRAM_BOT_TOKEN || "";
+const token = () => env("TELEGRAM_BOT_TOKEN") || "";
 export const botConfigured = () => Boolean(token());
 /** numeric Telegram IDs allowed to use the bot, comma separated in TELEGRAM_ALLOWED_IDS */
-export const allowedIds = () => (process.env.TELEGRAM_ALLOWED_IDS || "").split(/[\s,]+/).filter((x) => /^\d{5,15}$/.test(x));
+export const allowedIds = () => (env("TELEGRAM_ALLOWED_IDS") || "").split(/[\s,]+/).filter((x) => /^\d{5,15}$/.test(x));
 
 export async function tg<T = unknown>(method: string, body?: object): Promise<T> {
   const r = await fetch(`https://api.telegram.org/bot${token()}/${method}`, {
@@ -21,7 +22,7 @@ export const syncCommands = (cats: Cats) =>
 
 /** @username for the site's Telegram button, cached for a day */
 export async function botUsername(): Promise<string> {
-  if (process.env.TELEGRAM_BOT_USERNAME) return process.env.TELEGRAM_BOT_USERNAME;
+  if (env("TELEGRAM_BOT_USERNAME")) return env("TELEGRAM_BOT_USERNAME");
   if (!botConfigured()) return "";
   try {
     const r = await fetch(`https://api.telegram.org/bot${token()}/getMe`, { cache: "force-cache", next: { revalidate: 86400 } });

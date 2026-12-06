@@ -1,3 +1,4 @@
+import { env } from "@/lib/env";
 /* Admin login: one password, kept only in Vercel (ADMIN_PASSWORD).
    The cookie holds an expiry signed with a key derived from that password,
    so changing the password in Vercel logs every device out. */
@@ -9,9 +10,9 @@ const enc = new TextEncoder();
 const b64 = (b: ArrayBuffer) => Buffer.from(b).toString("base64url");
 
 /** shorter than 12 characters counts as unset: the login stays closed */
-export const passwordSet = () => (process.env.ADMIN_PASSWORD || "").length >= 12;
+export const passwordSet = () => (env("ADMIN_PASSWORD") || "").length >= 12;
 
-const key = () => crypto.subtle.importKey("raw", enc.encode("my-hub-session:" + process.env.ADMIN_PASSWORD), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+const key = () => crypto.subtle.importKey("raw", enc.encode("my-hub-session:" + env("ADMIN_PASSWORD")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
 const sign = async (v: string) => b64(await crypto.subtle.sign("HMAC", await key(), enc.encode(v)));
 
 function same(a: string, b: string) {
@@ -25,7 +26,7 @@ export async function checkPassword(input: string) {
   if (!passwordSet()) return false;
   // compare hashes so the time taken does not depend on where the strings differ
   const h = async (s: string) => b64(await crypto.subtle.digest("SHA-256", enc.encode(s)));
-  return same(await h(input), await h(process.env.ADMIN_PASSWORD!));
+  return same(await h(input), await h(env("ADMIN_PASSWORD")));
 }
 
 export async function newSession() {
