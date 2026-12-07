@@ -28,7 +28,7 @@ Vercel בונה רק את `main` (ראו `vercel.json`), כך ששמירה של 
 | `GITHUB_REPO` | `arieli88/Shortcut-hub-files` |
 | `TELEGRAM_BOT_TOKEN` | מ-BotFather (שלב 4) |
 | `TELEGRAM_WEBHOOK_SECRET` | מחרוזת אקראית, 16+ תווים (פקודה למטה) |
-| `TELEGRAM_ALLOWED_IDS` | קודים מוצפנים של מי שמורשה, מופרדים בפסיק (`u_…`). הבוט נותן את הקוד למי שכותב לו ולא ברשימה |
+| `TELEGRAM_ALLOWED_IDS` | המנהלים: קודים מוצפנים מופרדים בפסיק (`u_…`). כל אחד אחר יכול רק לקרוא ולחפש בבוט, בלי כפתורי כתיבה |
 
 3. אחרי שממלאים: Deployments ← ⋯ ← Redeploy.
 
@@ -41,7 +41,7 @@ $b=New-Object byte[] 24;[Security.Cryptography.RandomNumberGenerator]::Create().
 1. בטלגרם פותחים את **@BotFather** ושולחים `/newbot`.
 2. שם לתצוגה, למשל `My Hub`. אחר כך שם משתמש שנגמר ב-`bot`, למשל `arieli_hub_bot`.
 3. BotFather שולח token. שמים אותו ב-Vercel בשם `TELEGRAM_BOT_TOKEN`.
-4. הוספת אדם: הוא שולח הודעה לבוט, מקבל "אין הרשאה" וקוד `u_…`. מוסיפים את הקוד ל-`TELEGRAM_ALLOWED_IDS` (עם פסיק) ועושים Redeploy.
+4. הוספת מנהל: הוא שולח לבוט `/myid` ומקבל קוד `u_…`. מוסיפים את הקוד ל-`TELEGRAM_ALLOWED_IDS` (עם פסיק) ועושים Redeploy. מי שלא ברשימה יכול רק לקרוא.
 5. Redeploy ב-Vercel.
 
 ## 5. חיבור ראשון

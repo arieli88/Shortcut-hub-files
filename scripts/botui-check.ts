@@ -43,3 +43,11 @@ const longQ = search({ ...hub, items: [...hub.items, ...many.map((i) => ({ ...i,
 for (const row of (longQ.markup as { inline_keyboard: { callback_data?: string }[][] }).inline_keyboard)
   for (const btn of row) if (btn.callback_data) assert.ok(Buffer.byteLength(btn.callback_data) <= 64, btn.callback_data);
 console.log("paging ok");
+
+// a reader never gets a button that writes; an admin does
+const WRITE = /^(A|G|W|I|[iwsefdDa]:)/;
+const datas = (s: { markup?: object }) => (s.markup as { inline_keyboard: { callback_data?: string }[][] }).inline_keyboard.flat().map((x) => x.callback_data || "");
+for (const s of [card(withPoster, hub.cats), category(hub, "places"), { markup: menu("https://x.app") }]) assert.ok(!datas(s).some((d) => WRITE.test(d)), datas(s).join(","));
+assert.ok(datas(card(fermata, hub.cats, [], true)).some((d) => d.startsWith("e:")));
+assert.ok(datas({ markup: menu("", true) }).includes("A"));
+console.log("roles ok");

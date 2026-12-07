@@ -1,6 +1,6 @@
 import { env } from "@/lib/env";
 /* Telegram webhook. Telegram signs every call with TELEGRAM_WEBHOOK_SECRET in a header;
-   anything else is refused. Only IDs in TELEGRAM_ALLOWED_IDS get answers.
+   anything else is refused. Anyone may read; only IDs in TELEGRAM_ALLOWED_IDS (admins) see and use write buttons.
    Screens live in lib/botui.ts; this file does the work (read, save, upload, send).
    No server state: a two-step action keeps its target in the bot's own question ("#45 ~body"),
    which Telegram sends back as reply_to_message. */
@@ -21,14 +21,17 @@ type Gal = { slides: Slide[]; n: number; nav: (k: number) => string; mid?: numbe
 type Out = Screen & { edit?: boolean; drop?: boolean; gal?: Gal }; // edit: replace the tapped message, drop: delete it
 
 const site = () => (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
-const home = (): Out => ({ text: START, markup: menu(site()), edit: true });
+const home = (admin: boolean): Out => ({ text: START, markup: menu(site(), admin), edit: true });
+const ONLY_ADMIN: Out = { text: "🔒 זה רק למנהל. כאן אפשר לקרוא ולחפש.", markup: back() };
+// what a reader may tap: menus, lists, cards, galleries, search, surprise, help
+const READ = /^(M|X|L|N|C|S|H|R|[cqnopgL])(:|$)/;
 const withNote = (note: string, s: Screen): Out => ({ ...s, text: `${note}\n\n${s.text}` });
 
 /** save one changed item and return its card */
 async function put(hub: Loaded, item: Item, message: string, note: string): Promise<Out> {
   const next: Hub = { cats: hub.cats, items: hub.items.map((i) => (i.id === item.id ? item : i)) };
   await save(hub, next, message, orphaned(hub, next));
-  return withNote(note, card(item, hub.cats));
+  return withNote(note, card(item, hub.cats, [], true));
 }
 
 const pickPlace = (hub: Hub, act: string, q: string, page = 0): Out =>
@@ -78,17 +81,18 @@ async function photo(msg: Msg, hub: Loaded): Promise<Out> {
   return put(hub, upd, `bot: ${weekly ? "weekly poster" : "image"} #${item.id}: ${item.title}`, weekly ? "📌 הפוסטר נעוץ באתר עד מוצאי שבת." : "🖼 התמונה נוספה ✓");
 }
 
-async function answer(msg: Msg, hub: Loaded): Promise<Out> {
-  if (msg.photo) return photo(msg, hub);
+async function answer(msg: Msg, hub: Loaded, admin: boolean): Promise<Out> {
   const text = (msg.text || "").trim();
   const a = asked(msg.reply_to_message?.text);
+  if (!admin && (msg.photo || (a && a.kind !== "search") || /^\/(add|delete)\b/i.test(text))) return ONLY_ADMIN;
+  if (msg.photo) return photo(msg, hub);
   if (a?.kind === "search") return search(hub, text);
   if (a?.kind === "week" || a?.kind === "img") return { text: "צריך לשלוח תמונה, לא טקסט. לחץ שוב על הכפתור ושלח תמונה.", markup: back() };
   if (a?.kind === "add") {
     if (!(a.key in hub.cats)) return { text: "הקטגוריה כבר לא קיימת.", markup: back() };
     const item = clean({ id: nextId(hub), cat: a.key, title: text, tags: [] }, hub.cats);
     await save(hub, { cats: hub.cats, items: [item, ...hub.items] }, `bot: add #${item.id}: ${item.title}`);
-    return withNote("✅ נוסף. עכשיו אפשר להוסיף פרטים בכפתורים:", card(item, hub.cats));
+    return withNote("✅ נוסף. עכשיו אפשר להוסיף פרטים בכפתורים:", card(item, hub.cats, [], true));
   }
   if (a?.kind === "edit") {
     const i = hub.items.find((x) => x.id === Number(a.key));
@@ -106,9 +110,10 @@ async function answer(msg: Msg, hub: Loaded): Promise<Out> {
   const [cmd0, ...rest] = text.split(/\s+/);
   const cmd = cmd0.slice(1).replace(/@.*$/, "").toLowerCase();
   const arg = rest.join(" ").trim();
-  if (cmd === "start") return { text: START, markup: menu(site()) };
-  if (cmd === "help") return { text: help(hub), markup: back() };
-  if (cmd in hub.cats) return category(hub, cmd);
+  if (cmd === "start") return { text: START, markup: menu(site(), admin) };
+  if (cmd === "help") return { text: help(hub, admin), markup: back() };
+  if (cmd === "myid") return { text: `הקוד שלך: <code>${idCode(msg.from!.id)}</code>\n${admin ? "אתה מנהל ✓" : "כדי לקבל הרשאת מנהל, המנהל מוסיף את הקוד ל-TELEGRAM_ALLOWED_IDS ב-Vercel."}`, markup: back() };
+  if (cmd in hub.cats) return category(hub, cmd, 0, admin);
   if (cmd === "search") return arg ? search(hub, arg) : { text: ASK.search, markup: force("מילה לחיפוש") };
   if (cmd === "add") {
     if (!arg) return { ...addMenu(hub), edit: false };
@@ -118,20 +123,21 @@ async function answer(msg: Msg, hub: Loaded): Promise<Out> {
     const [title, body, url] = m[2].split("|").map((s) => s.trim());
     const item = clean({ id: nextId(hub), cat: m[1], title, body, url, tags: [] }, hub.cats);
     await save(hub, { cats: hub.cats, items: [item, ...hub.items] }, `bot: add #${item.id}: ${item.title}`);
-    return withNote("✅ נוסף", card(item, hub.cats));
+    return withNote("✅ נוסף", card(item, hub.cats, [], true));
   }
   if (cmd === "delete") {
     const i = hub.items.find((x) => x.id === Number(arg));
     return i ? confirmDelete(i) : { text: "איזה מספר? <code>/delete 12</code>. או פשוט פתח את הפריט ולחץ 🗑.", markup: back() };
   }
-  return { text: "לא מכיר את הפקודה.\n\n" + START, markup: menu(site()) };
+  return { text: "לא מכיר את הפקודה.\n\n" + START, markup: menu(site(), admin) };
 }
 
-async function tap(data: string, hub: Loaded, mid?: number): Promise<Out> {
+async function tap(data: string, hub: Loaded, mid: number | undefined, admin: boolean): Promise<Out> {
   const E = (s: Screen): Out => ({ ...s, edit: true });
+  if (!admin && !READ.test(data)) return E(ONLY_ADMIN);
   switch (data) {
-    case "M": case "X": return home();
-    case "L": return "places" in hub.cats ? E(category(hub, "places")) : E({ text: "📍 מקומות", markup: back(itemButtons(places(hub), 0, (p) => `L:${p}`)) });
+    case "M": case "X": return home(admin);
+    case "L": return "places" in hub.cats ? E(category(hub, "places", 0, admin)) : E({ text: "📍 מקומות", markup: back(itemButtons(places(hub), 0, (p) => `L:${p}`)) });
     case "N": {
       const slides = weekSlides(hub);
       if (!slides.length) return E({ text: "📌 אין פוסטרים לשבוע הזה.\nפוסטר שתעלה יופיע כאן ונעוץ באתר עד מוצאי שבת.", markup: back([[b("📅 העלאת פוסטר", "W")]]) });
@@ -144,7 +150,7 @@ async function tap(data: string, hub: Loaded, mid?: number): Promise<Out> {
       const p = places(hub), good = p.filter((i) => (i.rank || 0) >= 4);
       const pool = good.length ? good : p.length ? p : hub.items;
       if (!pool.length) return E({ text: "אין עדיין מקומות.", markup: back() });
-      return E(withNote("🎲 אולי הערב:", card(pool[Math.floor(Math.random() * pool.length)], hub.cats, [[b("🎲 עוד אחד", "R")]])));
+      return E(withNote("🎲 אולי הערב:", card(pool[Math.floor(Math.random() * pool.length)], hub.cats, [[b("🎲 עוד אחד", "R")]], admin)));
     }
     case "G": return status(hub);
     case "G1": await syncCommands(hub.cats); return status(hub, "🔄 תפריט הפקודות עודכן ✓");
@@ -152,13 +158,13 @@ async function tap(data: string, hub: Loaded, mid?: number): Promise<Out> {
       if (hub.ready) return status(hub, "כבר יש נתונים בענף data.");
       await save(hub, { cats: hub.cats, items: hub.items }, "bot: first upload of the starting data");
       return status(await getHub(true), "📤 נתוני ההתחלה הועלו ✓");
-    case "H": return E({ text: help(hub), markup: back() });
+    case "H": return E({ text: help(hub, admin), markup: back() });
     case "W": return pickPlace(hub, "w", "📅 של איזה מקום הפוסטר?");
     case "I": return pickPlace(hub, "i", "🖼 לאיזה מקום להוסיף תמונה?");
   }
 
   const [act, key, k] = data.split(":");
-  if (act === "c") return key in hub.cats ? E(category(hub, key, Number(k) || 0)) : E({ text: "אין קטגוריה כזו.", markup: back() });
+  if (act === "c") return key in hub.cats ? E(category(hub, key, Number(k) || 0, admin)) : E({ text: "אין קטגוריה כזו.", markup: back() });
   if (act === "q") return E(search(hub, data.split(":").slice(2).join(":"), Number(key) || 0));
   if (act === "W") return pickPlace(hub, "w", "📅 של איזה מקום הפוסטר?", Number(key));
   if (act === "I") return pickPlace(hub, "i", "🖼 לאיזה מקום להוסיף תמונה?", Number(key));
@@ -169,7 +175,7 @@ async function tap(data: string, hub: Loaded, mid?: number): Promise<Out> {
   const i = hub.items.find((x) => x.id === Number(key));
   if (!i) return E({ text: "הפריט כבר לא קיים.", markup: back() });
   switch (act) {
-    case "o": return E(card(i, hub.cats));
+    case "o": return E(card(i, hub.cats, [], admin));
     case "p": return { text: "", gal: { slides: itemSlides(i), n: 0, nav: (x) => `g:${i.id}:${x}` }, drop: true };
     case "g": return { text: "", gal: { slides: itemSlides(i), n: Number(k) || 0, nav: (x) => `g:${i.id}:${x}`, mid } };
     case "i": return { text: `${ASK.img} ${esc(i.title)} #${i.id}`, markup: force("שלח תמונה") };
@@ -185,10 +191,10 @@ async function tap(data: string, hub: Loaded, mid?: number): Promise<Out> {
     case "D": {
       const next: Hub = { cats: hub.cats, items: hub.items.filter((x) => x !== i) };
       await save(hub, next, `bot: delete #${i.id}`, orphaned(hub, next));
-      return E(withNote(`🗑 ${esc(i.title)} נמחק ✓`, category(next, i.cat)));
+      return E(withNote(`🗑 ${esc(i.title)} נמחק ✓`, category(next, i.cat, 0, true)));
     }
   }
-  return home();
+  return home(admin);
 }
 
 /** a gallery as one photo message: next/previous swap the image in place. `mid` set = edit that message */
@@ -222,13 +228,14 @@ export async function POST(req: Request) {
   if (cb) tg("answerCallbackQuery", { callback_query_id: cb.id }).catch(() => {});
 
   let out: Out;
-  if (!isAllowed(from.id)) out = { text: `אין הרשאה.\nכדי לקבל גישה, מוסיפים את הקוד הזה ל-TELEGRAM_ALLOWED_IDS ב-Vercel:\n<code>${idCode(from.id)}</code>` };
-  else {
+  // everyone may read (the data is public on the site anyway); only TELEGRAM_ALLOWED_IDS may write
+  const admin = isAllowed(from.id);
+  {
     // show activity at once: the first message after a quiet spell also wakes the function (a second or two)
     tg("sendChatAction", { chat_id: chat, action: msg?.photo ? "upload_photo" : "typing" }).catch(() => {});
     try {
       const hub = await getHub(true);
-      out = cb ? await tap(cb.data!, hub, cb.message?.message_id) : await answer(msg!, hub);
+      out = cb ? await tap(cb.data!, hub, cb.message?.message_id, admin) : await answer(msg!, hub, admin);
     } catch (e) { out = { text: "שגיאה: " + esc(e instanceof Error ? e.message : String(e)), markup: back() }; }
   }
   const tapped = cb?.message;

@@ -15,11 +15,12 @@ export const rows = (x: Btn[], per = 1) => x.reduce<Btn[][]>((a, y, n) => (n % p
 export const back = (r: Btn[][] = [], to = "M") => ({ inline_keyboard: [...r, to === "M" ? [b("🏠 תפריט", "M")] : [b("⬅️ חזרה", to), b("🏠 תפריט", "M")]] });
 
 export const START = "✅ <b>סיים לטעון. עכשיו תשלח</b>\nבחר מהכפתורים, או כתוב מילה לחיפוש.";
-export const menu = (site: string) => ({
+/** admin=false: a reader. Readers never see a button that writes (add, edit, rate, delete, upload, settings) */
+export const menu = (site: string, admin = false) => ({
   inline_keyboard: [
     [b("📍 מקומות", "L"), b("📌 השבוע", "N"), b("📂 קטגוריות", "C")],
-    [b("🔎 חיפוש", "S"), b("➕ הוספה", "A"), b("🎲 הפתעה", "R")],
-    [...(site ? [{ text: "🌐 האתר", url: site }] : []), b("⚙️ ניהול", "G"), b("❓ עזרה", "H")],
+    [b("🔎 חיפוש", "S"), ...(admin ? [b("➕ הוספה", "A")] : []), b("🎲 הפתעה", "R")],
+    [...(site ? [{ text: "🌐 האתר", url: site }] : []), ...(admin ? [b("⚙️ ניהול", "G")] : []), b("❓ עזרה", "H")],
   ],
 });
 
@@ -46,7 +47,7 @@ const waze = (a: string) => `https://waze.com/ul?q=${encodeURIComponent(a)}&navi
 const maps = (i: Item) => i.maps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(i.addr!);
 
 /** one item with everything you can do to it */
-export function card(i: Item, cats: Cats, extra: Btn[][] = []): Screen {
+export function card(i: Item, cats: Cats, extra: Btn[][] = [], admin = false): Screen {
   const L = [`<b>${esc(i.title)}</b>`, `<i>${esc(cats[i.cat] || "")}</i>`];
   if (i.rank) L.push("★".repeat(i.rank) + "☆".repeat(5 - i.rank));
   if (posterNow(i)) L.push("📌 יש פוסטר לשבוע הזה");
@@ -61,8 +62,10 @@ export function card(i: Item, cats: Cats, extra: Btn[][] = []): Screen {
   const kb: Btn[][] = [];
   const go: Btn[] = [...(i.url ? [{ text: "🔗 כניסה", url: i.url }] : []), ...(i.addr ? [{ text: "🧭 Waze", url: waze(i.addr) }, { text: "🗺 Maps", url: maps(i) }] : [])];
   if (go.length) kb.push(go);
-  kb.push([...(n ? [b(`🖼 תמונות (${n})`, `p:${i.id}`)] : []), b("➕ תמונה", `i:${i.id}`), ...(isPlace(i) ? [b("📅 פוסטר שבועי", `w:${i.id}`)] : [])]);
-  kb.push([...(isPlace(i) || i.cat === "movies" || i.rank ? [b("⭐ דירוג", `s:${i.id}`)] : []), b("✏️ עריכה", `e:${i.id}`), b("🗑 מחיקה", `d:${i.id}`)]);
+  const pics = n ? [b(`🖼 תמונות (${n})`, `p:${i.id}`)] : [];
+  if (!admin) { if (pics.length) kb.push(pics); }
+  else kb.push([...pics, b("➕ תמונה", `i:${i.id}`), ...(isPlace(i) ? [b("📅 פוסטר שבועי", `w:${i.id}`)] : [])]);
+  if (admin) kb.push([...(isPlace(i) || i.cat === "movies" || i.rank ? [b("⭐ דירוג", `s:${i.id}`)] : []), b("✏️ עריכה", `e:${i.id}`), b("🗑 מחיקה", `d:${i.id}`)]);
   kb.push(...extra);
   return { text: L.join("\n"), markup: back(kb, `c:${i.cat}`) };
 }
@@ -81,9 +84,9 @@ export const itemButtons = (items: Item[], page: number, nav: (p: number) => str
 /** cut text to fit in a button's data after a prefix (64 bytes) */
 const fit = (prefix: string, s: string) => { while (new TextEncoder().encode(prefix + s).length > 64) s = s.slice(0, -1); return prefix + s; };
 
-export function category(h: Hub, k: string, page = 0): Screen {
+export function category(h: Hub, k: string, page = 0, admin = false): Screen {
   const items = h.items.filter((i) => i.cat === k);
-  return { text: `<b>${esc(h.cats[k])}</b> · ${items.length} פריטים${items.length ? "" : "\nאין עדיין פריטים."}`, markup: back([...itemButtons(items, page, (p) => `c:${k}:${p}`), [b("➕ הוספה כאן", `a:${k}`)]], "C") };
+  return { text: `<b>${esc(h.cats[k])}</b> · ${items.length} פריטים${items.length ? "" : "\nאין עדיין פריטים."}`, markup: back([...itemButtons(items, page, (p) => `c:${k}:${p}`), ...(admin ? [[b("➕ הוספה כאן", `a:${k}`)]] : [])], "C") };
 }
 export const categories = (h: Hub): Screen => ({
   text: "📂 איזו קטגוריה?",
@@ -133,20 +136,23 @@ export const confirmDelete = (i: Item): Screen => ({
   markup: { inline_keyboard: [[b("✅ כן, למחוק", `D:${i.id}`), b("ביטול", `o:${i.id}`)]] },
 });
 
-export function help(h: Hub): string {
+export function help(h: Hub, admin = false): string {
   return [
     "<b>איך משתמשים</b>",
-    "• /start פותח את התפריט. כל פריט נפתח ככרטיס עם כפתורים: תמונות, דירוג, עריכה, מחיקה, ניווט.",
+    `• /start פותח את התפריט. כל פריט נפתח ככרטיס עם כפתורים: ${admin ? "תמונות, דירוג, עריכה, מחיקה, ניווט" : "תמונות, ניווט, קישור"}.`,
     "• סתם מילה = חיפוש.",
-    "",
-    "<b>תמונות למקומות</b>",
-    "• תמונה + כיתוב <code>פרמטה שבועי</code> = פוסטר השבוע, נעוץ באתר עד מוצאי שבת.",
-    "• תמונה + כיתוב <code>מיגדלור</code> = עוד תמונה למקום.",
-    "• <code>פרמטה תמונות</code> = גלריית התמונות.",
+    "• <code>פרמטה תמונות</code> = גלריית התמונות של מקום.",
+    ...(admin ? [
+      "",
+      "<b>תמונות למקומות</b>",
+      "• תמונה + כיתוב <code>פרמטה שבועי</code> = פוסטר השבוע, נעוץ באתר עד מוצאי שבת.",
+      "• תמונה + כיתוב <code>מיגדלור</code> = עוד תמונה למקום.",
+    ] : []),
     "",
     "<b>פקודות</b>",
     ...Object.entries(h.cats).map(([k, v]) => `/${k} · ${esc(v)}`),
-    ...FIXED_CMDS.filter(([k]) => k !== "start").map(([k, d]) => `/${k} · ${esc(d)}`),
+    ...FIXED_CMDS.filter(([k]) => k !== "start" && (admin || (k !== "add" && k !== "delete"))).map(([k, d]) => `/${k} · ${esc(d)}`),
+    "/myid · הקוד שלך, כדי לקבל הרשאת מנהל",
   ].join("\n");
 }
 

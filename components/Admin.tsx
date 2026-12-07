@@ -278,7 +278,7 @@ function BotTab({ d, act }: { d: Data; act: (fn: () => Promise<unknown>, done: s
         <div className="env">
           <div>{ok(d.bot.token)}<code>TELEGRAM_BOT_TOKEN</code><span>{d.bot.username ? "@" + d.bot.username : ""}</span></div>
           <div>{ok(d.bot.secret)}<code>TELEGRAM_WEBHOOK_SECRET</code></div>
-          <div>{ok(d.bot.ids.length > 0)}<code>TELEGRAM_ALLOWED_IDS</code><span>{d.bot.ids.length} מורשים</span></div>
+          <div>{ok(d.bot.ids.length > 0)}<code>TELEGRAM_ALLOWED_IDS</code><span>{d.bot.ids.length} מנהלים · כל השאר רק קוראים</span></div>
           <div>{ok(Boolean(hook?.webhook))}<code>webhook</code><span dir="ltr" style={{ fontSize: 12 }}>{hook?.webhook || "לא מחובר"}</span></div>
         </div>
         {hook?.error && <p className="note bad" style={{ marginTop: 8 }}>שגיאה אחרונה מטלגרם: {hook.error}</p>}
