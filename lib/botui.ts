@@ -1,0 +1,159 @@
+/* The bot's screens: text + buttons only, no network, so it can be checked on its own (scripts/botui-check.mts).
+   Button data (max 64 bytes): menus are one letter (M L N C S A R G H), per item "<act>:<id>" (o open, p images,
+   g:<id>:<n> image n, i add image, w weekly poster, s stars, e edit, f:<id>:<field> edit one field, d delete, D confirmed),
+   c:<slug> a category, a:<slug> add to it, n:<n> this week's poster n. */
+import { weekStart } from "./week";
+import { FIXED_CMDS, type Cats, type Hub, type Item } from "./types";
+
+export type Btn = { text: string; callback_data: string } | { text: string; url: string };
+export type Screen = { text: string; markup?: object };
+
+export const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
+export const b = (text: string, callback_data: string): Btn => ({ text, callback_data });
+export const rows = (x: Btn[], per = 1) => x.reduce<Btn[][]>((a, y, n) => (n % per ? a[a.length - 1].push(y) : a.push([y]), a), []);
+export const back = (r: Btn[][] = [], to = "M") => ({ inline_keyboard: [...r, to === "M" ? [b("🏠 תפריט", "M")] : [b("⬅️ חזרה", to), b("🏠 תפריט", "M")]] });
+
+export const START = "✅ <b>סיים לטעון. עכשיו תשלח</b>\nבחר מהכפתורים, או כתוב מילה לחיפוש.";
+export const menu = (site: string) => ({
+  inline_keyboard: [
+    [b("📍 מקומות", "L"), b("📌 השבוע", "N"), b("📂 קטגוריות", "C")],
+    [b("🔎 חיפוש", "S"), b("➕ הוספה", "A"), b("🎲 הפתעה", "R")],
+    [...(site ? [{ text: "🌐 האתר", url: site }] : []), b("⚙️ ניהול", "G"), b("❓ עזרה", "H")],
+  ],
+});
+
+/** the bot's questions. A reply to one comes back with this text, so the target rides at the end of its first line: "#45 ~body" */
+export const ASK = {
+  week: "📅 שלח עכשיו את הפוסטר השבועי של",
+  img: "🖼 שלח עכשיו תמונה חדשה של",
+  search: "🔎 מה לחפש?",
+  add: "➕ שלח כותרת לפריט חדש ב",
+  edit: "✏️ שלח",
+};
+export const force = (placeholder: string) => ({ force_reply: true, input_field_placeholder: placeholder });
+export function asked(text = "") {
+  const first = text.split("\n")[0];
+  const m = first.match(/#(\w+)(?: ~(\w+))?\s*$/);
+  const kind = (Object.keys(ASK) as (keyof typeof ASK)[]).find((k) => first.startsWith(ASK[k]));
+  return kind ? { kind, key: m?.[1] || "", field: m?.[2] || "" } : null;
+}
+
+export const isPlace = (i: Item) => i.cat === "places" || !!i.addr;
+export const posterNow = (i: Item) => i.week?.from === weekStart();
+export const places = (h: Hub) => (h.items.some((i) => i.cat === "places") ? h.items.filter((i) => i.cat === "places") : h.items.filter((i) => i.addr));
+const waze = (a: string) => `https://waze.com/ul?q=${encodeURIComponent(a)}&navigate=yes`;
+const maps = (i: Item) => i.maps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(i.addr!);
+
+/** one item with everything you can do to it */
+export function card(i: Item, cats: Cats, extra: Btn[][] = []): Screen {
+  const L = [`<b>${esc(i.title)}</b>`, `<i>${esc(cats[i.cat] || "")}</i>`];
+  if (i.rank) L.push("★".repeat(i.rank) + "☆".repeat(5 - i.rank));
+  if (posterNow(i)) L.push("📌 יש פוסטר לשבוע הזה");
+  if (i.body) L.push("", esc(i.body.slice(0, 1200)));
+  if (i.keys?.length) L.push("", i.keys.map((k) => `<code>${esc(k)}</code>`).join(" + "));
+  if (i.code) L.push("", `<pre>${esc(i.code.slice(0, 2500))}</pre>`);
+  if (i.addr) L.push("", "📍 " + esc(i.addr));
+  if (i.url) L.push("🔗 " + esc(i.url));
+  if (i.tags.length) L.push("", i.tags.map((t) => "#" + esc(t)).join(" "));
+
+  const n = (i.imgs?.length || 0) + (posterNow(i) ? 1 : 0);
+  const kb: Btn[][] = [];
+  const go: Btn[] = [...(i.url ? [{ text: "🔗 כניסה", url: i.url }] : []), ...(i.addr ? [{ text: "🧭 Waze", url: waze(i.addr) }, { text: "🗺 Maps", url: maps(i) }] : [])];
+  if (go.length) kb.push(go);
+  kb.push([...(n ? [b(`🖼 תמונות (${n})`, `p:${i.id}`)] : []), b("➕ תמונה", `i:${i.id}`), ...(isPlace(i) ? [b("📅 פוסטר שבועי", `w:${i.id}`)] : [])]);
+  kb.push([...(isPlace(i) || i.cat === "movies" || i.rank ? [b("⭐ דירוג", `s:${i.id}`)] : []), b("✏️ עריכה", `e:${i.id}`), b("🗑 מחיקה", `d:${i.id}`)]);
+  kb.push(...extra);
+  return { text: L.join("\n"), markup: back(kb, `c:${i.cat}`) };
+}
+
+/** items as buttons that open their cards */
+export const itemButtons = (items: Item[], max = 60) => rows(items.slice(0, max).map((i) => b(`${posterNow(i) ? "📌 " : ""}${i.title}`.slice(0, 60), `o:${i.id}`)), 2);
+
+export function category(h: Hub, k: string): Screen {
+  const items = h.items.filter((i) => i.cat === k);
+  return { text: `<b>${esc(h.cats[k])}</b> · ${items.length} פריטים${items.length ? "" : "\nאין עדיין פריטים."}`, markup: back([...itemButtons(items), [b("➕ הוספה כאן", `a:${k}`)]], "C") };
+}
+export const categories = (h: Hub): Screen => ({
+  text: "📂 איזו קטגוריה?",
+  markup: back(rows(Object.entries(h.cats).map(([k, v]) => b(`${v} (${h.items.filter((i) => i.cat === k).length})`, `c:${k}`)), 2)),
+});
+
+export function search(h: Hub, q: string): Screen {
+  const s = q.toLowerCase();
+  const hits = h.items.filter((i) => JSON.stringify(i).toLowerCase().includes(s));
+  if (!hits.length) return { text: `לא נמצא כלום ל"${esc(q)}".`, markup: back([[b("🔎 חיפוש אחר", "S")]]) };
+  return { text: `🔎 "${esc(q)}" · ${hits.length} תוצאות${hits.length > 40 ? " (40 הראשונות)" : ""}`, markup: back([...itemButtons(hits, 40), [b("🔎 חיפוש אחר", "S")]]) };
+}
+
+export const stars = (i: Item): Screen => ({
+  text: `⭐ דירוג ל<b>${esc(i.title)}</b>`,
+  markup: back([[1, 2, 3, 4, 5].map((n) => b("★".repeat(n), `s:${i.id}:${n}`)).reverse(), [b("בלי דירוג", `s:${i.id}:0`)]], `o:${i.id}`),
+});
+
+export const FIELDS: Record<string, string> = { title: "כותרת", body: "תוכן", url: "קישור", tags: "תגיות", addr: "כתובת", code: "קוד", keys: "קיצור מקלדת" };
+export function editMenu(i: Item): Screen {
+  const f = ["title", "body", "url", "tags", ...(isPlace(i) ? ["addr"] : []), ...(i.code || i.cat === "scripts" ? ["code"] : []), ...(i.keys || i.cat === "shortcuts" ? ["keys"] : [])];
+  return { text: `✏️ מה לשנות ב<b>${esc(i.title)}</b>?`, markup: back(rows(f.map((k) => b(FIELDS[k], `f:${i.id}:${k}`)), 2), `o:${i.id}`) };
+}
+const current = (i: Item, f: string) => (f === "tags" ? i.tags.join(" ") : f === "keys" ? (i.keys || []).join(" + ") : String(i[f as keyof Item] ?? ""));
+export function editAsk(i: Item, f: string): Screen {
+  const now = current(i, f);
+  const hint = f === "tags" ? "מילים עם רווח ביניהן" : f === "keys" ? "מקשים עם + ביניהם, למשל Ctrl + C" : f === "url" ? "קישור שמתחיל ב-https://" : "";
+  return {
+    text: `${ASK.edit} ${FIELDS[f]} חדש ל${esc(i.title)} #${i.id} ~${f}\n${hint ? hint + "\n" : ""}${now ? `עכשיו: <code>${esc(now.slice(0, 800))}</code>\n` : ""}${f === "title" ? "" : "שלח - כדי למחוק."}`,
+    markup: force(FIELDS[f]),
+  };
+}
+/** the item after a field edit, or an error to show */
+export function applyEdit(i: Item, f: string, raw: string): Item | string {
+  const v = raw.trim();
+  if (!(f in FIELDS)) return "שדה לא מוכר.";
+  if (f === "title") return v && v !== "-" ? { ...i, title: v } : "כותרת לא יכולה להיות ריקה.";
+  if (v === "-") { const o = { ...i }; if (f === "tags") o.tags = []; else delete o[f as keyof Item]; return o; }
+  if (f === "url" && !/^https?:\/\/\S+$/i.test(v)) return "קישור צריך להתחיל ב-https://";
+  if (f === "tags") return { ...i, tags: [...new Set(v.split(/[\s,]+/).map((t) => t.replace(/^#/, "")).filter(Boolean))] };
+  if (f === "keys") return { ...i, keys: v.split("+").map((k) => k.trim()).filter(Boolean) };
+  return { ...i, [f]: v };
+}
+
+export const confirmDelete = (i: Item): Screen => ({
+  text: `🗑 למחוק את <b>${esc(i.title)}</b>?\nזה מוחק גם את התמונות שהעלית אליו.`,
+  markup: { inline_keyboard: [[b("✅ כן, למחוק", `D:${i.id}`), b("ביטול", `o:${i.id}`)]] },
+});
+
+export function help(h: Hub): string {
+  return [
+    "<b>איך משתמשים</b>",
+    "• /start פותח את התפריט. כל פריט נפתח ככרטיס עם כפתורים: תמונות, דירוג, עריכה, מחיקה, ניווט.",
+    "• סתם מילה = חיפוש.",
+    "",
+    "<b>תמונות למקומות</b>",
+    "• תמונה + כיתוב <code>פרמטה שבועי</code> = פוסטר השבוע, נעוץ באתר עד מוצאי שבת.",
+    "• תמונה + כיתוב <code>מיגדלור</code> = עוד תמונה למקום.",
+    "• <code>פרמטה תמונות</code> = גלריית התמונות.",
+    "",
+    "<b>פקודות</b>",
+    ...Object.entries(h.cats).map(([k, v]) => `/${k} · ${esc(v)}`),
+    ...FIXED_CMDS.filter(([k]) => k !== "start").map(([k, d]) => `/${k} · ${esc(d)}`),
+  ].join("\n");
+}
+
+/** "מיגדלור" finds "המיגדלור": exact name first, then a name that contains it */
+export function find(h: Hub, name: string) {
+  const n = (s: string) => s.replace(/["'׳״]/g, "").trim().toLowerCase();
+  const q = n(name);
+  if (!q) return [];
+  const exact = h.items.filter((i) => n(i.title) === q || n(i.title) === "ה" + q);
+  return exact.length ? exact : h.items.filter((i) => n(i.title).includes(q));
+}
+export function one(h: Hub, name: string): Item | string {
+  const f = find(h, name);
+  if (f.length === 1) return f[0];
+  return f.length ? `יש כמה: ${f.map((i) => esc(i.title)).join(", ")}. כתוב שם מדויק יותר.` : `לא מצאתי פריט בשם "${esc(name)}".`;
+}
+
+/** gallery slides: an item's images (this week's poster first), or every poster of this week */
+export type Slide = { src: string; cap: string; id: number };
+export const itemSlides = (i: Item): Slide[] =>
+  [...(posterNow(i) ? [i.week!.img] : []), ...(i.imgs || [])].map((src, k) => ({ src, id: i.id, cap: `${i.title}${posterNow(i) && k === 0 ? " · 📌 פוסטר השבוע" : ""}` }));
+export const weekSlides = (h: Hub): Slide[] => h.items.filter(posterNow).map((i) => ({ src: i.week!.img, id: i.id, cap: `📌 ${i.title} · אירועי השבוע` }));

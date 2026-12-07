@@ -71,3 +71,10 @@ export async function commit(message: string, changes: Change[], squash = false)
 
 /** drop a file from jsDelivr's cache after a full delete */
 export const purgeCdn = (path: string) => fetch(`https://purge.jsdelivr.net/gh/${REPO}@${BRANCH}/${path}`).catch(() => {});
+
+/** the latest changes on the data branch, for the bot's status screen */
+export async function recentCommits(n = 5): Promise<{ msg: string; date: string }[]> {
+  const r = await gh(`/repos/${REPO}/commits?sha=${BRANCH}&per_page=${n}`, { cache: "no-store" });
+  if (!r.ok) return [];
+  return (await r.json() as { commit: { message: string; author: { date: string } } }[]).map((c) => ({ msg: c.commit.message.split("\n")[0], date: c.commit.author.date }));
+}

@@ -1,0 +1,32 @@
+// Self-check for lib/botui.ts (no network): npx jiti scripts/botui-check.ts
+import assert from "node:assert";
+import seed from "../lib/seed.json";
+import type { Hub } from "../lib/types";
+import { ASK, applyEdit, asked, card, categories, category, editAsk, editMenu, menu, one, search, stars } from "../lib/botui";
+import { weekStart } from "../lib/week";
+
+const hub = seed as Hub;
+const fermata = hub.items.find((i) => i.title === "פרמטה")!;
+
+// the target of a question survives the round trip through Telegram (first line ends with #id ~field)
+assert.deepEqual(asked(editAsk(fermata, "body").text.replace(/<[^>]+>/g, "")), { kind: "edit", key: String(fermata.id), field: "body" });
+assert.deepEqual(asked(`${ASK.add}📍 מקומות בילוי #places`), { kind: "add", key: "places", field: "" });
+assert.deepEqual(asked(`${ASK.week} פרמטה #45\nנעוץ באתר`), { kind: "week", key: "45", field: "" });
+assert.equal(asked("סתם הודעה"), null);
+
+// edits
+assert.equal(applyEdit(fermata, "url", "not a link"), "קישור צריך להתחיל ב-https://");
+assert.deepEqual((applyEdit(fermata, "tags", "#a b,a") as typeof fermata).tags, ["a", "b"]);
+assert.equal((applyEdit(fermata, "addr", "-") as typeof fermata).addr, undefined);
+assert.equal(typeof applyEdit(fermata, "title", "-"), "string");
+
+// "מיגדלור" finds "המיגדלור"
+assert.equal((one(hub, "מיגדלור") as typeof fermata).title, "המיגדלור");
+
+// every button's data fits Telegram's 64 bytes, on every screen
+const withPoster = { ...fermata, week: { img: "media/places/x.webp", from: weekStart() } };
+const screens = [card(fermata, hub.cats), card(withPoster, hub.cats), categories(hub), category(hub, "places"), search(hub, "ה"), stars(fermata), editMenu(fermata), { markup: menu("https://x.app") }];
+for (const s of screens) for (const row of (s.markup as { inline_keyboard: { callback_data?: string }[][] }).inline_keyboard)
+  for (const btn of row) if (btn.callback_data) assert.ok(Buffer.byteLength(btn.callback_data) <= 64, btn.callback_data);
+assert.match(card(withPoster, hub.cats).text, /פוסטר לשבוע/);
+console.log("botui ok:", screens.length, "screens");
