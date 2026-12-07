@@ -11,6 +11,13 @@ const b64 = (b: ArrayBuffer) => Buffer.from(b).toString("base64url");
 
 /** shorter than 12 characters counts as unset: the login stays closed */
 export const passwordSet = () => (env("ADMIN_PASSWORD") || "").length >= 12;
+/** why the login is closed, without telling anything about the password itself ("" = open) */
+export function passwordProblem() {
+  const raw = (process.env.ADMIN_PASSWORD || "").trim();
+  if (!raw) return "ADMIN_PASSWORD לא קיים ב-Production של Vercel.";
+  if (raw === "CHANGE_ME") return "ADMIN_PASSWORD עדיין CHANGE_ME: הערך החדש לא נשמר, או שלא נעשה Redeploy אחרי השמירה.";
+  return passwordSet() ? "" : "ADMIN_PASSWORD קצר מ-12 תווים. צריך סיסמה של 12 תווים לפחות, ואז Redeploy.";
+}
 
 const key = () => crypto.subtle.importKey("raw", enc.encode("my-hub-session:" + env("ADMIN_PASSWORD")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
 const sign = async (v: string) => b64(await crypto.subtle.sign("HMAC", await key(), enc.encode(v)));
