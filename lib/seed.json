@@ -612,6 +612,122 @@
    "tags": [
     "תמונות"
    ]
+  },
+  {
+   "id": 51,
+   "cat": "tools",
+   "title": "Excalidraw: לוח ציור ותרשימים",
+   "url": "https://excalidraw.com/",
+   "logo": "https://www.google.com/s2/favicons?domain=excalidraw.com&sz=64",
+   "body": "לוח לבן בדפדפן לשרטוטים ותרשימים בסגנון כתב יד. שיתוף בקישור, ייצוא ל-PNG ו-SVG.",
+   "tags": [
+    "תרשימים",
+    "ציור"
+   ]
+  },
+  {
+   "id": 52,
+   "cat": "tools",
+   "title": "tldraw: לוח ציור מהיר",
+   "url": "https://www.tldraw.com/",
+   "logo": "https://www.google.com/s2/favicons?domain=www.tldraw.com&sz=64",
+   "body": "לוח ציור אינסופי ומהיר, טוב לסקיצות וחשיבה ויזואלית.",
+   "tags": [
+    "תרשימים",
+    "ציור"
+   ]
+  },
+  {
+   "id": 53,
+   "cat": "tools",
+   "title": "Canva: עיצוב פוסטים",
+   "url": "https://www.canva.com/",
+   "logo": "https://www.google.com/s2/favicons?domain=www.canva.com&sz=64",
+   "body": "תבניות לפוסטים, פוסטרים וסטוריז. מתאים לפוסטרים השבועיים.",
+   "tags": [
+    "עיצוב",
+    "תמונות"
+   ]
+  },
+  {
+   "id": 54,
+   "cat": "tools",
+   "title": "TinyWow: ארגז כלים",
+   "url": "https://tinywow.com/",
+   "logo": "https://www.google.com/s2/favicons?domain=tinywow.com&sz=64",
+   "body": "עשרות כלים חינמיים ל-PDF, תמונות, וידאו וטקסט, בלי הרשמה.",
+   "tags": [
+    "PDF",
+    "תמונות"
+   ]
+  },
+  {
+   "id": 55,
+   "cat": "tools",
+   "title": "iLovePDF: כלי PDF",
+   "url": "https://www.ilovepdf.com/",
+   "logo": "https://www.google.com/s2/favicons?domain=www.ilovepdf.com&sz=64",
+   "body": "איחוד, פיצול, דחיסה והמרה של קבצי PDF.",
+   "tags": [
+    "PDF"
+   ]
+  },
+  {
+   "id": 56,
+   "cat": "tools",
+   "title": "CyberChef: קידוד והמרות",
+   "url": "https://gchq.github.io/CyberChef/",
+   "logo": "https://www.google.com/s2/favicons?domain=gchq.github.io&sz=64",
+   "body": "Base64, Hex, hash, JSON ועוד המון המרות, ישירות בדפדפן.",
+   "tags": [
+    "קוד",
+    "רשת"
+   ]
+  },
+  {
+   "id": 57,
+   "cat": "tools",
+   "title": "regex101: בדיקת Regex",
+   "url": "https://regex101.com/",
+   "logo": "https://www.google.com/s2/favicons?domain=regex101.com&sz=64",
+   "body": "בודק ביטויים רגולריים עם הסבר מפורט לכל חלק.",
+   "tags": [
+    "קוד",
+    "JS"
+   ]
+  },
+  {
+   "id": 58,
+   "cat": "tools",
+   "title": "Cobalt: הורדת וידאו",
+   "url": "https://cobalt.tools/",
+   "logo": "https://www.google.com/s2/favicons?domain=cobalt.tools&sz=64",
+   "body": "הורדת וידאו ואודיו מקישור (YouTube, Instagram, TikTok ועוד), בלי פרסומות.",
+   "tags": [
+    "וידאו"
+   ]
+  },
+  {
+   "id": 59,
+   "cat": "tools",
+   "title": "Wormhole: שליחת קבצים",
+   "url": "https://wormhole.app/",
+   "logo": "https://www.google.com/s2/favicons?domain=wormhole.app&sz=64",
+   "body": "שליחת קבצים גדולים בהצפנה מקצה לקצה, עם קישור שפג תוקף.",
+   "tags": [
+    "קבצים"
+   ]
+  },
+  {
+   "id": 60,
+   "cat": "tools",
+   "title": "Pixlr: עורך תמונות",
+   "url": "https://pixlr.com/",
+   "logo": "https://www.google.com/s2/favicons?domain=pixlr.com&sz=64",
+   "body": "עורך תמונות קל בדפדפן, עם כלים חכמים להסרת רקע וחיתוך.",
+   "tags": [
+    "תמונות"
+   ]
   }
  ]
 }
