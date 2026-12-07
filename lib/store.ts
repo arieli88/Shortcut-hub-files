@@ -1,5 +1,5 @@
 /* Server only. Reads and writes the hub: data/categories.json + one data/<slug>.json per category. */
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import seed from "./seed.json";
 import { commit, configured, readJson, purgeCdn, type Change } from "./github";
 import type { Cats, Hub, Item } from "./types";
@@ -33,6 +33,7 @@ export async function save(prev: Loaded, next: Hub, message: string, drop: strin
   await commit(message, changes, drop.length > 0);
   drop.forEach(purgeCdn);
   revalidateTag("hub", { expire: 0 });
+  revalidatePath("/"); // the home page too, so the next visit already shows the change
 }
 
 /** stored images that no item uses any more after this change */

@@ -83,7 +83,8 @@ async function photo(msg: Msg, hub: Loaded): Promise<Out> {
 
 async function answer(msg: Msg, hub: Loaded, admin: boolean): Promise<Out> {
   const text = (msg.text || "").trim();
-  const a = asked(msg.reply_to_message?.text);
+  // a command always wins over a pending question: /start in reply to "send a title" must not become an item
+  const a = text.startsWith("/") ? null : asked(msg.reply_to_message?.text);
   if (!admin && (msg.photo || (a && a.kind !== "search") || /^\/(add|delete)\b/i.test(text))) return ONLY_ADMIN;
   if (msg.photo) return photo(msg, hub);
   if (a?.kind === "search") return search(hub, text);
