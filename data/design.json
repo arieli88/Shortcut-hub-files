@@ -1,0 +1,1874 @@
+[
+ {
+  "id": 61,
+  "cat": "design",
+  "title": "Aceternity UI",
+  "url": "https://ui.aceternity.com/",
+  "logo": "https://www.google.com/s2/favicons?domain=ui.aceternity.com&sz=64",
+  "body": "אפקטים מרשימים לדפי נחיתה: כרטיסי 3D, ספוטלייט ורקעים מונפשים.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 62,
+  "cat": "design",
+  "title": "Magic UI",
+  "url": "https://magicui.design/",
+  "logo": "https://www.google.com/s2/favicons?domain=magicui.design&sz=64",
+  "body": "150+ קומפוננטות מונפשות חינמיות על Tailwind ו-shadcn.\n★ 23.7K ב-GitHub",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 63,
+  "cat": "design",
+  "title": "React Bits",
+  "url": "https://reactbits.dev/",
+  "logo": "https://www.google.com/s2/favicons?domain=reactbits.dev&sz=64",
+  "body": "הספרייה הפתוחה הגדולה של קומפוננטות React מונפשות: טקסטים, רקעים ו-UI.\n★ 52.9K ב-GitHub",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 64,
+  "cat": "design",
+  "title": "Inspira UI",
+  "url": "https://inspira-ui.com/",
+  "logo": "https://www.google.com/s2/favicons?domain=inspira-ui.com&sz=64",
+  "body": "קומפוננטות מונפשות ל-Vue ו-Nuxt.\n★ 5.1K ב-GitHub",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 65,
+  "cat": "design",
+  "title": "Lightswind",
+  "url": "https://lightswind.com/",
+  "logo": "https://www.google.com/s2/favicons?domain=lightswind.com&sz=64",
+  "body": "קומפוננטות React מונפשות. הכתובת הישנה pro.lightswind.com מתה.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 66,
+  "cat": "design",
+  "title": "Eldora UI",
+  "url": "https://www.eldoraui.site/",
+  "logo": "https://www.google.com/s2/favicons?domain=www.eldoraui.site&sz=64",
+  "body": "קומפוננטות מונפשות חינמיות לגמרי.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 67,
+  "cat": "design",
+  "title": "Cult UI",
+  "url": "https://www.cult-ui.com/",
+  "logo": "https://www.google.com/s2/favicons?domain=www.cult-ui.com&sz=64",
+  "body": "קומפוננטות shadcn עם אופי ובלוקים מוכנים.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 68,
+  "cat": "design",
+  "title": "Animata",
+  "url": "https://animata.design/",
+  "logo": "https://www.google.com/s2/favicons?domain=animata.design&sz=64",
+  "body": "קומפוננטות React מונפשות בקוד פתוח.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 69,
+  "cat": "design",
+  "title": "Animation Svelte",
+  "url": "https://animation-svelte.vercel.app/",
+  "logo": "https://www.google.com/s2/favicons?domain=animation-svelte.vercel.app&sz=64",
+  "body": "קומפוננטות מונפשות ל-Svelte.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 70,
+  "cat": "design",
+  "title": "Uiverse",
+  "url": "https://uiverse.io/elements",
+  "logo": "https://www.google.com/s2/favicons?domain=uiverse.io&sz=64",
+  "body": "אלפי אלמנטים ב-CSS ו-Tailwind: כפתורים, טוגלים, לואדרים.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 71,
+  "cat": "design",
+  "title": "21st.dev",
+  "url": "https://21st.dev/home",
+  "logo": "https://www.google.com/s2/favicons?domain=21st.dev&sz=64",
+  "body": "מאגר קומפוננטות React מהקהילה, עם רישום לסוכני AI.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 72,
+  "cat": "design",
+  "title": "Sera UI",
+  "url": "https://seraui.com/docs/3d-carousel",
+  "logo": "https://www.google.com/s2/favicons?domain=seraui.com&sz=64",
+  "body": "קומפוננטות React, כולל קרוסלת 3D.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 73,
+  "cat": "design",
+  "title": "UI Layouts",
+  "url": "https://www.ui-layouts.com/components/video-masking",
+  "logo": "https://www.google.com/s2/favicons?domain=www.ui-layouts.com&sz=64",
+  "body": "קומפוננטות ואפקטים, למשל מסכת וידאו.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 74,
+  "cat": "design",
+  "title": "Componentry",
+  "url": "https://componentry.dev/docs",
+  "logo": "https://www.google.com/s2/favicons?domain=componentry.dev&sz=64",
+  "body": "ספריית קומפוננטות עם אפקטים כמו מעקב עיניים.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 75,
+  "cat": "design",
+  "title": "VengeanceUI",
+  "url": "https://www.vengenceui.com/components/interactive-book",
+  "logo": "https://www.google.com/s2/favicons?domain=www.vengenceui.com&sz=64",
+  "body": "קומפוננטות אינטראקטיביות, למשל ספר מתדפדף.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 76,
+  "cat": "design",
+  "title": "Web Awesome",
+  "url": "https://webawesome.com/docs/components",
+  "logo": "https://www.google.com/s2/favicons?domain=webawesome.com&sz=64",
+  "body": "Web Components שעובדים בכל פריימוורק.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 77,
+  "cat": "design",
+  "title": "Untitled UI React",
+  "url": "https://www.untitledui.com/react/components/calendars",
+  "logo": "https://www.google.com/s2/favicons?domain=www.untitledui.com&sz=64",
+  "body": "קומפוננטות React מעוצבות היטב: לוחות שנה, טבלאות ועוד.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 78,
+  "cat": "design",
+  "title": "React Aria",
+  "url": "https://react-aria.adobe.com/",
+  "logo": "https://www.google.com/s2/favicons?domain=react-aria.adobe.com&sz=64",
+  "body": "קומפוננטות ו-hooks נגישים של Adobe.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 79,
+  "cat": "design",
+  "title": "Animmaster Lib",
+  "url": "https://animmasterlib.dev/",
+  "logo": "https://www.google.com/s2/favicons?domain=animmasterlib.dev&sz=64",
+  "body": "300 קומפוננטות מונפשות ברמת פרו.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 80,
+  "cat": "design",
+  "title": "page-mascot",
+  "url": "https://koboyo.com/page-mascot",
+  "logo": "https://www.google.com/s2/favicons?domain=koboyo.com&sz=64",
+  "body": "דמות קטנה שיושבת בראש הדף.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 81,
+  "cat": "design",
+  "title": "React Image Gallery",
+  "url": "https://linxtion.com/demo/react-image-gallery/",
+  "logo": "https://www.google.com/s2/favicons?domain=linxtion.com&sz=64",
+  "body": "גלריית תמונות רספונסיבית עם תמונות ממוזערות.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 82,
+  "cat": "design",
+  "title": "FreeFrontend",
+  "url": "https://freefrontend.com/",
+  "logo": "https://www.google.com/s2/favicons?domain=freefrontend.com&sz=64",
+  "body": "אוסף ענק של דוגמאות CSS ו-JS חינמיות.",
+  "tags": [
+   "קומפוננטות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 83,
+  "cat": "design",
+  "title": "shadcn/ui",
+  "url": "https://ui.shadcn.com",
+  "logo": "https://www.google.com/s2/favicons?domain=ui.shadcn.com&sz=64",
+  "body": "הבסיס של רוב הספריות כאן. קומפוננטות נגישות שהקוד שלהן אצלך.\n★ 129K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 84,
+  "cat": "design",
+  "title": "Motion Primitives",
+  "url": "https://motion-primitives.com",
+  "logo": "https://www.google.com/s2/favicons?domain=motion-primitives.com&sz=64",
+  "body": "ערכת UI מונפשת בקוד פתוח, נקייה ומאופקת.\n★ 7.1K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 85,
+  "cat": "design",
+  "title": "Origin UI",
+  "url": "https://coss.com/origin",
+  "logo": "https://www.google.com/s2/favicons?domain=coss.com&sz=64",
+  "body": "מאות קומפוננטות shadcn פשוטות ומוכנות להעתקה.",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 86,
+  "cat": "design",
+  "title": "Animate UI",
+  "url": "https://animate-ui.com",
+  "logo": "https://www.google.com/s2/favicons?domain=animate-ui.com&sz=64",
+  "body": "קומפוננטות shadcn עם Motion מובנה.",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 87,
+  "cat": "design",
+  "title": "Kokonut UI",
+  "url": "https://kokonutui.com",
+  "logo": "https://www.google.com/s2/favicons?domain=kokonutui.com&sz=64",
+  "body": "100+ קומפוננטות, הרבה מהן לממשקי צ'אט ו-AI.\n★ 2.4K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 88,
+  "cat": "design",
+  "title": "Skiper UI",
+  "url": "https://skiper-ui.com",
+  "logo": "https://www.google.com/s2/favicons?domain=skiper-ui.com&sz=64",
+  "body": "קומפוננטות מונפשות יצירתיות ולא שגרתיות.",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 89,
+  "cat": "design",
+  "title": "Hover.dev",
+  "url": "https://www.hover.dev",
+  "logo": "https://www.google.com/s2/favicons?domain=www.hover.dev&sz=64",
+  "body": "קומפוננטות React מונפשות ל-Tailwind ו-Motion.",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 90,
+  "cat": "design",
+  "title": "shadcnblocks",
+  "url": "https://www.shadcnblocks.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.shadcnblocks.com&sz=64",
+  "body": "מאות בלוקים מוכנים לדפי נחיתה ב-shadcn.",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 91,
+  "cat": "design",
+  "title": "shadcn/studio",
+  "url": "https://shadcnstudio.com",
+  "logo": "https://www.google.com/s2/favicons?domain=shadcnstudio.com&sz=64",
+  "body": "בלוקים, תבניות ועורך ערכות נושא ל-shadcn.",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 92,
+  "cat": "design",
+  "title": "HeroUI",
+  "url": "https://heroui.com",
+  "logo": "https://www.google.com/s2/favicons?domain=heroui.com&sz=64",
+  "body": "ספריית React מלאה ויפה (לשעבר NextUI).\n★ 31.3K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 93,
+  "cat": "design",
+  "title": "Mantine",
+  "url": "https://mantine.dev",
+  "logo": "https://www.google.com/s2/favicons?domain=mantine.dev&sz=64",
+  "body": "ספריית React מלאה עם 100+ קומפוננטות ו-hooks.\n★ 32K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 94,
+  "cat": "design",
+  "title": "Radix Primitives",
+  "url": "https://www.radix-ui.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.radix-ui.com&sz=64",
+  "body": "קומפוננטות בלי עיצוב ועם נגישות מלאה. shadcn בנוי עליהן.\n★ 19.6K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 95,
+  "cat": "design",
+  "title": "Ark UI",
+  "url": "https://ark-ui.com",
+  "logo": "https://www.google.com/s2/favicons?domain=ark-ui.com&sz=64",
+  "body": "קומפוננטות נגישות בלי עיצוב ל-React, Vue ו-Solid.\n★ 5.5K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 96,
+  "cat": "design",
+  "title": "Sonner",
+  "url": "https://sonner.emilkowal.ski",
+  "logo": "https://www.google.com/s2/favicons?domain=sonner.emilkowal.ski&sz=64",
+  "body": "הודעות toast ל-React. הכי מלוטש שיש.\n★ 13.3K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 97,
+  "cat": "design",
+  "title": "Vaul",
+  "url": "https://vaul.emilkowal.ski",
+  "logo": "https://www.google.com/s2/favicons?domain=vaul.emilkowal.ski&sz=64",
+  "body": "מגירה (drawer) ל-React שמרגישה כמו אפליקציה.\n★ 8.8K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 98,
+  "cat": "design",
+  "title": "Tremor",
+  "url": "https://tremor.so",
+  "logo": "https://www.google.com/s2/favicons?domain=tremor.so&sz=64",
+  "body": "קומפוננטות לדשבורדים וגרפים.\n★ 3.7K ב-GitHub",
+  "tags": [
+   "קומפוננטות"
+  ]
+ },
+ {
+  "id": 99,
+  "cat": "design",
+  "title": "UI UX Pro Max",
+  "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקיל שנותן לסוכן ידע בעיצוב: סגנונות, פלטות, פונטים וכללי UX.\n★ 156K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 100,
+  "cat": "design",
+  "title": "Taste Skill",
+  "url": "https://github.com/Leonxlnx/taste-skill",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקילים נגד AI slop: כיוון אמנותי, תמונות רפרנס ובדיקה בדפדפן.\n★ 123K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 101,
+  "cat": "design",
+  "title": "Impeccable",
+  "url": "https://impeccable.style",
+  "logo": "https://www.google.com/s2/favicons?domain=impeccable.style&sz=64",
+  "body": "אוצר מילים לעיצוב לסוכן: פקודות ללטש, להעז ולבקר עיצוב.\n★ 119K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 102,
+  "cat": "design",
+  "title": "No AI Slop",
+  "url": "https://github.com/petergyang/no-ai-slop",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "מסיר 20+ דפוסי AI slop מטקסט, כמו \"זה לא X, זה Y\". מתאים לטקסטים באתר.\n★ 13.9K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 103,
+  "cat": "design",
+  "title": "Awesome DESIGN.md",
+  "url": "https://github.com/VoltAgent/awesome-design-md",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "קובצי DESIGN.md של מותגים מוכרים. שמים אחד בפרויקט והסוכן מעצב בסגנון שלו.\n★ 130K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 104,
+  "cat": "design",
+  "title": "Diagram Design",
+  "url": "https://github.com/cathrynlavery/diagram-design",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקיל לדיאגרמות מעוצבות: 52 סוגים ב-HTML.\n★ 74.9K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 105,
+  "cat": "design",
+  "title": "Hallmark",
+  "url": "https://github.com/Nutlope/hallmark",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקיל נגד AI slop בעיצוב, ל-Claude Code, Cursor ו-Codex.\n★ 62.5K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 106,
+  "cat": "design",
+  "title": "Unslop",
+  "url": "https://github.com/heydamir/unslop",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "הופך UI שנראה \"vibe-coded\" לממשק מעוצב.\n★ 23.1K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 107,
+  "cat": "design",
+  "title": "Stitch Skills",
+  "url": "https://github.com/google-labs-code/stitch-skills",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקילים של Google לעבודה עם Stitch MCP.\n★ 13.9K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 108,
+  "cat": "design",
+  "title": "Awesome Claude Design",
+  "url": "https://github.com/VoltAgent/awesome-claude-design",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "68 מערכות עיצוב מוכנות בפורמט DESIGN.md.\n★ 4.7K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 109,
+  "cat": "design",
+  "title": "Oil UI",
+  "url": "https://github.com/oil-oil/oil-ui",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקיל שמציע כמה כיווני עיצוב שונים ומשווה ביניהם.\n★ 4.1K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 110,
+  "cat": "design",
+  "title": "Apple Design Skill",
+  "url": "https://github.com/dickwu/apple-design-skill",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סוקר UI לפי הנחיות העיצוב של Apple.\n★ 4K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 111,
+  "cat": "design",
+  "title": "Awesome Design Skills",
+  "url": "https://github.com/bergside/awesome-design-skills",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "רשימה של 67 קובצי DESIGN.md ו-SKILL.md לעיצוב.\n★ 3.8K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 112,
+  "cat": "design",
+  "title": "UX/UI Agent Skills",
+  "url": "https://github.com/plugin87/ux-ui-agent-skills",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקילים למערכת עיצוב: tokens, נגישות WCAG 2.2 ועוד.\n★ 3.2K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 113,
+  "cat": "design",
+  "title": "Material 3 Skill",
+  "url": "https://github.com/hamen/material-3-skill",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקיל ל-Material Design 3: קומפוננטות ו-tokens.\n★ 1.6K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 114,
+  "cat": "design",
+  "title": "Frontend Design Toolkit",
+  "url": "https://github.com/wilwaldon/Claude-Code-Frontend-Design-Toolkit",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "אוסף של כל מה שמשפר את העיצוב של Claude Code.\n★ 1.4K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 115,
+  "cat": "design",
+  "title": "Superdesign Skill",
+  "url": "https://github.com/superdesigndev/superdesign-skill",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקיל עיצוב שהופך UI גנרי לממשק מלוטש.\n★ 1.1K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 116,
+  "cat": "design",
+  "title": "Genjutsu",
+  "url": "https://github.com/AThevon/genjutsu",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקילים לתנועה, מיקרו-אינטראקציות ועיצוב.\n★ 903 ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 117,
+  "cat": "design",
+  "title": "No AI Design Slop (MengTo)",
+  "url": "https://github.com/MengTo/Skills",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקילים לעיצוב מ-MengTo, כולל no-ai-design-slop.\n★ 8.5K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 118,
+  "cat": "design",
+  "title": "Anthropic Skills",
+  "url": "https://github.com/anthropics/skills",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "הסקילים הרשמיים של Anthropic, כולל frontend-design.\n★ 202K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 119,
+  "cat": "design",
+  "title": "Vercel Agent Skills",
+  "url": "https://github.com/vercel-labs/agent-skills",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "סקילים רשמיים של Vercel ל-React, Next.js ועיצוב.\n★ 35.1K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 120,
+  "cat": "design",
+  "title": "21st.dev Magic MCP",
+  "url": "https://github.com/21st-dev/magic-mcp",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "MCP שמחפש ומייצר קומפוננטות React מתוך 10,000+ בתוך Claude Code ו-Cursor.\n★ 6.7K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 121,
+  "cat": "design",
+  "title": "Framelink Figma MCP",
+  "url": "https://github.com/GLips/Figma-Context-MCP",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "MCP שנותן לסוכן את מבנה העיצוב מ-Figma.\n★ 16.3K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 122,
+  "cat": "design",
+  "title": "Figma Dev Mode MCP",
+  "url": "https://help.figma.com/hc/en-us/articles/32132100833559",
+  "logo": "https://www.google.com/s2/favicons?domain=help.figma.com&sz=64",
+  "body": "ה-MCP הרשמי של Figma: משתנים, קומפוננטות וקוד מהעיצוב.",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 123,
+  "cat": "design",
+  "title": "shadcn MCP",
+  "url": "https://ui.shadcn.com/docs/mcp",
+  "logo": "https://www.google.com/s2/favicons?domain=ui.shadcn.com&sz=64",
+  "body": "ה-MCP הרשמי של shadcn: חיפוש והתקנה של קומפוננטות מכל registry.",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 124,
+  "cat": "design",
+  "title": "shadcn-ui MCP Server",
+  "url": "https://github.com/Jpisnice/shadcn-ui-mcp-server",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "MCP קהילתי עם תיעוד, דוגמאות ובלוקים של shadcn.\n★ 3.1K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 125,
+  "cat": "design",
+  "title": "Magic UI MCP",
+  "url": "https://github.com/magicuidesign/mcp",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "MCP לחיפוש והתקנה של קומפוננטות Magic UI.\n★ 232 ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 126,
+  "cat": "design",
+  "title": "Chrome DevTools MCP",
+  "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "הסוכן פותח את האתר ב-Chrome, בודק ביצועים ומתקן.\n★ 59.7K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 127,
+  "cat": "design",
+  "title": "Playwright MCP",
+  "url": "https://github.com/microsoft/playwright-mcp",
+  "logo": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "body": "הסוכן מפעיל דפדפן, לוחץ ומצלם מסך כדי לבדוק את העיצוב.\n★ 40.3K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 128,
+  "cat": "design",
+  "title": "Context7",
+  "url": "https://context7.com",
+  "logo": "https://www.google.com/s2/favicons?domain=context7.com&sz=64",
+  "body": "תיעוד עדכני של ספריות לסוכן, כדי שלא ימציא API.\n★ 65.6K ב-GitHub",
+  "tags": [
+   "AI"
+  ]
+ },
+ {
+  "id": 129,
+  "cat": "design",
+  "title": "Motion",
+  "url": "https://motion.dev",
+  "logo": "https://www.google.com/s2/favicons?domain=motion.dev&sz=64",
+  "body": "ספריית האנימציה הפופולרית ל-React ו-JS (לשעבר Framer Motion).\n★ 35.7K ב-GitHub",
+  "tags": [
+   "אנימציה"
+  ]
+ },
+ {
+  "id": 130,
+  "cat": "design",
+  "title": "GSAP Demo Hub",
+  "url": "https://demos.gsap.com/",
+  "logo": "https://www.google.com/s2/favicons?domain=demos.gsap.com&sz=64",
+  "body": "דמואים של GSAP לגלילה, טקסט ותנועה.\n★ 31.4K ב-GitHub",
+  "tags": [
+   "אנימציה",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 131,
+  "cat": "design",
+  "title": "Anime.js",
+  "url": "https://animejs.com/documentation/draggable/draggable-axes-parameters/x",
+  "logo": "https://www.google.com/s2/favicons?domain=animejs.com&sz=64",
+  "body": "מנוע אנימציה ל-JS. הקישור מוביל לתיעוד של Draggable.\n★ 75.2K ב-GitHub",
+  "tags": [
+   "אנימציה",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 132,
+  "cat": "design",
+  "title": "Jitter",
+  "url": "https://jitter.video/file/?id=gSGTByLoGAm2FCTECTTsrD6d",
+  "logo": "https://www.google.com/s2/favicons?domain=jitter.video&sz=64",
+  "body": "עורך אנימציות בדפדפן. הקישור: מוקאפ אייפון מונפש.",
+  "tags": [
+   "אנימציה",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 133,
+  "cat": "design",
+  "title": "LottieFiles",
+  "url": "https://lottiefiles.com/tools/video-to-lottie",
+  "logo": "https://www.google.com/s2/favicons?domain=lottiefiles.com&sz=64",
+  "body": "אנימציות Lottie חינמיות והמרת וידאו ל-Lottie.",
+  "tags": [
+   "אנימציה",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 134,
+  "cat": "design",
+  "title": "Lottiefyr",
+  "url": "https://lottiefyr.com/",
+  "logo": "https://www.google.com/s2/favicons?domain=lottiefyr.com&sz=64",
+  "body": "המרת GIF ו-MP4 ל-Lottie בלי הרשמה.",
+  "tags": [
+   "אנימציה",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 135,
+  "cat": "design",
+  "title": "Rive",
+  "url": "https://rive.app",
+  "logo": "https://www.google.com/s2/favicons?domain=rive.app&sz=64",
+  "body": "אנימציות אינטראקטיביות עם state machine.",
+  "tags": [
+   "אנימציה"
+  ]
+ },
+ {
+  "id": 136,
+  "cat": "design",
+  "title": "Spline",
+  "url": "https://spline.design",
+  "logo": "https://www.google.com/s2/favicons?domain=spline.design&sz=64",
+  "body": "עיצוב 3D בדפדפן והטמעה באתר.",
+  "tags": [
+   "אנימציה"
+  ]
+ },
+ {
+  "id": 137,
+  "cat": "design",
+  "title": "Unicorn Studio",
+  "url": "https://www.unicorn.studio",
+  "logo": "https://www.google.com/s2/favicons?domain=www.unicorn.studio&sz=64",
+  "body": "אפקטי WebGL ושיידרים בלי קוד.",
+  "tags": [
+   "אנימציה"
+  ]
+ },
+ {
+  "id": 138,
+  "cat": "design",
+  "title": "ShaderGradient",
+  "url": "https://shadergradient.co",
+  "logo": "https://www.google.com/s2/favicons?domain=shadergradient.co&sz=64",
+  "body": "רקעי גרדיאנט מונפשים בתלת-ממד.",
+  "tags": [
+   "אנימציה"
+  ]
+ },
+ {
+  "id": 139,
+  "cat": "design",
+  "title": "Refero Styles",
+  "url": "https://styles.refero.design/",
+  "logo": "https://www.google.com/s2/favicons?domain=styles.refero.design&sz=64",
+  "body": "ספריית סגנונות עיצוב מאתרים אמיתיים.",
+  "tags": [
+   "השראה",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 140,
+  "cat": "design",
+  "title": "Ravenlab",
+  "url": "https://ravenlab.tech/",
+  "logo": "https://www.google.com/s2/favicons?domain=ravenlab.tech&sz=64",
+  "body": "תיק עבודות של מפתח, דוגמה לאתר אישי חזק.",
+  "tags": [
+   "השראה",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 141,
+  "cat": "design",
+  "title": "Refero",
+  "url": "https://refero.design",
+  "logo": "https://www.google.com/s2/favicons?domain=refero.design&sz=64",
+  "body": "מאות אלפי מסכים אמיתיים, עם חיפוש לפי דפוס.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 142,
+  "cat": "design",
+  "title": "Mobbin",
+  "url": "https://mobbin.com",
+  "logo": "https://www.google.com/s2/favicons?domain=mobbin.com&sz=64",
+  "body": "מסכים וזרימות מאפליקציות מובילות.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 143,
+  "cat": "design",
+  "title": "Godly",
+  "url": "https://godly.website",
+  "logo": "https://www.google.com/s2/favicons?domain=godly.website&sz=64",
+  "body": "אתרים מרשימים עם תצוגה מונפשת.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 144,
+  "cat": "design",
+  "title": "Awwwards",
+  "url": "https://www.awwwards.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.awwwards.com&sz=64",
+  "body": "האתרים הכי טובים בעולם, עם ציונים.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 145,
+  "cat": "design",
+  "title": "Land-book",
+  "url": "https://land-book.com",
+  "logo": "https://www.google.com/s2/favicons?domain=land-book.com&sz=64",
+  "body": "גלריה של דפי נחיתה לפי קטגוריה.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 146,
+  "cat": "design",
+  "title": "Lapa Ninja",
+  "url": "https://www.lapa.ninja",
+  "logo": "https://www.google.com/s2/favicons?domain=www.lapa.ninja&sz=64",
+  "body": "אלפי דפי נחיתה ומשאבים חינמיים.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 147,
+  "cat": "design",
+  "title": "One Page Love",
+  "url": "https://onepagelove.com",
+  "logo": "https://www.google.com/s2/favicons?domain=onepagelove.com&sz=64",
+  "body": "אתרים של עמוד אחד ותבניות.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 148,
+  "cat": "design",
+  "title": "SiteInspire",
+  "url": "https://www.siteinspire.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.siteinspire.com&sz=64",
+  "body": "אתרים נבחרים לפי סגנון ונושא.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 149,
+  "cat": "design",
+  "title": "Design Spells",
+  "url": "https://www.designspells.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.designspells.com&sz=64",
+  "body": "פרטים קטנים ומפתיעים שעושים את ההבדל.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 150,
+  "cat": "design",
+  "title": "Figma Community",
+  "url": "https://www.figma.com/community",
+  "logo": "https://www.google.com/s2/favicons?domain=www.figma.com&sz=64",
+  "body": "קבצי Figma, ערכות UI ופלאגינים בחינם.",
+  "tags": [
+   "השראה"
+  ]
+ },
+ {
+  "id": 151,
+  "cat": "design",
+  "title": "Google Fonts",
+  "url": "https://fonts.google.com",
+  "logo": "https://www.google.com/s2/favicons?domain=fonts.google.com&sz=64",
+  "body": "הפונטים החינמיים, כולל עברית.",
+  "tags": [
+   "טיפוגרפיה"
+  ]
+ },
+ {
+  "id": 152,
+  "cat": "design",
+  "title": "Fontshare",
+  "url": "https://www.fontshare.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.fontshare.com&sz=64",
+  "body": "פונטים איכותיים בחינם לשימוש מסחרי.",
+  "tags": [
+   "טיפוגרפיה"
+  ]
+ },
+ {
+  "id": 153,
+  "cat": "design",
+  "title": "Fontpair",
+  "url": "https://fontpair.co",
+  "logo": "https://www.google.com/s2/favicons?domain=fontpair.co&sz=64",
+  "body": "צמדי פונטים שעובדים טוב יחד.",
+  "tags": [
+   "טיפוגרפיה"
+  ]
+ },
+ {
+  "id": 154,
+  "cat": "design",
+  "title": "Typescale",
+  "url": "https://typescale.com",
+  "logo": "https://www.google.com/s2/favicons?domain=typescale.com&sz=64",
+  "body": "מחשבון סקאלה טיפוגרפית.",
+  "tags": [
+   "טיפוגרפיה"
+  ]
+ },
+ {
+  "id": 155,
+  "cat": "design",
+  "title": "Realtime Colors",
+  "url": "https://www.realtimecolors.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.realtimecolors.com&sz=64",
+  "body": "רואים פלטה על אתר אמיתי לפני שבוחרים.",
+  "tags": [
+   "טיפוגרפיה"
+  ]
+ },
+ {
+  "id": 156,
+  "cat": "design",
+  "title": "UI Colors",
+  "url": "https://uicolors.app",
+  "logo": "https://www.google.com/s2/favicons?domain=uicolors.app&sz=64",
+  "body": "מייצר סקאלת Tailwind מלאה מצבע אחד.",
+  "tags": [
+   "טיפוגרפיה"
+  ]
+ },
+ {
+  "id": 157,
+  "cat": "design",
+  "title": "Coolors",
+  "url": "https://coolors.co",
+  "logo": "https://www.google.com/s2/favicons?domain=coolors.co&sz=64",
+  "body": "מחולל פלטות מהיר.",
+  "tags": [
+   "טיפוגרפיה"
+  ]
+ },
+ {
+  "id": 158,
+  "cat": "design",
+  "title": "Huemint",
+  "url": "https://huemint.com",
+  "logo": "https://www.google.com/s2/favicons?domain=huemint.com&sz=64",
+  "body": "פלטות שנוצרות ב-ML ומוצגות על מוקאפים.",
+  "tags": [
+   "טיפוגרפיה"
+  ]
+ },
+ {
+  "id": 159,
+  "cat": "design",
+  "title": "CSS Gradient",
+  "url": "https://www.cssgradient.io",
+  "logo": "https://www.google.com/s2/favicons?domain=www.cssgradient.io&sz=64",
+  "body": "מחולל גרדיאנטים ב-CSS.",
+  "tags": [
+   "טיפוגרפיה"
+  ]
+ },
+ {
+  "id": 160,
+  "cat": "design",
+  "title": "Lucide",
+  "url": "https://lucide.dev",
+  "logo": "https://www.google.com/s2/favicons?domain=lucide.dev&sz=64",
+  "body": "אייקונים עקביים בקוד פתוח. ברירת המחדל של shadcn.\n★ 26.1K ב-GitHub",
+  "tags": [
+   "אייקונים"
+  ]
+ },
+ {
+  "id": 161,
+  "cat": "design",
+  "title": "Heroicons",
+  "url": "https://heroicons.com",
+  "logo": "https://www.google.com/s2/favicons?domain=heroicons.com&sz=64",
+  "body": "אייקוני SVG של יוצרי Tailwind.\n★ 23.9K ב-GitHub",
+  "tags": [
+   "אייקונים"
+  ]
+ },
+ {
+  "id": 162,
+  "cat": "design",
+  "title": "Phosphor Icons",
+  "url": "https://phosphoricons.com",
+  "logo": "https://www.google.com/s2/favicons?domain=phosphoricons.com&sz=64",
+  "body": "סט אייקונים גמיש עם 6 משקלים.",
+  "tags": [
+   "אייקונים"
+  ]
+ },
+ {
+  "id": 163,
+  "cat": "design",
+  "title": "Icônes",
+  "url": "https://icones.js.org",
+  "logo": "https://www.google.com/s2/favicons?domain=icones.js.org&sz=64",
+  "body": "חיפוש אחד בכל סטי האייקונים של Iconify.",
+  "tags": [
+   "אייקונים"
+  ]
+ },
+ {
+  "id": 164,
+  "cat": "design",
+  "title": "SVG Repo",
+  "url": "https://www.svgrepo.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.svgrepo.com&sz=64",
+  "body": "מאות אלפי SVG חינמיים.",
+  "tags": [
+   "אייקונים"
+  ]
+ },
+ {
+  "id": 165,
+  "cat": "design",
+  "title": "Haikei",
+  "url": "https://haikei.app",
+  "logo": "https://www.google.com/s2/favicons?domain=haikei.app&sz=64",
+  "body": "מחולל רקעי SVG: גלים, כתמים ושכבות.",
+  "tags": [
+   "אייקונים"
+  ]
+ },
+ {
+  "id": 166,
+  "cat": "design",
+  "title": "fffuel",
+  "url": "https://fffuel.co",
+  "logo": "https://www.google.com/s2/favicons?domain=fffuel.co&sz=64",
+  "body": "עשרות מחוללי SVG: רעש, טקסטורות ודפוסים.",
+  "tags": [
+   "אייקונים"
+  ]
+ },
+ {
+  "id": 167,
+  "cat": "design",
+  "title": "PageSpeed Insights",
+  "url": "https://pagespeed.web.dev/",
+  "logo": "https://www.google.com/s2/favicons?domain=pagespeed.web.dev&sz=64",
+  "body": "בדיקת מהירות וביצועים של Google.",
+  "tags": [
+   "כלי-עיצוב",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 168,
+  "cat": "design",
+  "title": "XConvert GIF",
+  "url": "https://www.xconvert.com/compress-gif",
+  "logo": "https://www.google.com/s2/favicons?domain=www.xconvert.com&sz=64",
+  "body": "דחיסת GIF אונליין.",
+  "tags": [
+   "כלי-עיצוב",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 169,
+  "cat": "design",
+  "title": "Cloudinary",
+  "url": "https://cloudinary.com/pricing",
+  "logo": "https://www.google.com/s2/favicons?domain=cloudinary.com&sz=64",
+  "body": "אחסון ואופטימיזציה של תמונות ווידאו.",
+  "tags": [
+   "כלי-עיצוב",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 170,
+  "cat": "design",
+  "title": "תמונות מ-Google Drive",
+  "url": "https://scatteringclouds.com/how-to-host-images-using-google-drive/",
+  "logo": "https://www.google.com/s2/favicons?domain=scatteringclouds.com&sz=64",
+  "body": "מדריך לאחסון תמונות ב-Drive וקבלת קישור ישיר.",
+  "tags": [
+   "כלי-עיצוב",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 171,
+  "cat": "design",
+  "title": "tweakcn",
+  "url": "https://tweakcn.com",
+  "logo": "https://www.google.com/s2/favicons?domain=tweakcn.com&sz=64",
+  "body": "עורך ויזואלי לערכות נושא של shadcn.",
+  "tags": [
+   "כלי-עיצוב"
+  ]
+ },
+ {
+  "id": 172,
+  "cat": "design",
+  "title": "Toools.design",
+  "url": "https://www.toools.design",
+  "logo": "https://www.google.com/s2/favicons?domain=www.toools.design&sz=64",
+  "body": "מאגר ענק של כלים למעצבים.",
+  "tags": [
+   "כלי-עיצוב"
+  ]
+ },
+ {
+  "id": 173,
+  "cat": "design",
+  "title": "Responsively",
+  "url": "https://responsively.app",
+  "logo": "https://www.google.com/s2/favicons?domain=responsively.app&sz=64",
+  "body": "דפדפן שמראה את האתר בכמה מכשירים במקביל. חינם.",
+  "tags": [
+   "כלי-עיצוב"
+  ]
+ },
+ {
+  "id": 174,
+  "cat": "design",
+  "title": "Polypane",
+  "url": "https://polypane.app",
+  "logo": "https://www.google.com/s2/favicons?domain=polypane.app&sz=64",
+  "body": "דפדפן למפתחים עם בדיקות נגישות ו-SEO מובנות.",
+  "tags": [
+   "כלי-עיצוב"
+  ]
+ },
+ {
+  "id": 175,
+  "cat": "design",
+  "title": "Wakamai Fondue",
+  "url": "https://wakamaifondue.com",
+  "logo": "https://www.google.com/s2/favicons?domain=wakamaifondue.com&sz=64",
+  "body": "גוררים פונט ורואים מה הוא יודע לעשות.",
+  "tags": [
+   "כלי-עיצוב"
+  ]
+ },
+ {
+  "id": 176,
+  "cat": "design",
+  "title": "MDN",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+  "logo": "https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=64",
+  "body": "התיעוד הרשמי של CSS, HTML ו-JS.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 177,
+  "cat": "design",
+  "title": "web.dev Learn",
+  "url": "https://web.dev/learn",
+  "logo": "https://www.google.com/s2/favicons?domain=web.dev&sz=64",
+  "body": "קורסים חינמיים של Google: CSS, נגישות, ביצועים ועיצוב.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 178,
+  "cat": "design",
+  "title": "Can I use",
+  "url": "https://caniuse.com",
+  "logo": "https://www.google.com/s2/favicons?domain=caniuse.com&sz=64",
+  "body": "בודקים אם דפדפנים תומכים בפיצ'ר לפני שמשתמשים בו.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 179,
+  "cat": "design",
+  "title": "Baseline",
+  "url": "https://web.dev/baseline",
+  "logo": "https://www.google.com/s2/favicons?domain=web.dev&sz=64",
+  "body": "איזה פיצ'רים כבר עובדים בכל הדפדפנים.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 180,
+  "cat": "design",
+  "title": "Modern CSS",
+  "url": "https://modern-css.com/whats-new/",
+  "logo": "https://www.google.com/s2/favicons?domain=modern-css.com&sz=64",
+  "body": "ציר זמן של פיצ'רים חדשים ב-CSS לפי שנה.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 181,
+  "cat": "design",
+  "title": "Josh W. Comeau",
+  "url": "https://www.joshwcomeau.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.joshwcomeau.com&sz=64",
+  "body": "המדריכים הכי ברורים ל-CSS ואנימציה.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 182,
+  "cat": "design",
+  "title": "Ahmad Shadeed",
+  "url": "https://ishadeed.com",
+  "logo": "https://www.google.com/s2/favicons?domain=ishadeed.com&sz=64",
+  "body": "מאמרים מעמיקים על CSS ולייאאוט, כולל RTL.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 183,
+  "cat": "design",
+  "title": "RTL Styling",
+  "url": "https://rtlstyling.com",
+  "logo": "https://www.google.com/s2/favicons?domain=rtlstyling.com&sz=64",
+  "body": "המדריך המלא לעיצוב אתרים מימין לשמאל.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 184,
+  "cat": "design",
+  "title": "Defensive CSS",
+  "url": "https://defensivecss.dev",
+  "logo": "https://www.google.com/s2/favicons?domain=defensivecss.dev&sz=64",
+  "body": "טריקים שמונעים שבירה כשהתוכן משתנה.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 185,
+  "cat": "design",
+  "title": "Every Layout",
+  "url": "https://every-layout.dev",
+  "logo": "https://www.google.com/s2/favicons?domain=every-layout.dev&sz=64",
+  "body": "לייאאוטים רספונסיביים בלי media queries.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 186,
+  "cat": "design",
+  "title": "Utopia",
+  "url": "https://utopia.fyi",
+  "logo": "https://www.google.com/s2/favicons?domain=utopia.fyi&sz=64",
+  "body": "מחשבון לטיפוגרפיה ורווחים נזילים עם clamp().",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 187,
+  "cat": "design",
+  "title": "Open Props",
+  "url": "https://open-props.style",
+  "logo": "https://www.google.com/s2/favicons?domain=open-props.style&sz=64",
+  "body": "משתני CSS מוכנים: צבעים, צללים, אנימציות.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 188,
+  "cat": "design",
+  "title": "Smooth Shadows",
+  "url": "https://shadows.brumm.af",
+  "logo": "https://www.google.com/s2/favicons?domain=shadows.brumm.af&sz=64",
+  "body": "מחולל צללים רכים ושכבתיים.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 189,
+  "cat": "design",
+  "title": "Easings",
+  "url": "https://easings.net",
+  "logo": "https://www.google.com/s2/favicons?domain=easings.net&sz=64",
+  "body": "מדריך ויזואלי לעקומות תנועה.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 190,
+  "cat": "design",
+  "title": "cubic-bezier",
+  "url": "https://cubic-bezier.com",
+  "logo": "https://www.google.com/s2/favicons?domain=cubic-bezier.com&sz=64",
+  "body": "בונים עקומת תנועה ומשווים.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 191,
+  "cat": "design",
+  "title": "View Transitions",
+  "url": "https://developer.chrome.com/docs/web-platform/view-transitions",
+  "logo": "https://www.google.com/s2/favicons?domain=developer.chrome.com&sz=64",
+  "body": "המדריך הרשמי למעברים חלקים בין מצבים ודפים.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 192,
+  "cat": "design",
+  "title": "Scroll-driven Animations",
+  "url": "https://scroll-driven-animations.style",
+  "logo": "https://www.google.com/s2/favicons?domain=scroll-driven-animations.style&sz=64",
+  "body": "דמואים של אנימציות גלילה ב-CSS בלבד.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 193,
+  "cat": "design",
+  "title": "Smashing Magazine",
+  "url": "https://www.smashingmagazine.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.smashingmagazine.com&sz=64",
+  "body": "מגזין מקצועי לעיצוב, UX ופרונטאנד.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 194,
+  "cat": "design",
+  "title": "CSS-Tricks",
+  "url": "https://css-tricks.com",
+  "logo": "https://www.google.com/s2/favicons?domain=css-tricks.com&sz=64",
+  "body": "מדריכים ומדריכי Flexbox ו-Grid המפורסמים.",
+  "tags": [
+   "CSS"
+  ]
+ },
+ {
+  "id": 195,
+  "cat": "design",
+  "title": "A11y Project Checklist",
+  "url": "https://www.a11yproject.com/checklist/",
+  "logo": "https://www.google.com/s2/favicons?domain=www.a11yproject.com&sz=64",
+  "body": "צ'קליסט נגישות פשוט לפי WCAG.",
+  "tags": [
+   "נגישות"
+  ]
+ },
+ {
+  "id": 196,
+  "cat": "design",
+  "title": "WebAIM Contrast",
+  "url": "https://webaim.org/resources/contrastchecker/",
+  "logo": "https://www.google.com/s2/favicons?domain=webaim.org&sz=64",
+  "body": "בודקים ניגודיות בין טקסט לרקע.",
+  "tags": [
+   "נגישות"
+  ]
+ },
+ {
+  "id": 197,
+  "cat": "design",
+  "title": "APCA Contrast",
+  "url": "https://www.apcacontrast.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.apcacontrast.com&sz=64",
+  "body": "בדיקת ניגודיות מדויקת יותר, לפי התקן הבא.",
+  "tags": [
+   "נגישות"
+  ]
+ },
+ {
+  "id": 198,
+  "cat": "design",
+  "title": "WAVE",
+  "url": "https://wave.webaim.org",
+  "logo": "https://www.google.com/s2/favicons?domain=wave.webaim.org&sz=64",
+  "body": "סורק נגישות: מדביקים כתובת ומקבלים דוח.",
+  "tags": [
+   "נגישות"
+  ]
+ },
+ {
+  "id": 199,
+  "cat": "design",
+  "title": "axe DevTools",
+  "url": "https://www.deque.com/axe/devtools/",
+  "logo": "https://www.google.com/s2/favicons?domain=www.deque.com&sz=64",
+  "body": "תוסף לדפדפן שמוצא בעיות נגישות.",
+  "tags": [
+   "נגישות"
+  ]
+ },
+ {
+  "id": 200,
+  "cat": "design",
+  "title": "Inclusive Components",
+  "url": "https://inclusive-components.design",
+  "logo": "https://www.google.com/s2/favicons?domain=inclusive-components.design&sz=64",
+  "body": "איך בונים קומפוננטות נפוצות נגישות.",
+  "tags": [
+   "נגישות"
+  ]
+ },
+ {
+  "id": 201,
+  "cat": "design",
+  "title": "Core Web Vitals",
+  "url": "https://web.dev/articles/vitals",
+  "logo": "https://www.google.com/s2/favicons?domain=web.dev&sz=64",
+  "body": "שלושת המדדים של גוגל: מהירות, תגובה ויציבות.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 202,
+  "cat": "design",
+  "title": "Lighthouse",
+  "url": "https://developer.chrome.com/docs/lighthouse/overview",
+  "logo": "https://www.google.com/s2/favicons?domain=developer.chrome.com&sz=64",
+  "body": "בדיקת ביצועים, נגישות ו-SEO מתוך Chrome.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 203,
+  "cat": "design",
+  "title": "WebPageTest",
+  "url": "https://www.webpagetest.org",
+  "logo": "https://www.google.com/s2/favicons?domain=www.webpagetest.org&sz=64",
+  "body": "בדיקת מהירות מפורטת ממקומות ומכשירים שונים.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 204,
+  "cat": "design",
+  "title": "Squoosh",
+  "url": "https://squoosh.app",
+  "logo": "https://www.google.com/s2/favicons?domain=squoosh.app&sz=64",
+  "body": "דחיסת תמונות ל-AVIF ו-WebP בדפדפן.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 205,
+  "cat": "design",
+  "title": "SVGOMG",
+  "url": "https://jakearchibald.github.io/svgomg/",
+  "logo": "https://www.google.com/s2/favicons?domain=jakearchibald.github.io&sz=64",
+  "body": "מקטין קבצי SVG.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 206,
+  "cat": "design",
+  "title": "Bundlephobia",
+  "url": "https://bundlephobia.com",
+  "logo": "https://www.google.com/s2/favicons?domain=bundlephobia.com&sz=64",
+  "body": "כמה חבילת npm שוקלת לפני שמתקינים.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 207,
+  "cat": "design",
+  "title": "Fontsource",
+  "url": "https://fontsource.org",
+  "logo": "https://www.google.com/s2/favicons?domain=fontsource.org&sz=64",
+  "body": "מתקינים פונטים כחבילת npm ומארחים אצלך.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 208,
+  "cat": "design",
+  "title": "Meta Tags",
+  "url": "https://metatags.io",
+  "logo": "https://www.google.com/s2/favicons?domain=metatags.io&sz=64",
+  "body": "תצוגה מקדימה של איך הקישור ייראה בשיתוף.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 209,
+  "cat": "design",
+  "title": "OpenGraph.xyz",
+  "url": "https://www.opengraph.xyz",
+  "logo": "https://www.google.com/s2/favicons?domain=www.opengraph.xyz&sz=64",
+  "body": "בודקים ומייצרים תגיות שיתוף.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 210,
+  "cat": "design",
+  "title": "RealFaviconGenerator",
+  "url": "https://realfavicongenerator.net",
+  "logo": "https://www.google.com/s2/favicons?domain=realfavicongenerator.net&sz=64",
+  "body": "Favicon לכל המכשירים בלחיצה.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 211,
+  "cat": "design",
+  "title": "Schema Validator",
+  "url": "https://validator.schema.org",
+  "logo": "https://www.google.com/s2/favicons?domain=validator.schema.org&sz=64",
+  "body": "בודקים נתונים מובנים לגוגל.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 212,
+  "cat": "design",
+  "title": "Search Console",
+  "url": "https://search.google.com/search-console/about",
+  "logo": "https://www.google.com/s2/favicons?domain=search.google.com&sz=64",
+  "body": "רואים איך גוגל מאנדקס את האתר.",
+  "tags": [
+   "ביצועים"
+  ]
+ },
+ {
+  "id": 213,
+  "cat": "design",
+  "title": "Laws of UX",
+  "url": "https://lawsofux.com",
+  "logo": "https://www.google.com/s2/favicons?domain=lawsofux.com&sz=64",
+  "body": "חוקי פסיכולוגיה שכל מעצב צריך להכיר.",
+  "tags": [
+   "UX"
+  ]
+ },
+ {
+  "id": 214,
+  "cat": "design",
+  "title": "Nielsen Norman Group",
+  "url": "https://www.nngroup.com/articles/",
+  "logo": "https://www.google.com/s2/favicons?domain=www.nngroup.com&sz=64",
+  "body": "מחקרי UX מבוססי נתונים.",
+  "tags": [
+   "UX"
+  ]
+ },
+ {
+  "id": 215,
+  "cat": "design",
+  "title": "Growth.Design",
+  "url": "https://growth.design/case-studies",
+  "logo": "https://www.google.com/s2/favicons?domain=growth.design&sz=64",
+  "body": "מקרי בוחן של UX בצורת קומיקס.",
+  "tags": [
+   "UX"
+  ]
+ },
+ {
+  "id": 216,
+  "cat": "design",
+  "title": "GoodUI",
+  "url": "https://goodui.org",
+  "logo": "https://www.google.com/s2/favicons?domain=goodui.org&sz=64",
+  "body": "דפוסי UI שנבדקו ב-A/B tests.",
+  "tags": [
+   "UX"
+  ]
+ },
+ {
+  "id": 217,
+  "cat": "design",
+  "title": "Refactoring UI",
+  "url": "https://www.refactoringui.com",
+  "logo": "https://www.google.com/s2/favicons?domain=www.refactoringui.com&sz=64",
+  "body": "ספר הטיפים של יוצרי Tailwind למפתחים שמעצבים.",
+  "tags": [
+   "UX"
+  ]
+ },
+ {
+  "id": 218,
+  "cat": "design",
+  "title": "UX Tools",
+  "url": "https://www.uxtools.co",
+  "logo": "https://www.google.com/s2/favicons?domain=www.uxtools.co&sz=64",
+  "body": "מדריכים וסקרים על כלי עיצוב.",
+  "tags": [
+   "UX"
+  ]
+ },
+ {
+  "id": 219,
+  "cat": "design",
+  "title": "User Inyerface",
+  "url": "https://userinyerface.com",
+  "logo": "https://www.google.com/s2/favicons?domain=userinyerface.com&sz=64",
+  "body": "משחק שמראה מה קורה כש-UX גרוע. מצחיק ומלמד.",
+  "tags": [
+   "UX"
+  ]
+ },
+ {
+  "id": 220,
+  "cat": "design",
+  "title": "Accessible Slick",
+  "url": "https://accessible360.github.io/accessible-slick/",
+  "logo": "https://www.google.com/s2/favicons?domain=accessible360.github.io&sz=64",
+  "body": "קרוסלה נגישה: מקלדת, קורא מסך ועצירה.",
+  "tags": [
+   "נגישות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 221,
+  "cat": "design",
+  "title": "AccessibleWeb Widget",
+  "url": "https://ifrederico.github.io/accessible-web-widget/examples/",
+  "logo": "https://www.google.com/s2/favicons?domain=ifrederico.github.io&sz=64",
+  "body": "וידג'ט נגישות לאתר: גודל טקסט, ניגודיות ועוד.",
+  "tags": [
+   "נגישות",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 222,
+  "cat": "design",
+  "title": "flutter_shaders_ui",
+  "url": "https://pub.dev/packages/flutter_shaders_ui",
+  "logo": "https://www.google.com/s2/favicons?domain=pub.dev&sz=64",
+  "body": "אפקטי shader מוכנים ל-Flutter.",
+  "tags": [
+   "אנימציה",
+   "מועדפים"
+  ]
+ },
+ {
+  "id": 223,
+  "cat": "design",
+  "title": "טיפים: עיצוב",
+  "body": "• מתחילים באפור ובטיפוגרפיה, ומוסיפים צבע בסוף.\n• יוצרים היררכיה עם משקל וצבע טקסט, לא רק עם גודל.\n• בוחרים סקאלת רווחים קבועה (4, 8, 16, 24, 32, 48, 64) ולא ממציאים ערכים.\n• שורת טקסט: 45 עד 75 תווים.\n• צל ועיגול פינות לפי חשיבות. לא אותו ערך לכל דבר.\n• תמונות אמיתיות של המוצר עדיפות על איורים גנריים.\n• אלמנט אחד בולט בכל מסך. כל השאר שקט.",
+  "tags": [
+   "טיפים"
+  ]
+ },
+ {
+  "id": 224,
+  "cat": "design",
+  "title": "טיפים: CSS מודרני",
+  "body": "• clamp() לגודל טקסט שגדל עם המסך, בלי שלל media queries.\n• Container queries: הקומפוננטה מגיבה לרוחב של ההורה שלה.\n• :has() מעצב הורה לפי מה שיש בתוכו.\n• View Transitions: מעברים חלקים בין דפים בלי ספרייה.\n• אנימציות גלילה ב-CSS (animation-timeline) במקום JS.\n• באתר בעברית: margin-inline-start ולא margin-left, כדי ש-RTL יעבוד לבד.\n• text-wrap: balance לכותרות, ו-pretty לפסקאות.",
+  "tags": [
+   "טיפים"
+  ]
+ },
+ {
+  "id": 225,
+  "cat": "design",
+  "title": "טיפים: ביצועים",
+  "body": "• תמונות ב-AVIF או WebP. תמיד עם width ו-height, כדי שהדף לא יקפוץ.\n• loading=\"lazy\" לתמונות למטה, ו-fetchpriority=\"high\" לתמונה הראשית.\n• פונטים: font-display: swap, וטוענים רק את המשקלים שבשימוש.\n• יעדים: LCP מתחת ל-2.5 שניות, INP מתחת ל-200ms, CLS מתחת ל-0.1.\n• בודקים כמה ספרייה שוקלת לפני שמתקינים אותה.",
+  "tags": [
+   "טיפים"
+  ]
+ },
+ {
+  "id": 226,
+  "cat": "design",
+  "title": "טיפים: נגישות",
+  "body": "• ניגודיות של 4.5:1 לטקסט רגיל, ו-3:1 לטקסט גדול.\n• פוקוס חייב להיראות. אסור outline: none בלי תחליף.\n• לכל תמונה יש alt. לתמונה דקורטיבית alt ריק.\n• פעולה היא <button>. מעבר דף הוא <a>.\n• אזור לחיצה של 24×24 לפחות. עדיף 44×44.\n• מכבדים prefers-reduced-motion.\n• בראש הדף: lang=\"he\" dir=\"rtl\".",
+  "tags": [
+   "טיפים"
+  ]
+ },
+ {
+  "id": 227,
+  "cat": "design",
+  "title": "טיפים: SEO ושיתוף",
+  "body": "• title ו-meta description שונים לכל דף.\n• תמונת og:image בגודל 1200×630, כדי שהקישור ייראה טוב בוואטסאפ.\n• Favicon בכל הגדלים, כולל לאייפון.\n• מחברים את האתר ל-Search Console ושולחים sitemap.\n• נתונים מובנים (schema.org) לעסקים, מוצרים ושאלות נפוצות.",
+  "tags": [
+   "טיפים"
+  ]
+ },
+ {
+  "id": 228,
+  "cat": "design",
+  "title": "טיפים: UX",
+  "body": "• פחות אפשרויות, החלטה מהירה יותר (חוק היק).\n• כפתור חשוב: גדול וקרוב (חוק פיטס).\n• הודעת שגיאה אומרת מה קרה ואיך מתקנים.\n• מסך ריק מזמין לפעולה הראשונה.\n• כפתור אומר בדיוק מה יקרה: \"שמור שינויים\" ולא \"שלח\".\n• בודקים על טלפון אמיתי, לא רק בכלי המפתחים.",
+  "tags": [
+   "טיפים"
+  ]
+ }
+]
