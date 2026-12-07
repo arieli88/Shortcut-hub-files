@@ -12,7 +12,9 @@ export type Screen = { text: string; markup?: object };
 export const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
 export const b = (text: string, callback_data: string): Btn => ({ text, callback_data });
 export const rows = (x: Btn[], per = 1) => x.reduce<Btn[][]>((a, y, n) => (n % per ? a[a.length - 1].push(y) : a.push([y]), a), []);
-export const back = (r: Btn[][] = [], to = "M") => ({ inline_keyboard: [...r, to === "M" ? [b("🏠 תפריט", "M")] : [b("⬅️ חזרה", to), b("🏠 תפריט", "M")]] });
+/** mid: an optional button between ⬅️ and 🏠 */
+export const back = (r: Btn[][] = [], to = "M", mid?: Btn) => ({ inline_keyboard: [...r, to === "M" ? [...(mid ? [mid] : []), b("🏠 תפריט", "M")] : [b("⬅️ חזרה", to), ...(mid ? [mid] : []), b("🏠 תפריט", "M")]] });
+export const ALL = b("📋 הכל", "P:0");
 
 export const START = "✅ <b>סיים לטעון. עכשיו תשלח</b>\nבחר מהכפתורים, או כתוב מילה לחיפוש.";
 /** admin=false: a reader. Readers never see a button that writes (add, edit, rate, delete, upload, settings) */
@@ -86,7 +88,7 @@ const fit = (prefix: string, s: string) => { while (new TextEncoder().encode(pre
 
 export function category(h: Hub, k: string, page = 0, admin = false): Screen {
   const items = h.items.filter((i) => i.cat === k);
-  return { text: `<b>${esc(h.cats[k])}</b> · ${items.length} פריטים${items.length ? "" : "\nאין עדיין פריטים."}`, markup: back([...itemButtons(items, page, (p) => `c:${k}:${p}`), ...(admin ? [[b("➕ הוספה כאן", `a:${k}`)]] : [])], "C") };
+  return { text: `<b>${esc(h.cats[k])}</b> · ${items.length} פריטים${items.length ? "" : "\nאין עדיין פריטים."}`, markup: back([...itemButtons(items, page, (p) => `c:${k}:${p}`), ...(admin ? [[b("➕ הוספה כאן", `a:${k}`)]] : [])], "C", k === "places" ? ALL : undefined) };
 }
 export const categories = (h: Hub): Screen => ({
   text: "📂 איזו קטגוריה?",
@@ -175,3 +177,11 @@ export type Slide = { src: string; cap: string; id: number };
 export const itemSlides = (i: Item): Slide[] =>
   [...(posterNow(i) ? [i.week!.img] : []), ...(i.imgs || [])].map((src, k) => ({ src, id: i.id, cap: `${i.title}${posterNow(i) && k === 0 ? " · 📌 פוסטר השבוע" : ""}` }));
 export const weekSlides = (h: Hub): Slide[] => h.items.filter(posterNow).map((i) => ({ src: i.week!.img, id: i.id, cap: `📌 ${i.title} · אירועי השבוע` }));
+
+/** every place as text with its address, a page at a time (a Telegram message holds 4096 characters) */
+export function placeList(h: Hub, page = 0): Screen {
+  const all = places(h), per = 40, pages = Math.max(1, Math.ceil(all.length / per)), p = Math.min(Math.max(page, 0), pages - 1);
+  const lines = all.slice(p * per, p * per + per).map((i) => `• <b>${esc(i.title)}</b>${i.addr ? " · " + esc(i.addr) : ""}`);
+  const nav: Btn[] = [...(p < pages - 1 ? [b("הבא ⏩", `P:${p + 1}`)] : []), ...(pages > 1 ? [b(`${p + 1}/${pages}`, `P:${p}`)] : []), ...(p > 0 ? [b("⏪ הקודם", `P:${p - 1}`)] : [])];
+  return { text: `📋 <b>כל המקומות</b> · ${all.length}\n\n${lines.join("\n") || "אין עדיין מקומות."}`, markup: back(nav.length ? [nav] : [], "L") };
+}

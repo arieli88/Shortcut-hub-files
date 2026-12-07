@@ -51,3 +51,14 @@ for (const s of [card(withPoster, hub.cats), category(hub, "places"), { markup: 
 assert.ok(datas(card(fermata, hub.cats, [], true)).some((d) => d.startsWith("e:")));
 assert.ok(datas({ markup: menu("", true) }).includes("A"));
 console.log("roles ok");
+
+// the "all places" list: every place with its address, paged, and the middle button on the places screen
+{
+  const { placeList, category: cat } = await import("../lib/botui");
+  const many = { cats: { places: "📍" }, items: Array.from({ length: 45 }, (_, n) => ({ id: n + 1, cat: "places", title: "מקום " + n, addr: "רחוב " + n })) } as never;
+  const p0 = placeList(many, 0), p1 = placeList(many, 1);
+  if (!p0.text.includes("רחוב 0") || p0.text.includes("רחוב 40") || !p1.text.includes("רחוב 44") || p0.text.length > 4096) throw new Error("placeList");
+  const last = (cat(many, "places").markup as { inline_keyboard: { text: string }[][] }).inline_keyboard.at(-1)!.map((x: { text: string }) => x.text);
+  if (last.join("|") !== "⬅️ חזרה|📋 הכל|🏠 תפריט") throw new Error("middle button: " + last.join("|"));
+  console.log("all places ok");
+}

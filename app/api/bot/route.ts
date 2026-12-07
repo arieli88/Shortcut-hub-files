@@ -12,8 +12,8 @@ import { download, idCode, isAllowed, syncCommands, tg } from "@/lib/telegram";
 import { weekStart } from "@/lib/week";
 import type { Hub, Item } from "@/lib/types";
 import {
-  ASK, START, applyEdit, asked, b, back, card, categories, category, confirmDelete, editAsk, editMenu, esc, force, help,
-  itemButtons, itemSlides, menu, one, paged, places, rows, search, stars, weekSlides, type Btn, type Screen, type Slide,
+  ALL, ASK, START, applyEdit, asked, b, back, card, categories, category, confirmDelete, editAsk, editMenu, esc, force, help,
+  itemButtons, itemSlides, menu, one, paged, placeList, places, rows, search, stars, weekSlides, type Btn, type Screen, type Slide,
 } from "@/lib/botui";
 
 type Msg = { chat: { id: number }; from?: { id: number }; text?: string; caption?: string; photo?: { file_id: string }[]; reply_to_message?: { text?: string } };
@@ -25,7 +25,7 @@ const site = () => (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${proce
 const home = (admin: boolean): Out => ({ text: START, markup: menu(site(), admin), edit: true });
 const ONLY_ADMIN: Out = { text: "🔒 זה רק למנהל. כאן אפשר לקרוא ולחפש.", markup: back() };
 // what a reader may tap: menus, lists, cards, galleries, search, surprise, help
-const READ = /^(M|X|L|N|C|S|H|R|[cqnopgL])(:|$)/;
+const READ = /^(M|X|L|N|C|S|H|R|[cqnopgLP])(:|$)/;
 const withNote = (note: string, s: Screen): Out => ({ ...s, text: `${note}\n\n${s.text}` });
 
 /** save one changed item and return its card */
@@ -139,7 +139,7 @@ async function tap(data: string, hub: Loaded, mid: number | undefined, admin: bo
   if (!admin && !READ.test(data)) return E(ONLY_ADMIN);
   switch (data) {
     case "M": case "X": return home(admin);
-    case "L": return "places" in hub.cats ? E(category(hub, "places", 0, admin)) : E({ text: "📍 מקומות", markup: back(itemButtons(places(hub), 0, (p) => `L:${p}`)) });
+    case "L": return "places" in hub.cats ? E(category(hub, "places", 0, admin)) : E({ text: "📍 מקומות", markup: back(itemButtons(places(hub), 0, (p) => `L:${p}`), "M", ALL) });
     case "N": {
       const slides = weekSlides(hub);
       if (!slides.length) return E({ text: "📌 אין פוסטרים לשבוע הזה.\nפוסטר שתעלה יופיע כאן ונעוץ באתר עד מוצאי שבת.", markup: back([[b("📅 העלאת פוסטר", "W")]]) });
@@ -172,7 +172,8 @@ async function tap(data: string, hub: Loaded, mid: number | undefined, admin: bo
   if (act === "q") return E(search(hub, data.split(":").slice(2).join(":"), Number(key) || 0));
   if (act === "W") return pickPlace(hub, "w", "📅 של איזה מקום הפוסטר?", Number(key));
   if (act === "I") return pickPlace(hub, "i", "🖼 לאיזה מקום להוסיף תמונה?", Number(key));
-  if (act === "L") return E({ text: "📍 מקומות", markup: back(itemButtons(places(hub), Number(key), (p) => `L:${p}`)) });
+  if (act === "L") return E({ text: "📍 מקומות", markup: back(itemButtons(places(hub), Number(key), (p) => `L:${p}`), "M", ALL) });
+  if (act === "P") return E(placeList(hub, Number(key) || 0));
   if (act === "a") return key in hub.cats ? { text: `${ASK.add}${esc(hub.cats[key])} #${key}`, markup: force("כותרת") } : E({ text: "אין קטגוריה כזו.", markup: back() });
   if (act === "n") return { text: "", gal: { slides: weekSlides(hub), n: Number(key) || 0, nav: (x) => `n:${x}`, mid } };
 

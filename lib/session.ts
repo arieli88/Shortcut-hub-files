@@ -14,7 +14,6 @@ export const passwordSet = () => (env("ADMIN_PASSWORD") || "").length >= 10;
 /** why the login is closed, without telling anything about the password itself ("" = open) */
 export function passwordProblem() {
   const raw = (process.env.ADMIN_PASSWORD || "").trim();
-  console.log("[pwdiag]", raw.length, (process.env.ADMIN_PASSWORD || "").length, (raw.match(/[A-Za-z0-9]/g) || []).length); // temporary: lengths only
   if (!raw) return "ADMIN_PASSWORD לא קיים ב-Production של Vercel.";
   if (raw === "CHANGE_ME") return "ADMIN_PASSWORD עדיין CHANGE_ME: הערך החדש לא נשמר, או שלא נעשה Redeploy אחרי השמירה.";
   return passwordSet() ? "" : "ADMIN_PASSWORD קצר מ-10 תווים. צריך סיסמה של 10 תווים לפחות, ואז Redeploy.";
