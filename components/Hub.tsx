@@ -149,7 +149,12 @@ export function Hub({ cats, items, bot, cdn }: { cats: Cats; items: Item[]; bot:
   const bar = useHebBar(() => repaint.current());
   const media = (s: string) => (s.startsWith("media/") ? cdn + s : s);
 
-  const allTags = useMemo(() => [...new Set(items.flatMap((i) => i.tags))], [items]);
+  const allTags = useMemo(() => {
+    const n = new Map<string, number>();
+    items.filter((i) => cat === "all" || i.cat === cat).flatMap((i) => i.tags).forEach((t) => n.set(t, (n.get(t) || 0) + 1));
+    return [...n].sort((a, b) => b[1] - a[1]).map(([t]) => t);
+  }, [items, cat]);
+  const pick = (k: string) => { setCat(k); setOnTags([]); };
   const ql = q.trim().toLowerCase();
   const list = items.filter((i) => (cat === "all" || i.cat === cat) && onTags.every((t) => i.tags.includes(t)) &&
     (!ql || [i.title, i.body, i.code, i.url, i.addr, i.desc, (i.links || []).join(" "), i.tags.join(" ")].join(" ").toLowerCase().includes(ql)));
@@ -212,9 +217,9 @@ export function Hub({ cats, items, bot, cdn }: { cats: Cats; items: Item[]; bot:
           </div>
         </div>
         <div className="cats">
-          <button className="chip-btn" aria-pressed={cat === "all"} onClick={() => setCat("all")}>הכול</button>
+          <button className="chip-btn" aria-pressed={cat === "all"} onClick={() => pick("all")}>הכול</button>
           {Object.entries(cats).map(([k, v]) => (
-            <button key={k} className="chip-btn" aria-pressed={cat === k} onClick={() => setCat(k)}>{v} <small>{items.filter((i) => i.cat === k).length}</small></button>
+            <button key={k} className="chip-btn" aria-pressed={cat === k} onClick={() => pick(k)}>{v} <small>{items.filter((i) => i.cat === k).length}</small></button>
           ))}
         </div>
         <div className="tags">

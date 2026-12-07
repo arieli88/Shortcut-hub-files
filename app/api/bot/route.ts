@@ -1,4 +1,5 @@
 import { env } from "@/lib/env";
+import { revalidatePath, revalidateTag } from "next/cache";
 /* Telegram webhook. Telegram signs every call with TELEGRAM_WEBHOOK_SECRET in a header;
    anything else is refused. Anyone may read; only IDs in TELEGRAM_ALLOWED_IDS (admins) see and use write buttons.
    Screens live in lib/botui.ts; this file does the work (read, save, upload, send).
@@ -55,7 +56,7 @@ async function status(hub: Loaded, note = ""): Promise<Out> {
     `פריטים: ${hub.items.length} · תמונות שהעלית: ${stored} · פוסטרים השבוע: ${weekSlides(hub).length}`,
     ...(log.length ? ["", "<b>שינויים אחרונים</b>", ...log.map((c) => `${when(c.date)} · ${esc(c.msg)}`)] : []),
   ].join("\n");
-  const r: Btn[][] = [[b("🔄 רענון תפריט הפקודות", "G1")]];
+  const r: Btn[][] = [[b("🔄 רענון תפריט הפקודות", "G1"), b("🌐 רענון האתר", "G3")]];
   if (gh && !hub.ready) r.push([b("📤 העלאת נתוני ההתחלה", "G2")]);
   if (site()) r.push([{ text: "🔐 ניהול באתר", url: site() + "/admin" }]);
   return { text, markup: back(r), edit: true };
@@ -159,6 +160,8 @@ async function tap(data: string, hub: Loaded, mid: number | undefined, admin: bo
       if (hub.ready) return status(hub, "כבר יש נתונים בענף data.");
       await save(hub, { cats: hub.cats, items: hub.items }, "bot: first upload of the starting data");
       return status(await getHub(true), "📤 נתוני ההתחלה הועלו ✓");
+    // after a change made straight in GitHub: drop the cached data and pages, and resend the category commands
+    case "G3": revalidateTag("hub", { expire: 0 }); revalidatePath("/"); await syncCommands(hub.cats); return status(hub, "🌐 האתר והתפריט רועננו ✓");
     case "H": return E({ text: help(hub, admin), markup: back() });
     case "W": return pickPlace(hub, "w", "📅 של איזה מקום הפוסטר?");
     case "I": return pickPlace(hub, "i", "🖼 לאיזה מקום להוסיף תמונה?");
