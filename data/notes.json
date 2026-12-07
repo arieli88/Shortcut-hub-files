@@ -1,0 +1,22 @@
+[
+ {
+  "id": 48,
+  "cat": "notes",
+  "title": "חסימת פרסומות ב-Xiaomi",
+  "body": "Settings ← Private DNS ← provider hostname, ולהדביק אחד מאלה:",
+  "code": "dns.adguard.com\ndnsforge.de",
+  "tags": [
+   "אנדרואיד"
+  ]
+ },
+ {
+  "id": 49,
+  "cat": "notes",
+  "title": "שינוי רשת סלולרית (LTE/3G/4G)",
+  "body": "מחייגים את הקוד בחייגן:",
+  "code": "*#0011#*\n*#*#4636#*#*",
+  "tags": [
+   "אנדרואיד"
+  ]
+ }
+]

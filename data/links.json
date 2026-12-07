@@ -1,0 +1,51 @@
+[
+ {
+  "id": 24,
+  "cat": "links",
+  "title": "הוספת תאריך עברי ליומן גוגל",
+  "url": "http://jmc.mss.co.il/",
+  "tags": [
+   "תאריך עברי",
+   "גוגל"
+  ]
+ },
+ {
+  "id": 25,
+  "cat": "links",
+  "title": "Hebcal: לוח שנה עברי",
+  "url": "https://www.hebcal.com/",
+  "body": "חגים, פרשות, זמני שבת ופיד ליומן.",
+  "tags": [
+   "תאריך עברי"
+  ]
+ },
+ {
+  "id": 26,
+  "cat": "links",
+  "title": "Squoosh: כיווץ תמונות",
+  "url": "https://squoosh.app/",
+  "body": "מכווץ תמונות בדפדפן, בלי להעלות לשרת.",
+  "tags": [
+   "תמונות"
+  ]
+ },
+ {
+  "id": 27,
+  "cat": "links",
+  "title": "remove.bg: הסרת רקע",
+  "url": "https://www.remove.bg/",
+  "tags": [
+   "תמונות"
+  ]
+ },
+ {
+  "id": 28,
+  "cat": "links",
+  "title": "PowerToys",
+  "url": "https://github.com/microsoft/PowerToys",
+  "body": "FancyZones, Color Picker, Run ועוד.",
+  "tags": [
+   "Windows"
+  ]
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "id": 61,
+  "cat": "movies",
+  "title": "/start",
+  "tags": []
+ },
+ {
+  "id": 29,
+  "cat": "movies",
+  "title": "סרטים לצפייה ישירה מ-IMDB",
+  "rank": 5,
+  "body": "נכנסים לאחד האתרים ורושמים את המספר הייחודי של הסרט מ-IMDB (מתחיל ב-tt).",
+  "links": [
+   "https://vidsrc.to/",
+   "https://vidsrc.cc/",
+   "https://vidlink.pro",
+   "https://vidfast.pro/",
+   "https://www.imdb.com/"
+  ],
+  "tags": [
+   "סטרימינג",
+   "IMDB"
+  ]
+ },
+ {
+  "id": 30,
+  "cat": "movies",
+  "title": "SFlix",
+  "url": "https://sflix.to",
+  "logo": "https://files.sikayetvar.com/lg/cmp/33/339925.png?1739265739",
+  "tags": [
+   "סטרימינג"
+  ]
+ },
+ {
+  "id": 31,
+  "cat": "movies",
+  "title": "streamlord",
+  "url": "https://streamlord.to/",
+  "rank": 4,
+  "logo": "https://apktime.com/dws/streamlord.png",
+  "tags": [
+   "סטרימינג"
+  ]
+ },
+ {
+  "id": 32,
+  "cat": "movies",
+  "title": "HydraHD",
+  "url": "https://hydrahd.vip/",
+  "rank": 3,
+  "tags": [
+   "סטרימינג"
+  ]
+ },
+ {
+  "id": 33,
+  "cat": "movies",
+  "title": "BFlix",
+  "url": "https://bflixhd.lol/",
+  "rank": 3,
+  "logo": "https://bflixhd.lol/wp-content/uploads/2024/07/BflixHD-fav-150x150.png",
+  "tags": [
+   "סטרימינג"
+  ]
+ },
+ {
+  "id": 34,
+  "cat": "movies",
+  "title": "JustWatch: איפה זה משודר",
+  "url": "https://www.justwatch.com/il",
+  "body": "מחפשים סרט ורואים באיזה שירות הוא זמין בישראל.",
+  "tags": [
+   "חיפוש סרט"
+  ]
+ },
+ {
+  "id": 35,
+  "cat": "movies",
+  "title": "כאן BOX",
+  "url": "https://www.kan.org.il/lobby/kan-box/",
+  "body": "סדרות וסרטים ישראליים בחינם.",
+  "tags": [
+   "חינם",
+   "ישראלי"
+  ]
+ },
+ {
+  "id": 36,
+  "cat": "movies",
+  "title": "כתוביות בעברית: Ktuvit",
+  "url": "https://www.ktuvit.me/",
+  "tags": [
+   "כתוביות"
+  ]
+ },
+ {
+  "id": 37,
+  "cat": "movies",
+  "title": "OpenSubtitles",
+  "url": "https://www.opensubtitles.org/he",
+  "tags": [
+   "כתוביות"
+  ]
+ },
+ {
+  "id": 38,
+  "cat": "movies",
+  "title": "Letterboxd: יומן סרטים",
+  "url": "https://letterboxd.com/",
+  "body": "רשימות, דירוגים ומה לראות הלאה.",
+  "tags": [
+   "המלצות"
+  ]
+ },
+ {
+  "id": 39,
+  "cat": "movies",
+  "title": "Internet Archive: סרטים ישנים",
+  "url": "https://archive.org/details/feature_films",
+  "body": "סרטים קלאסיים שהזכויות עליהם פקעו, חוקי ובחינם.",
+  "tags": [
+   "חינם",
+   "קלאסיקה"
+  ]
+ }
+]

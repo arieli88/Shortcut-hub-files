@@ -1,0 +1,146 @@
+[
+ {
+  "id": 10,
+  "cat": "scripts",
+  "title": "המרת תאריך עברי באקסל מקומי",
+  "code": "=CONCAT(CHOOSE(LEFT(TEXT(A1,\"[$-he-IL,8]dd mmmm yyyy;@\"),2),\"א\",\"ב\",\"ג\",\"ד\",\"ה\",\"ו\",\"ז\",\"ח\",\"ט\",\"י\",\"יא\",\"יב\",\"יג\",\"יד\",\"טו\",\"טז\",\"יז\",\"יח\",\"יט\",\"כ\",\"כא\",\"כב\",\"כג\",\"כד\",\"כה\",\"כו\",\"כז\",\"כח\",\"כט\",\"ל\"),MID(TEXT(A1,\"[$-he-IL,8]dd mmmm yyyy;@\"),3,LEN(TEXT(A1,\"[$-he-IL,8]dd mmmm yyyy;@\"))-6),IFERROR(CHOOSE(MID(TEXT(A1,\"[$-he-IL,8]dd mmmm yyyy;@\"),LEN(TEXT(A1,\"[$-he-IL,8]dd mmmm yyyy;@\"))-2,1),\"ק\",\"ר\",\"ש\",\"ת\",\"תק\",\"תר\",\"תש\",\"תת\",\"תתר\"),\"\"),IFERROR(CHOOSE(MID(TEXT(A1,\"[$-he-IL,8]dd mmmm yyyy;@\"),LEN(TEXT(A1,\"[$-he-IL,8]dd mmmm yyyy;@\"))-1,1),\"י\",\"כ\",\"ל\",\"מ\",\"נ\",\"ס\",\"ע\",\"פ\",\"צ\"),\"\"),IFERROR(CHOOSE(MID(TEXT(A1,\"[$-he-IL,8]dd mmmm yyyy;@\"),LEN(TEXT(A1,\"[$-he-IL,8]dd mmmm yyyy;@\"))-0,1),\"א\",\"ב\",\"ג\",\"ד\",\"ה\",\"ו\",\"ז\",\"ח\",\"ט\",\"י\"),\"\"))",
+  "run": "xl",
+  "rank": 4,
+  "tags": [
+   "אקסל",
+   "תאריך עברי"
+  ],
+  "desc": "מקבלת תאריך לועזי בתא A1 ומציגה אותו כתאריך עברי באותיות: יום, חודש ושנה בגימטריה. עובדת באקסל מקומי עם לוח עברי (he-IL), בלי תוספים."
+ },
+ {
+  "id": 11,
+  "cat": "scripts",
+  "title": "שם היום בעברית באקסל",
+  "code": "=TEXT(A1,\"[$-he-IL]dddd\")",
+  "run": "xl",
+  "tags": [
+   "אקסל"
+  ],
+  "desc": "מציגה את שם היום בשבוע בעברית לתאריך שבתא A1.",
+  "ex": "weekday"
+ },
+ {
+  "id": 12,
+  "cat": "scripts",
+  "title": "תאריך עברי עם ניקוד",
+  "code": "<script src=\"https://www.hebcal.com/etc/hdate-he.js\"></script>",
+  "run": "html",
+  "tags": [
+   "JS",
+   "תאריך עברי"
+  ],
+  "desc": "מדפיס את התאריך העברי של היום, עם ניקוד."
+ },
+ {
+  "id": 13,
+  "cat": "scripts",
+  "title": "תאריך עברי בלי ניקוד",
+  "code": "<script src=\"https://www.hebcal.com/etc/hdate-he-v2.js\"></script>",
+  "run": "html",
+  "tags": [
+   "JS",
+   "תאריך עברי"
+  ],
+  "desc": "מדפיס את התאריך העברי של היום, בלי ניקוד."
+ },
+ {
+  "id": 14,
+  "cat": "scripts",
+  "title": "תאריך עברי באנגלית",
+  "code": "<script src=\"https://www.hebcal.com/etc/hdate-en.js\"></script>",
+  "run": "html",
+  "tags": [
+   "JS",
+   "תאריך עברי"
+  ],
+  "desc": "מדפיס את התאריך העברי של היום באותיות לועזיות."
+ },
+ {
+  "id": 15,
+  "cat": "scripts",
+  "title": "תאריך מלא כולל פרשת שבוע",
+  "code": "<script src=\"https://www.hebcal.com/shabbat?cfg=j&geonameid=293397&M=on&lg=he\"></script>",
+  "run": "html",
+  "tags": [
+   "JS",
+   "תאריך עברי"
+  ],
+  "desc": "מדפיס את הפרשה, חגים וזמני כניסת ויציאת שבת לתל אביב. המקור הקודם (mylush.net) כבר לא קיים, לכן הוחלף ב-Hebcal."
+ },
+ {
+  "id": 16,
+  "cat": "scripts",
+  "title": "יצירת QR-code ב-CMD",
+  "code": "curl qrenco.de/TEXT",
+  "tags": [
+   "CMD",
+   "QR"
+  ]
+ },
+ {
+  "id": 17,
+  "cat": "scripts",
+  "title": "Serial number של המחשב",
+  "code": "wmic bios get serialnumber",
+  "tags": [
+   "CMD",
+   "Windows"
+  ]
+ },
+ {
+  "id": 18,
+  "cat": "scripts",
+  "title": "מחיקת כל node_modules מהמחשב",
+  "code": "cd C:\\Users\\USER\nfor /d /r . %d in (node_modules) do @if exist \"%d\" rd /s /q \"%d\"",
+  "rank": 4,
+  "tags": [
+   "CMD",
+   "ניקוי"
+  ]
+ },
+ {
+  "id": 19,
+  "cat": "scripts",
+  "title": "סיסמת Wi-Fi שמורה",
+  "code": "netsh wlan show profile name=\"NAME\" key=clear",
+  "tags": [
+   "CMD",
+   "רשת"
+  ]
+ },
+ {
+  "id": 20,
+  "cat": "scripts",
+  "title": "ניקוי DNS כשאתר לא עולה",
+  "code": "ipconfig /flushdns",
+  "tags": [
+   "CMD",
+   "רשת"
+  ]
+ },
+ {
+  "id": 21,
+  "cat": "scripts",
+  "title": "דוח מצב סוללה",
+  "code": "powercfg /batteryreport",
+  "tags": [
+   "CMD",
+   "Windows"
+  ]
+ },
+ {
+  "id": 22,
+  "cat": "scripts",
+  "title": "עדכון כל התוכנות בפקודה אחת",
+  "code": "winget upgrade --all",
+  "tags": [
+   "CMD",
+   "Windows"
+  ]
+ }
+]

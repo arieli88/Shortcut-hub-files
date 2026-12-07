@@ -1,0 +1,118 @@
+[
+ {
+  "id": 1,
+  "cat": "shortcuts",
+  "title": "צילום מסך חלקי",
+  "keys": [
+   "Win",
+   "Shift",
+   "S"
+  ],
+  "tags": [
+   "Windows"
+  ]
+ },
+ {
+  "id": 2,
+  "cat": "shortcuts",
+  "title": "מידע על המחשב",
+  "keys": [
+   "Win",
+   "R"
+  ],
+  "code": "msinfo32",
+  "tags": [
+   "Windows"
+  ]
+ },
+ {
+  "id": 3,
+  "cat": "shortcuts",
+  "title": "בדיקת גרסת ווינדוס",
+  "keys": [
+   "Win",
+   "R"
+  ],
+  "code": "winver",
+  "tags": [
+   "Windows"
+  ]
+ },
+ {
+  "id": 4,
+  "cat": "shortcuts",
+  "title": "הגדרות אינטרנט במחשב",
+  "keys": [
+   "Win",
+   "R"
+  ],
+  "code": "inetcpl.cpl",
+  "tags": [
+   "Windows",
+   "רשת"
+  ]
+ },
+ {
+  "id": 5,
+  "cat": "shortcuts",
+  "title": "היסטוריית הלוח (מה שהעתקתי)",
+  "keys": [
+   "Win",
+   "V"
+  ],
+  "tags": [
+   "Windows"
+  ]
+ },
+ {
+  "id": 6,
+  "cat": "shortcuts",
+  "title": "פתיחת טאב שנסגר",
+  "keys": [
+   "Ctrl",
+   "Shift",
+   "T"
+  ],
+  "tags": [
+   "דפדפן"
+  ]
+ },
+ {
+  "id": 7,
+  "cat": "shortcuts",
+  "title": "מנהל המשימות ישר",
+  "keys": [
+   "Ctrl",
+   "Shift",
+   "Esc"
+  ],
+  "tags": [
+   "Windows"
+  ]
+ },
+ {
+  "id": 8,
+  "cat": "shortcuts",
+  "title": "מקלדת אימוג׳י",
+  "keys": [
+   "Win",
+   "."
+  ],
+  "tags": [
+   "Windows"
+  ]
+ },
+ {
+  "id": 9,
+  "cat": "shortcuts",
+  "title": "שולחן עבודה וירטואלי חדש",
+  "keys": [
+   "Win",
+   "Ctrl",
+   "D"
+  ],
+  "tags": [
+   "Windows"
+  ]
+ }
+]
