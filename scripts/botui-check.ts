@@ -30,3 +30,16 @@ for (const s of screens) for (const row of (s.markup as { inline_keyboard: { cal
   for (const btn of row) if (btn.callback_data) assert.ok(Buffer.byteLength(btn.callback_data) <= 64, btn.callback_data);
 assert.match(card(withPoster, hub.cats).text, /פוסטר לשבוע/);
 console.log("botui ok:", screens.length, "screens");
+
+// paging: 45 items → 3 pages of 20, next/previous only where they lead somewhere, long queries still fit 64 bytes
+import { paged, PER } from "../lib/botui";
+const many = Array.from({ length: 45 }, (_, k) => ({ ...fermata, id: 1000 + k, title: "מקום " + k }));
+const p0 = paged(many, 0, (i) => ({ text: i.title, callback_data: `o:${i.id}` }), (p) => `c:places:${p}`);
+assert.equal(p0.flat().filter((x) => "callback_data" in x && x.callback_data.startsWith("o:")).length, PER);
+assert.deepEqual(p0.at(-1)!.map((x) => x.text), ["הבא ⏩", "1/3"]);
+const p2 = paged(many, 9, (i) => ({ text: i.title, callback_data: `o:${i.id}` }), (p) => `c:places:${p}`);
+assert.deepEqual(p2.at(-1)!.map((x) => x.text), ["3/3", "⏪ הקודם"]);
+const longQ = search({ ...hub, items: [...hub.items, ...many.map((i) => ({ ...i, title: "מקום ארוך מאוד מאוד מאוד מאוד מאוד מאוד " + i.id }))] }, "מקום ארוך מאוד מאוד מאוד מאוד מאוד מאוד");
+for (const row of (longQ.markup as { inline_keyboard: { callback_data?: string }[][] }).inline_keyboard)
+  for (const btn of row) if (btn.callback_data) assert.ok(Buffer.byteLength(btn.callback_data) <= 64, btn.callback_data);
+console.log("paging ok");

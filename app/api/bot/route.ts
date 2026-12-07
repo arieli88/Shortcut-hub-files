@@ -12,7 +12,7 @@ import { weekStart } from "@/lib/week";
 import type { Hub, Item } from "@/lib/types";
 import {
   ASK, START, applyEdit, asked, b, back, card, categories, category, confirmDelete, editAsk, editMenu, esc, force, help,
-  itemButtons, itemSlides, menu, one, places, rows, search, stars, weekSlides, type Btn, type Screen, type Slide,
+  itemButtons, itemSlides, menu, one, paged, places, rows, search, stars, weekSlides, type Btn, type Screen, type Slide,
 } from "@/lib/botui";
 
 type Msg = { chat: { id: number }; from?: { id: number }; text?: string; caption?: string; photo?: { file_id: string }[]; reply_to_message?: { text?: string } };
@@ -31,7 +31,8 @@ async function put(hub: Loaded, item: Item, message: string, note: string): Prom
   return withNote(note, card(item, hub.cats));
 }
 
-const pickPlace = (hub: Hub, act: string, q: string): Out => ({ text: q, markup: back(rows(places(hub).map((i) => b("📍 " + i.title, `${act}:${i.id}`)), 2)), edit: true });
+const pickPlace = (hub: Hub, act: string, q: string, page = 0): Out =>
+  ({ text: q, markup: back(paged(places(hub), page, (i) => b("📍 " + i.title, `${act}:${i.id}`), (p) => `${act.toUpperCase()}:${p}`)), edit: true });
 const addMenu = (hub: Hub): Out => ({
   text: "➕ מה להוסיף?\nפריט חדש: בחר קטגוריה. תמונה או פוסטר: בכפתורים למטה.",
   markup: back([...rows(Object.entries(hub.cats).map(([k, v]) => b(v, `a:${k}`)), 2), [b("📅 פוסטר שבועי", "W"), b("🖼 תמונה למקום", "I")]]),
@@ -130,7 +131,7 @@ async function tap(data: string, hub: Loaded, mid?: number): Promise<Out> {
   const E = (s: Screen): Out => ({ ...s, edit: true });
   switch (data) {
     case "M": case "X": return home();
-    case "L": return "places" in hub.cats ? E(category(hub, "places")) : E({ text: "📍 מקומות", markup: back(itemButtons(places(hub))) });
+    case "L": return "places" in hub.cats ? E(category(hub, "places")) : E({ text: "📍 מקומות", markup: back(itemButtons(places(hub), 0, (p) => `L:${p}`)) });
     case "N": {
       const slides = weekSlides(hub);
       if (!slides.length) return E({ text: "📌 אין פוסטרים לשבוע הזה.\nפוסטר שתעלה יופיע כאן ונעוץ באתר עד מוצאי שבת.", markup: back([[b("📅 העלאת פוסטר", "W")]]) });
@@ -157,7 +158,11 @@ async function tap(data: string, hub: Loaded, mid?: number): Promise<Out> {
   }
 
   const [act, key, k] = data.split(":");
-  if (act === "c") return key in hub.cats ? E(category(hub, key)) : E({ text: "אין קטגוריה כזו.", markup: back() });
+  if (act === "c") return key in hub.cats ? E(category(hub, key, Number(k) || 0)) : E({ text: "אין קטגוריה כזו.", markup: back() });
+  if (act === "q") return E(search(hub, data.split(":").slice(2).join(":"), Number(key) || 0));
+  if (act === "W") return pickPlace(hub, "w", "📅 של איזה מקום הפוסטר?", Number(key));
+  if (act === "I") return pickPlace(hub, "i", "🖼 לאיזה מקום להוסיף תמונה?", Number(key));
+  if (act === "L") return E({ text: "📍 מקומות", markup: back(itemButtons(places(hub), Number(key), (p) => `L:${p}`)) });
   if (act === "a") return key in hub.cats ? { text: `${ASK.add}${esc(hub.cats[key])} #${key}`, markup: force("כותרת") } : E({ text: "אין קטגוריה כזו.", markup: back() });
   if (act === "n") return { text: "", gal: { slides: weekSlides(hub), n: Number(key) || 0, nav: (x) => `n:${x}`, mid } };
 

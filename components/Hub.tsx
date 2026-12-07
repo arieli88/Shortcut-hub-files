@@ -77,8 +77,8 @@ function Slides({ imgs, title, q, media }: { imgs: string[]; title: string; q: s
         <img key={s} src={s} alt={k === on ? title : ""} loading="lazy" referrerPolicy="no-referrer" className={k === on ? "on" : ""} onError={() => drop(s)} draggable={false} />
       ))}
       {n > 1 && <>
-        <button className="nav prev" onClick={() => go(-1)} aria-label="התמונה הקודמת">›</button>
-        <button className="nav next" onClick={() => go(1)} aria-label="התמונה הבאה">‹</button>
+        <button className="nav prev" onClick={() => go(-1)} aria-label="התמונה הקודמת">❯</button>
+        <button className="nav next" onClick={() => go(1)} aria-label="התמונה הבאה">❮</button>
         <span className="count">{on + 1}/{n}</span>
         <div className="dots">{list.map((s, k) => <button key={s} className={k === on ? "on" : ""} onClick={() => setOn(k)} aria-label={`תמונה ${k + 1}`} />)}</div>
       </>}
@@ -185,7 +185,7 @@ export function Hub({ cats, items, bot, cdn }: { cats: Cats; items: Item[]; bot:
         <CalStrip b={bar} />
         <div className="sp" />
         <a className="chip-btn bot" href={bot ? `https://t.me/${bot}` : "#"} target="_blank" rel="noopener" title="פתיחת הבוט בטלגרם"
-          onClick={(e) => { if (!bot) { e.preventDefault(); say("הבוט עוד לא מחובר. מחברים אותו מדף הניהול."); } }}>{I.tg}<span className="lbl">לבוט</span></a>
+          onClick={(e) => { if (!bot) { e.preventDefault(); say("הבוט עוד לא מחובר. מחברים אותו מדף הניהול."); } }}>{I.tg}<span className="lbl">{bot ? "@" + bot : "לבוט"}</span></a>
         <button className="chip-btn" onClick={bar.toggleSkin} title="החלפת סגנון (אוטומטי: B ביום, A בלילה)"><span className="lbl">סגנון: </span>{bar.skin === "neon" ? "A · Neon" : "B · Paper"}</button>
         <button className="chip-btn" onClick={bar.toggleTheme} aria-label="מצב כהה/בהיר">◐</button>
         <a className="chip-btn" href="/admin" title="כניסת מנהל">🔒 <span className="lbl">ניהול</span></a>

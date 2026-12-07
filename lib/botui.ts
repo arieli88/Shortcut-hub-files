@@ -1,7 +1,8 @@
 /* The bot's screens: text + buttons only, no network, so it can be checked on its own (scripts/botui-check.mts).
    Button data (max 64 bytes): menus are one letter (M L N C S A R G H), per item "<act>:<id>" (o open, p images,
    g:<id>:<n> image n, i add image, w weekly poster, s stars, e edit, f:<id>:<field> edit one field, d delete, D confirmed),
-   c:<slug> a category, a:<slug> add to it, n:<n> this week's poster n. */
+   c:<slug>:<page> a category, a:<slug> add to it, n:<n> this week's poster n, q:<page>:<query> search results,
+   W:<page> / I:<page> place pickers, L:<page> places. */
 import { weekStart } from "./week";
 import { FIXED_CMDS, type Cats, type Hub, type Item } from "./types";
 
@@ -66,23 +67,34 @@ export function card(i: Item, cats: Cats, extra: Btn[][] = []): Screen {
   return { text: L.join("\n"), markup: back(kb, `c:${i.cat}`) };
 }
 
+/** a long list in pages of PER buttons, with next/previous and "page x/y" */
+export const PER = 20;
+export function paged<T>(all: T[], page: number, btn: (x: T) => Btn, nav: (p: number) => string): Btn[][] {
+  const pages = Math.max(1, Math.ceil(all.length / PER)), p = Math.min(Math.max(0, page || 0), pages - 1);
+  const r = rows(all.slice(p * PER, p * PER + PER).map(btn), 2);
+  if (pages > 1) r.push([...(p < pages - 1 ? [b("הבא ⏩", nav(p + 1))] : []), b(`${p + 1}/${pages}`, nav(p)), ...(p > 0 ? [b("⏪ הקודם", nav(p - 1))] : [])]);
+  return r;
+}
 /** items as buttons that open their cards */
-export const itemButtons = (items: Item[], max = 60) => rows(items.slice(0, max).map((i) => b(`${posterNow(i) ? "📌 " : ""}${i.title}`.slice(0, 60), `o:${i.id}`)), 2);
+export const itemButtons = (items: Item[], page: number, nav: (p: number) => string) =>
+  paged(items, page, (i) => b(`${posterNow(i) ? "📌 " : ""}${i.title}`.slice(0, 60), `o:${i.id}`), nav);
+/** cut text to fit in a button's data after a prefix (64 bytes) */
+const fit = (prefix: string, s: string) => { while (new TextEncoder().encode(prefix + s).length > 64) s = s.slice(0, -1); return prefix + s; };
 
-export function category(h: Hub, k: string): Screen {
+export function category(h: Hub, k: string, page = 0): Screen {
   const items = h.items.filter((i) => i.cat === k);
-  return { text: `<b>${esc(h.cats[k])}</b> · ${items.length} פריטים${items.length ? "" : "\nאין עדיין פריטים."}`, markup: back([...itemButtons(items), [b("➕ הוספה כאן", `a:${k}`)]], "C") };
+  return { text: `<b>${esc(h.cats[k])}</b> · ${items.length} פריטים${items.length ? "" : "\nאין עדיין פריטים."}`, markup: back([...itemButtons(items, page, (p) => `c:${k}:${p}`), [b("➕ הוספה כאן", `a:${k}`)]], "C") };
 }
 export const categories = (h: Hub): Screen => ({
   text: "📂 איזו קטגוריה?",
   markup: back(rows(Object.entries(h.cats).map(([k, v]) => b(`${v} (${h.items.filter((i) => i.cat === k).length})`, `c:${k}`)), 2)),
 });
 
-export function search(h: Hub, q: string): Screen {
+export function search(h: Hub, q: string, page = 0): Screen {
   const s = q.toLowerCase();
   const hits = h.items.filter((i) => JSON.stringify(i).toLowerCase().includes(s));
   if (!hits.length) return { text: `לא נמצא כלום ל"${esc(q)}".`, markup: back([[b("🔎 חיפוש אחר", "S")]]) };
-  return { text: `🔎 "${esc(q)}" · ${hits.length} תוצאות${hits.length > 40 ? " (40 הראשונות)" : ""}`, markup: back([...itemButtons(hits, 40), [b("🔎 חיפוש אחר", "S")]]) };
+  return { text: `🔎 "${esc(q)}" · ${hits.length} תוצאות`, markup: back([...itemButtons(hits, page, (p) => fit(`q:${p}:`, q)), [b("🔎 חיפוש אחר", "S")]]) };
 }
 
 export const stars = (i: Item): Screen => ({

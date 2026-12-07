@@ -18,6 +18,8 @@ async function hebcal<T>(key: string, url: string): Promise<T> {
 
 export type Bar = { day: string; greg: string; heb: string; night: boolean; parasha: string; holidays: string[]; skin: string; theme: string; hebPlain: string };
 
+const savedTheme = () => { try { const t = localStorage.getItem("theme"); return t === "dark" || t === "light" ? t : ""; } catch { return ""; } };
+
 export function useHebBar(onLook?: () => void) {
   const [b, setB] = useState<Bar>({ day: "", greg: "", heb: "", night: false, parasha: "", holidays: [], skin: "neon", theme: "dark", hebPlain: "" });
   const manual = useRef(false);
@@ -50,7 +52,8 @@ export function useHebBar(onLook?: () => void) {
       // the Hebrew day that the night belongs to: after sunset it is tomorrow's
       const target = new Date(now); if (afterSunset) target.setDate(target.getDate() + 1);
       const tYmd = ymd(target);
-      set({ day: new Intl.DateTimeFormat("he-IL", { weekday: "long" }).format(now), greg: now.toLocaleDateString("he-IL"), night });
+      const wd = (d: Date) => new Intl.DateTimeFormat("he-IL", { weekday: "long" }).format(d);
+      set({ day: night ? `אור ל${wd(target)}` : wd(now), greg: now.toLocaleDateString("he-IL"), night });
 
       hebcal<{ heDateParts: { d: string; m: string; y: string } }>(`conv:${tYmd}`, `https://www.hebcal.com/converter?cfg=json&g2h=1&strict=1&date=${tYmd}`)
         .then((j) => { const p = j.heDateParts, s = `${p.d} ${p.m} ${p.y}`; set({ heb: night ? `אור ל${s}` : s, hebPlain: s.replace(/[״׳"']/g, "") }); })
@@ -68,7 +71,7 @@ export function useHebBar(onLook?: () => void) {
         .then((j) => { const p = j.items.find((x) => x.category === "parashat"); set({ parasha: p ? noMarks(p.title) : "" }); })
         .catch(() => {});
 
-      if (!manual.current) { const want = night ? "neon" : "paper"; if (document.documentElement.dataset.skin !== want) setLook(want, night ? "dark" : "light"); }
+      if (!manual.current) { const want = night ? "neon" : "paper", theme = savedTheme() || (night ? "dark" : "light"); const H = document.documentElement.dataset; if (H.skin !== want || H.theme !== theme) setLook(want, theme); }
     }
     tick();
     const t = setInterval(tick, 60000);
@@ -78,7 +81,7 @@ export function useHebBar(onLook?: () => void) {
   }, [setLook]);
 
   const toggleSkin = () => { manual.current = true; setLook(b.skin === "neon" ? "paper" : "neon", b.theme); };
-  const toggleTheme = () => { manual.current = true; setLook(b.skin, b.theme === "dark" ? "light" : "dark"); };
+  const toggleTheme = () => { const t = b.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("theme", t); } catch {} setLook(b.skin, t); };
   return { ...b, toggleSkin, toggleTheme };
 }
 

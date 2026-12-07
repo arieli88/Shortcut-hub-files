@@ -24,7 +24,12 @@ async function gh(path: string, init: RequestInit & { next?: { tags?: string[]; 
   return r;
 }
 async function ok<T>(r: Response, what: string): Promise<T> {
-  if (!r.ok) throw new Error(`GitHub ${what}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+  if (!r.ok) {
+    const t = await r.text();
+    if (r.status === 403 && /not accessible by personal access token/i.test(t))
+      throw new Error("לטוקן של GitHub אין הרשאת כתיבה. ב-GitHub: Settings ← Developer settings ← Fine-grained tokens ← הטוקן ← Repository permissions ← Contents: Read and write.");
+    throw new Error(`GitHub ${what}: ${r.status} ${t.slice(0, 200)}`);
+  }
   return r.json() as Promise<T>;
 }
 

@@ -14,7 +14,8 @@ async function main() {
   if (gh) {
     const r = await fetch(`https://api.github.com/repos/${repo}`, { headers: { Authorization: `Bearer ${gh}` } });
     const j = await r.json();
-    log("GitHub:", r.ok ? (j.permissions?.push ? "token OK, can write" : "token works but CANNOT write (needs Contents: Read and write)") : `token rejected (${r.status})`);
+    // permissions.push is the account's right, not the token's: a fine-grained token can still be read-only
+    log("GitHub:", r.ok ? "token can read the repo (writing needs Contents: Read and write, checked on the first save)" : `token rejected (${r.status})`);
   } else log("GitHub: GITHUB_TOKEN not set");
 
   if (!token || !secret || !host) return log("bot: skipped, missing", [!token && "TELEGRAM_BOT_TOKEN", !secret && "TELEGRAM_WEBHOOK_SECRET", !host && "production URL"].filter(Boolean).join(", "));
